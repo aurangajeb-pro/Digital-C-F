@@ -1,0 +1,113 @@
+import { useEffect, useState } from 'react';
+import { MotionConfig } from 'motion/react';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
+import { tr } from '../../data/catalog';
+import type { Lang, Role, Screen } from '../../types/cleardesk';
+import { TopHeader } from '../layout/TopHeader';
+import { HomeWorkspaceScreen, LanguageScreen, LoginScreen } from './EntryScreens';
+
+const preferenceKey = 'cleardesk.entry.language';
+const sessionKey = 'cleardesk.entry.role';
+
+function readLanguage(): Lang | '' {
+  const value = localStorage.getItem(preferenceKey);
+  return value === 'en' || value === 'bn' ? value : '';
+}
+
+function readRole(): Role {
+  const value = sessionStorage.getItem(sessionKey);
+  return value === 'importer' || value === 'cnf' ? value : '';
+}
+
+export function EntryApp() {
+  const [lang, setLang] = useState(readLanguage);
+  const [role, setRole] = useState(readRole);
+  const navigate = useNavigate();
+  const location = useLocation();
+  const path = location.pathname;
+  const workspace = role === 'cnf' ? '/agency' : '/importer';
+  const returnTo = location.state?.returnTo;
+  const screen: Screen = path === '/' ? 'language' :
+    path === '/agency' ? 'cnf' : path === '/importer' ? 'importer' :
+    path.startsWith('/sign-in/') ? 'login' : 'home';
+
+  useEffect(() => {
+    document.documentElement.lang = path === '/' ? 'bn' : lang || 'bn';
+  }, [lang, path]);
+
+  function selectLanguage(next: Lang) {
+    localStorage.setItem(preferenceKey, next);
+    setLang(next);
+    navigate(returnTo ?? (role ? workspace : '/workspaces'), { replace: true });
+  }
+
+  function signIn(next: Exclude<Role, ''>) {
+    sessionStorage.setItem(sessionKey, next);
+    setRole(next);
+    navigate(next === 'cnf' ? '/agency' : '/importer', { replace: true });
+  }
+
+  function signOut() {
+    sessionStorage.removeItem(sessionKey);
+    setRole('');
+    navigate('/workspaces', { replace: true });
+  }
+
+  const goBack = screen === 'login' ? () => navigate('/workspaces', { replace: true })
+    : screen === 'home' && path === '/workspaces'
+      ? () => navigate('/', { replace: true, state: { returnTo: '/workspaces' } })
+      : undefined;
+
+  function renderWorkspace(target: Exclude<Role, ''>) {
+    if (!lang) return <Navigate to="/" replace />;
+    if (!role) return <Navigate to={`/sign-in/${target}`} replace />;
+    if (role !== target) return <Navigate to={workspace} replace />;
+    const title = target === 'cnf'
+      ? tr(lang, 'C&F Agency', 'সিএন্ডএফ এজেন্সি')
+      : tr(lang, 'Import and Export', 'আমদানি ও রপ্তানি');
+
+    return (
+      <section className="mx-auto max-w-[960px] px-6 py-12 md:py-16">
+        <h1>{title}</h1>
+        <p className="mt-3" role="status">{tr(lang, 'Demo sign-in complete', 'নমুনা লগইন সম্পন্ন হয়েছে')}</p>
+      </section>
+    );
+  }
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <TopHeader
+        lang={lang}
+        role={role}
+        screen={screen}
+        entryOnly
+        onNavigate={(destination) => {
+          if (destination === 'language') navigate('/', { state: { returnTo: path } });
+          else navigate(role ? workspace : '/workspaces');
+        }}
+        onLogout={signOut}
+        onBack={goBack}
+      />
+      <main>
+        <Routes>
+          <Route path="/" element={<LanguageScreen onSelectLang={selectLanguage} />} />
+          <Route path="/workspaces" element={
+            !lang ? <Navigate to="/" replace /> :
+            role ? <Navigate to={workspace} replace /> :
+            <HomeWorkspaceScreen lang={lang} onSelectWorkspace={(target) => navigate(`/sign-in/${target}`)} />
+          } />
+          {(['importer', 'cnf'] as const).map((target) => (
+            <Route key={target} path={`/sign-in/${target}`} element={
+              !lang ? <Navigate to="/" replace /> :
+              role ? <Navigate to={workspace} replace /> :
+              <LoginScreen key={target} lang={lang} target={target} onSuccess={signIn} />
+            } />
+          ))}
+          <Route path="/importer" element={renderWorkspace('importer')} />
+          <Route path="/agency" element={renderWorkspace('cnf')} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+    </MotionConfig>
+  );
+}
