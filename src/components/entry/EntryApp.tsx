@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
-import { tr } from '../../data/catalog';
 import type { Lang, Role, Screen } from '../../types/cleardesk';
+import { AgencyWorkspace } from '../agency/AgencyWorkspace';
 import { TopHeader } from '../layout/TopHeader';
 import { ImporterWorkspace } from '../importer/ImporterWorkspace';
 import { readShipments, shipmentStorageKey, type ImporterShipment } from '../importer/shipments';
@@ -31,7 +31,7 @@ export function EntryApp() {
   const workspace = role === 'cnf' ? '/agency' : '/importer';
   const returnTo = location.state?.returnTo;
   const screen: Screen = path === '/' ? 'language' :
-    path === '/agency' ? 'cnf' : path.startsWith('/importer') ? 'importer' :
+    path.startsWith('/agency') ? 'cnf' : path.startsWith('/importer') ? 'importer' :
     path.startsWith('/sign-in/') ? 'login' : 'home';
 
   useEffect(() => {
@@ -64,15 +64,20 @@ export function EntryApp() {
     navigate(next === 'cnf' ? '/agency' : '/importer', { replace: true });
   }
 
-  function signOut() {
+  function endSession(destination: string) {
     sessionStorage.removeItem(sessionKey);
     setRole('');
-    navigate('/workspaces', { replace: true });
+    navigate(destination, { replace: true });
   }
 
-  const shipmentRoute = path.match(/^(\/importer\/shipments\/[^/]+)\/(details|documents|submitted)$/);
+  const shipmentRoute = path.match(/^(\/importer\/shipments\/[^/]+)\/(details|documents|submitted|requests)$/);
+  const agencyRoute = path.match(/^(\/agency\/dossiers\/[^/]+)(\/collect)?$/);
   const goBack = role === 'importer' && shipmentRoute
-    ? () => navigate(shipmentRoute[2] === 'documents' ? `${shipmentRoute[1]}/details` : '/importer')
+    ? () => navigate(shipmentRoute[2] === 'documents' ? `${shipmentRoute[1]}/details`
+      : shipmentRoute[2] === 'requests' ? `${shipmentRoute[1]}/submitted` : '/importer')
+    : role === 'cnf' && agencyRoute
+      ? () => navigate(agencyRoute[2] ? agencyRoute[1] : '/agency')
+    : role === 'cnf' && path === '/agency' ? () => endSession('/sign-in/cnf')
     : screen === 'login' ? () => navigate('/workspaces', { replace: true })
     : screen === 'home' && path === '/workspaces'
       ? () => navigate('/', { replace: true, state: { returnTo: '/workspaces' } })
@@ -83,16 +88,7 @@ export function EntryApp() {
     if (!role) return <Navigate to={`/sign-in/${target}`} replace />;
     if (role !== target) return <Navigate to={workspace} replace />;
     if (target === 'importer') return <ImporterWorkspace lang={lang} shipments={shipments} save={saveShipment} />;
-    const title = target === 'cnf'
-      ? tr(lang, 'C&F Agency', 'সিএন্ডএফ এজেন্সি')
-      : tr(lang, 'Import and Export', 'আমদানি ও রপ্তানি');
-
-    return (
-      <section className="mx-auto max-w-[960px] px-6 py-12 md:py-16">
-        <h1>{title}</h1>
-        <p className="mt-3" role="status">{tr(lang, 'Demo sign-in complete', 'নমুনা লগইন সম্পন্ন হয়েছে')}</p>
-      </section>
-    );
+    return <AgencyWorkspace lang={lang} shipments={shipments} save={saveShipment} />;
   }
 
   return (
@@ -106,7 +102,7 @@ export function EntryApp() {
           if (destination === 'language') navigate('/', { state: { returnTo: path } });
           else navigate(role ? workspace : '/workspaces');
         }}
-        onLogout={signOut}
+        onLogout={() => endSession('/workspaces')}
         onBack={goBack}
       />
       <main>
@@ -125,7 +121,7 @@ export function EntryApp() {
             } />
           ))}
           <Route path="/importer/*" element={renderWorkspace('importer')} />
-          <Route path="/agency" element={renderWorkspace('cnf')} />
+          <Route path="/agency/*" element={renderWorkspace('cnf')} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

@@ -294,6 +294,19 @@ html[lang="bn"] .cd-btn {
   background-color: rgba(39, 107, 106, 0.08);
 }
 
+.cd-btn-plain {
+  text-decoration: none;
+}
+
+.cd-header-language:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--cd-band);
+}
+
+.cd-header-logout:hover:not(:disabled):not([aria-disabled="true"]) {
+  background-color: var(--cd-teal-hover);
+  color: #FFFFFF;
+}
+
 .cd-btn-danger {
   background-color: transparent;
   color: var(--cd-error);
@@ -333,6 +346,15 @@ html[lang="bn"] .cd-btn {
   background-color: var(--cd-highlight);
   color: var(--cd-ink);
   border: 1px solid var(--cd-ink);
+}
+
+.cd-tag-dossier {
+  min-height: 36px;
+  max-width: 100%;
+  padding: 0.3125rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: normal;
 }
 
 .cd-tag-neutral {

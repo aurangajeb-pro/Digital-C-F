@@ -76,7 +76,7 @@ export function TopHeader({
             <button
               type="button"
               onClick={() => onNavigate('language')}
-              className="cd-btn cd-btn-text whitespace-nowrap shrink-0"
+              className="cd-btn cd-btn-text cd-btn-plain cd-header-language whitespace-nowrap shrink-0"
             >
               <Globe size={18} strokeWidth={1.75} aria-hidden="true" />
               <span>{tr(lang, 'Language', 'ভাষা')}</span>
@@ -90,7 +90,7 @@ export function TopHeader({
             <button
               type="button"
               onClick={onLogout}
-              className="cd-btn cd-btn-secondary whitespace-nowrap shrink-0"
+              className="cd-btn cd-btn-secondary cd-header-logout whitespace-nowrap shrink-0"
             >
               <LogOut size={18} strokeWidth={1.75} aria-hidden="true" />
               <span>{tr(lang, 'Log out', 'লগআউট')}</span>

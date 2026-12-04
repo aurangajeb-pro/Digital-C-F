@@ -87,6 +87,12 @@ export interface ImporterShipment {
   manifestReference: string;
   status: 'draft' | 'submitted';
   submittedAt?: string;
+  agency?: {
+    opened?: boolean;
+    targets?: Record<string, string>;
+    requiredSupporting?: string[];
+    requests?: Record<string, string>;
+  };
 }
 
 export const shipmentStorageKey = 'digital-c-f.shipments.v1';
@@ -132,11 +138,20 @@ export function isWalkthroughShipment(details: ShipmentDetails) {
 }
 
 export function collectionProgress(shipment: ImporterShipment) {
-  const documents = collectionDocuments(shipment.details).filter((document) => !document.stage);
-  const attached = documents.filter((document) => {
-    const attachment = shipment.attachments[document.id];
-    return attachment?.kind === 'sample' ||
-      (shipment.status === 'submitted' && !!attachment);
-  });
-  return { total: documents.length, count: attached.length, missing: documents.filter((document) => !attached.includes(document)) };
+  const documents = dossierDocuments(shipment).filter((document) => !document.stage);
+  const missing = documents.filter((document) => !isCollected(shipment, document));
+  return { total: documents.length, count: documents.length - missing.length, missing };
+}
+
+export function dossierDocuments(shipment: ImporterShipment) {
+  return collectionDocuments(shipment.details).map((document) =>
+    shipment.agency?.requiredSupporting?.includes(document.id) && document.stage === 'supporting'
+      ? { ...document, stage: undefined }
+      : document);
+}
+
+export function isCollected(shipment: ImporterShipment, document: CollectionDocument) {
+  const attachment = shipment.attachments[document.id];
+  if (document.stage === 'reference') return Boolean(shipment.manifestReference);
+  return attachment?.kind === 'sample' || (shipment.status === 'submitted' && !!attachment);
 }
