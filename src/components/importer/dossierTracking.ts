@@ -1,6 +1,7 @@
 import { tr } from '../../data/catalog';
 import type { Lang } from '../../types/cleardesk';
 import { dossierDocuments, isCollected, isWalkthroughShipment, type ImporterShipment } from './shipments';
+import { replacementIsCurrent } from '../../data/reviewChecks';
 
 const dayMs = 86_400_000;
 const dateKey = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Dhaka' });
@@ -11,8 +12,10 @@ function dayNumber(date: string) {
 
 export function dossierStatus(shipment: ImporterShipment) {
   if (shipment.status === 'draft') return 'draft';
-  if (Object.keys(shipment.agency?.evidenceRequests ?? {}).length) return 'action';
+  const corrections = Object.values(shipment.agency?.evidenceRequests ?? {}).filter((request) => !request.resolved);
+  if (corrections.some((request) => !replacementIsCurrent(shipment, request))) return 'action';
   if (dossierDocuments(shipment).some((doc) => shipment.agency?.requests?.[doc.id] && !isCollected(shipment, doc))) return 'action';
+  if (corrections.length) return 'resubmitted';
   return shipment.agency?.opened ? 'review' : 'submitted';
 }
 
@@ -22,6 +25,7 @@ export function statusLabel(lang: Lang, status: ReturnType<typeof dossierStatus>
     submitted: ['Submitted', 'চালানের নথি জমা হয়েছে'],
     review: ['Under review', 'চালান পর্যালোচনায় আছে'],
     action: ['Action required', 'নথি জমা বাকি'],
+    resubmitted: ['Resubmitted', 'সংশোধিত নথি পুনরায় জমা হয়েছে'],
   } as const;
   const [en, bn] = labels[status];
   return tr(lang, en, bn);

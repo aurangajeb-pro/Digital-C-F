@@ -5,6 +5,7 @@ import { label, tr } from '../../data/catalog';
 import type { Lang } from '../../types/cleardesk';
 import { reviewChecks } from '../../data/reviewChecks';
 import { EvidenceDocuments } from '../agency/ReviewWorkspace';
+import { ReplacementPanel } from './ReplacementPanel';
 import { DocumentPreview, UploadPreview } from './DocumentPreview';
 import { ShipmentDetailsView } from './ShipmentDetailsView';
 import { dossierStatus, dueLabel, outstandingDocuments, statusLabel } from './dossierTracking';
@@ -130,7 +131,7 @@ function ShipmentView({ lang, shipments, save, view }: {
           save({ ...shipment, status: 'submitted', submittedAt: new Date().toISOString() });
           navigate(`${url}/submitted`, { replace: true });
         }} />}
-      {view === 'submitted' && <Submission lang={lang} shipment={shipment} />}
+      {view === 'submitted' && <Submission lang={lang} shipment={shipment} save={save} />}
       {view === 'requests' && <DocumentCollection key={shipment.id} lang={lang} shipment={shipment} save={save}
         requestedIds={requests.map(({ doc }) => doc.id)} />}
     </>
@@ -292,7 +293,7 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
   );
 }
 
-function Submission({ lang, shipment }: { lang: Lang; shipment: ImporterShipment }) {
+function Submission({ lang, shipment, save }: { lang: Lang; shipment: ImporterShipment; save: (shipment: ImporterShipment) => void }) {
   const navigate = useNavigate();
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const { count, total, missing } = collectionProgress(shipment);
@@ -327,6 +328,7 @@ function Submission({ lang, shipment }: { lang: Lang; shipment: ImporterShipment
             <summary className="cursor-pointer break-words font-medium text-[#276B6A]">{label(lang, doc?.name ?? request.documentId)} · {check.title[lang === 'bn' ? 1 : 0]}</summary>
             {request.location && <p className="my-2 break-words">{request.location}</p>}
             <p className="my-2 break-words">{request.note}</p>
+            {doc && <ReplacementPanel lang={lang} shipment={shipment} check={check} request={request} document={doc} save={save} />}
             <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} />
           </details>;
         })}

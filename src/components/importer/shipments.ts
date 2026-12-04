@@ -86,6 +86,8 @@ export interface EvidenceRequest {
   fixtures: Record<string, string>;
   issue: boolean;
   location?: string;
+  replacementVersion?: string;
+  resolved?: boolean;
 }
 
 export interface ImporterShipment {
@@ -102,6 +104,7 @@ export interface ImporterShipment {
     requests?: Record<string, string>;
     reviews?: Record<string, { signature: string; accepted?: boolean }>;
     evidenceRequests?: Record<string, EvidenceRequest>;
+    evidenceHistory?: Record<string, EvidenceRequest[]>;
   };
 }
 

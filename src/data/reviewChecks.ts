@@ -94,3 +94,12 @@ export function runDossierChecks(shipment: ImporterShipment): ImporterShipment {
   }));
   return { ...shipment, agency: { ...shipment.agency, opened: true, reviews } };
 }
+
+export function replacementFixtures(documentId: string) {
+  return evidence.filter((item) => item.id === documentId).map((item) => item.filename);
+}
+
+export function replacementIsCurrent(shipment: ImporterShipment, request: { documentId: string; replacementVersion?: string }) {
+  const attachment = shipment.attachments[request.documentId];
+  return !!request.replacementVersion && attachment?.kind === 'sample' && attachment.version === request.replacementVersion;
+}

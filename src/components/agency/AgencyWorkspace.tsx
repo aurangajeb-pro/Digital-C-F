@@ -38,7 +38,7 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
   const [filter, setFilter] = useState('all');
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const number = new Intl.NumberFormat(lang);
-  const statuses = ['submitted', 'review', 'action'] as const;
+  const statuses = ['submitted', 'review', 'action', 'resubmitted'] as const;
   const visible = received.filter((shipment) => {
     const { company, port, product } = shipment.details;
     const text = [shipment.id, company, port, product, label(lang, port), label(lang, product)].join(' ').toLowerCase();
@@ -84,7 +84,8 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
         <ul className="divide-y divide-[#1F2D2C]/15">
           {visible.map((shipment) => {
             const { count, total, missing } = collectionProgress(shipment);
-            const requested = outstandingDocuments(shipment).filter((entry) => entry.note).length + Object.keys(shipment.agency?.evidenceRequests ?? {}).length;
+            const requested = outstandingDocuments(shipment).filter((entry) => entry.note).length +
+              Object.values(shipment.agency?.evidenceRequests ?? {}).filter((request) => !request.resolved).length;
             return <li key={shipment.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:p-5">
               <div className="min-w-0 flex-1 basis-48">
                 <p className="cd-mono cd-small text-[#276B6A]">{shipment.id}</p>
