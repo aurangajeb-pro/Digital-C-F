@@ -1,0 +1,1727 @@
+[
+  {
+    "id": "irc",
+    "title": "Import Registration Certificate",
+    "variant": "original",
+    "filename": "irc",
+    "packetPages": [],
+    "formatReference": "CCI&E gazette and registration guidance",
+    "evidence": [
+      {
+        "field": "Name of importing establishment",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.20042872454448016,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Registered address",
+        "value": "18 Demonstration Road, Agrabad, Chattogram",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.22945114906529698,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Registration reference",
+        "value": "DEMO-IRC-NOT-VALID-001",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.2584735735861138,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Type of establishment",
+        "value": "Commercial importer - demonstration",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.2874959981069306,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Nominated bank",
+        "value": "Demonstration Trade Bank, Agrabad branch",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.3165184226277474,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Issue date",
+        "value": "01 November 2026",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.3455408471485642,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Review date",
+        "value": "01 November 2027",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.37456327166938097,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bin",
+    "title": "VAT Registration Certificate",
+    "variant": "original",
+    "filename": "bin",
+    "packetPages": [],
+    "formatReference": "NBR archived blank Mushak 2.3",
+    "evidence": [
+      {
+        "field": "Name of registered entity",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.20042872454448016,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Business identification reference",
+        "value": "DEMO-BIN-NOT-VALID-001",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.22945114906529698,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Registered address",
+        "value": "18 Demonstration Road, Agrabad, Chattogram",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.2584735735861138,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Ownership",
+        "value": "Private limited company - fictional",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.2874959981069306,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Economic activity",
+        "value": "Imports and wholesale trade",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.3165184226277474,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Commissionerate",
+        "value": "Chattogram - illustrative",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.3455408471485642,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Effective date",
+        "value": "01 November 2026",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.37456327166938097,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Issue date",
+        "value": "01 November 2026",
+        "page": 1,
+        "box": [
+          0.3645759508622726,
+          0.4035856961901978,
+          0.5586069769273171,
+          0.029022424520816804
+        ]
+      }
+    ]
+  },
+  {
+    "id": "authorization",
+    "title": "C&F Authorization Letter",
+    "variant": "original",
+    "filename": "authorization",
+    "packetPages": [],
+    "formatReference": "Original importer letter",
+    "evidence": [
+      {
+        "field": "Letter reference",
+        "value": "DEMO-AUTH-001",
+        "page": 1,
+        "box": [
+          0.36437908496732024,
+          0.19998329644631896,
+          0.559433813686117,
+          0.028576996422655588
+        ]
+      },
+      {
+        "field": "Date",
+        "value": "15 November 2026",
+        "page": 1,
+        "box": [
+          0.36437908496732024,
+          0.22856029286897453,
+          0.559433813686117,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "To",
+        "value": "Harbour Documentation Agency",
+        "page": 1,
+        "box": [
+          0.36437908496732024,
+          0.2575827173897913,
+          0.559433813686117,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Shipment",
+        "value": "DCF-1001",
+        "page": 1,
+        "box": [
+          0.36437908496732024,
+          0.28660514191060815,
+          0.559433813686117,
+          0.029022424520816804
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invoice",
+    "title": "Commercial Invoice",
+    "variant": "original",
+    "filename": "invoice",
+    "packetPages": [
+      2
+    ],
+    "formatReference": "Combined invoice and packing list, invoice section",
+    "evidence": [
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.03917050691244239,
+          0.17019543973941367,
+          0.1488225806451613,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 NOV 2026",
+        "page": 1,
+        "box": [
+          0.4423963133640553,
+          0.08387622149837133,
+          0.2653387096774194,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4435483870967742,
+          0.19381107491856678,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.44218241042345274,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Packing list quantity",
+        "value": "480 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.4788273615635179,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,200 kg",
+        "page": 1,
+        "box": [
+          0.16359447004608296,
+          0.5724755700325733,
+          0.06187096774193549,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Amount (USD)",
+        "value": "4,000.00",
+        "page": 1,
+        "box": [
+          0.8064516129032258,
+          0.7068403908794788,
+          0.06277419354838709,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "packing",
+    "title": "Packing List",
+    "variant": "original",
+    "filename": "packing",
+    "packetPages": [
+      2
+    ],
+    "formatReference": "Combined invoice and packing list, packing section",
+    "evidence": [
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.03917050691244239,
+          0.17019543973941367,
+          0.1488225806451613,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 NOV 2026",
+        "page": 1,
+        "box": [
+          0.4423963133640553,
+          0.08387622149837133,
+          0.2653387096774194,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4435483870967742,
+          0.19381107491856678,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.44218241042345274,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "480 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.4788273615635179,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,200 kg",
+        "page": 1,
+        "box": [
+          0.16359447004608296,
+          0.5724755700325733,
+          0.06187096774193549,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Amount (USD)",
+        "value": "4,000.00",
+        "page": 1,
+        "box": [
+          0.8064516129032258,
+          0.7068403908794788,
+          0.06277419354838709,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "origin",
+    "title": "Certificate of Origin",
+    "variant": "original",
+    "filename": "origin",
+    "packetPages": [
+      4
+    ],
+    "formatReference": "Non-preferential origin certificate and Malaysia MITI format",
+    "evidence": [
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.6382488479262672,
+          0.3306188925081433,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "credit",
+    "title": "Documentary Credit - MT700 Style",
+    "variant": "original",
+    "filename": "credit",
+    "packetPages": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "formatReference": "Documentary credit printout and SWIFT format reference",
+    "evidence": [],
+    "pageCount": 4
+  },
+  {
+    "id": "bill-of-lading",
+    "title": "Ocean Bill of Lading",
+    "variant": "original",
+    "filename": "bill-of-lading",
+    "packetPages": [],
+    "formatReference": "Hapag-Lloyd published ocean bill of lading specimen",
+    "evidence": [
+      {
+        "field": "Bill of lading reference",
+        "value": "DEMO-BL-001",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.2211968096212469,
+          0.10729191274903535,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Shipper",
+        "value": "Selat Cocoa Trading Sdn. Bhd.",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.2211968096212469,
+          0.2080872509646429,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Consignee",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.26359599671496775,
+          0.14323962516733602,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Notify party",
+        "value": "Harbour Documentation Agency",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.26359599671496775,
+          0.21921017402945114,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Vessel / voyage",
+        "value": "MV Specimen / DEMO-V01",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3059951838086886,
+          0.19422789195999685,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Port of loading",
+        "value": "Port Klang, Malaysia",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3059951838086886,
+          0.14321993857784077,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Port of discharge",
+        "value": "Chattogram Port",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3483943709024095,
+          0.11150484290101582,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Container reference",
+        "value": "DEMO-CONTAINER-01",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3483943709024095,
+          0.17312386802110402,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Freight terms",
+        "value": "Prepaid - fictional",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.39079355799613036,
+          0.12126939129065281,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Shipped-on-board date",
+        "value": "17 November 2026",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.39079355799613036,
+          0.1296755650051185,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Description of goods",
+        "value": "Packaged chocolate",
+        "page": 1,
+        "box": [
+          0.07681707221041027,
+          0.45579822107153295,
+          0.28210882746672966,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Packages",
+        "value": "100 cartons",
+        "page": 1,
+        "box": [
+          0.35892589967713995,
+          0.45579822107153295,
+          0.28210882746672966,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,320 kg",
+        "page": 1,
+        "box": [
+          0.6410347271438696,
+          0.45579822107153295,
+          0.28214820064572016,
+          0.029022424520816804
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fitness",
+    "title": "Fitness for Human Consumption Certificate",
+    "variant": "original",
+    "filename": "fitness",
+    "packetPages": [
+      6
+    ],
+    "formatReference": "Human consumption certificate and Malaysia MOH guidance",
+    "evidence": [
+      {
+        "field": "LC reference",
+        "value": "DEMO-LC-001 / 10 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.3135179153094462,
+          0.2388824884792627,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Proforma reference",
+        "value": "DEMO-PI-001 / 8 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.3786644951140065,
+          0.22556797235023043,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.44136807817589574,
+          0.2830046082949309,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Product",
+        "value": "Packaged chocolate / lot DEMO-CH-2611",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.505700325732899,
+          0.27717857142857144,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "HS reference",
+        "value": "18069000",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.5537459283387622,
+          0.06661751152073733,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.5936482084690554,
+          0.060776497695852534,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Quality",
+        "value": "Packaged food",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.6319218241042345,
+          0.09991129032258064,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Packages",
+        "value": "100 cartons",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.6685667752442996,
+          0.07825460829493089,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Product / batch attestation",
+        "value": "Batch-specific attestation not stated",
+        "page": 1,
+        "box": [
+          0.14055299539170507,
+          0.7027687296416938,
+          0.23642626728110597,
+          0.013843648208469055
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "radioactivity",
+    "title": "Radioactivity Test Certificate",
+    "variant": "original",
+    "filename": "radioactivity",
+    "packetPages": [
+      7
+    ],
+    "formatReference": "Radiation test certificate",
+    "evidence": [
+      {
+        "field": "LC reference",
+        "value": "DEMO-LC-001 / 10 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.3135179153094462,
+          0.2388824884792627,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Proforma reference",
+        "value": "DEMO-PI-001 / 8 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.3786644951140065,
+          0.22556797235023043,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.44136807817589574,
+          0.2830046082949309,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Product",
+        "value": "Packaged chocolate / lot DEMO-CH-2611",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.505700325732899,
+          0.27717857142857144,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "HS reference",
+        "value": "18069000",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.5537459283387622,
+          0.06661751152073733,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.5936482084690554,
+          0.060776497695852534,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Quality",
+        "value": "Packaged food",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.6319218241042345,
+          0.09991129032258064,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Packages",
+        "value": "100 cartons",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.6685667752442996,
+          0.07825460829493089,
+          0.013843648208469055
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "proforma",
+    "title": "Proforma Invoice",
+    "variant": "original",
+    "filename": "proforma",
+    "packetPages": [
+      12
+    ],
+    "formatReference": "Proforma invoice and DHL invoice guidance",
+    "evidence": [
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4942396313364055,
+          0.3322475570032573,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "insurance",
+    "title": "Marine Insurance Cover Note",
+    "variant": "original",
+    "filename": "insurance",
+    "packetPages": [
+      13
+    ],
+    "formatReference": "Marine cover note and Republic Insurance marine declaration format",
+    "evidence": [],
+    "pageCount": 1
+  },
+  {
+    "id": "manifest",
+    "title": "Sea Manifest / IGM Reference Record",
+    "variant": "original",
+    "filename": "manifest",
+    "packetPages": [],
+    "formatReference": "Bangladesh Customs ASYCUDA document library",
+    "evidence": [
+      {
+        "field": "Manifest reference",
+        "value": "DEMO-IGM-001",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.2211968096212469,
+          0.11849358217182455,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Carrier / agent",
+        "value": "Demonstration Ocean Lines",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.2211968096212469,
+          0.1884203480589023,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Vessel / voyage",
+        "value": "MV Specimen / DEMO-V01",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.26359599671496775,
+          0.19422789195999685,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Port",
+        "value": "Chattogram Port",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.26359599671496775,
+          0.11150484290101582,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Bill of lading",
+        "value": "DEMO-BL-001",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3059951838086886,
+          0.10729191274903535,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Consignee",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3059951838086886,
+          0.14323962516733602,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Container reference",
+        "value": "DEMO-CONTAINER-01",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3483943709024095,
+          0.17312386802110402,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Packages",
+        "value": "100 cartons",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3483943709024095,
+          0.07789983463264824,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Record date",
+        "value": "20 November 2026",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.39079355799613036,
+          0.1296755650051185,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Filing status",
+        "value": "Not filed; fictional reference only",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.39079355799613036,
+          0.22570674856287898,
+          0.013362842944836514
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bsti",
+    "title": "Imported Goods Clearance Certificate",
+    "variant": "original",
+    "filename": "bsti",
+    "packetPages": [],
+    "formatReference": "BSTI Regulations 2022, Form 4",
+    "evidence": [
+      {
+        "field": "Specimen reference",
+        "value": "DEMO-BSTI-NOT-VALID-001",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.2211968096212469,
+          0.21647373808961334,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.2211968096212469,
+          0.14323962516733602,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Product",
+        "value": "Packaged chocolate, 2 kg trade units",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.26359599671496775,
+          0.24531459170013387,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.26359599671496775,
+          0.06157965194109773,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3059951838086886,
+          0.153338845578392,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Bill of lading",
+        "value": "DEMO-BL-001",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3059951838086886,
+          0.10729191274903535,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Batch / lot",
+        "value": "DEMO-CH-2611",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3483943709024095,
+          0.11693834160170093,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3483943709024095,
+          0.06207181667847862,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Stage",
+        "value": "Document review",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.39079355799613036,
+          0.11987164343649107,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Decision",
+        "value": "Pending",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.39079355799613036,
+          0.05506339081817466,
+          0.013362842944836514
+        ]
+      }
+    ]
+  },
+  {
+    "id": "invoice",
+    "title": "Commercial Invoice",
+    "variant": "quantity-alternative",
+    "filename": "invoice--quantity-alternative",
+    "packetPages": [
+      2
+    ],
+    "formatReference": "Combined invoice and packing list, invoice section",
+    "evidence": [
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.03917050691244239,
+          0.17019543973941367,
+          0.1488225806451613,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 NOV 2026",
+        "page": 1,
+        "box": [
+          0.4423963133640553,
+          0.08387622149837133,
+          0.2653387096774194,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4435483870967742,
+          0.19381107491856678,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "480 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.44218241042345274,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Packing list quantity",
+        "value": "480 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.4788273615635179,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,200 kg",
+        "page": 1,
+        "box": [
+          0.16359447004608296,
+          0.5724755700325733,
+          0.06187096774193549,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Amount (USD)",
+        "value": "3,840.00",
+        "page": 1,
+        "box": [
+          0.8064516129032258,
+          0.7068403908794788,
+          0.06277419354838709,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "packing",
+    "title": "Packing List",
+    "variant": "quantity-only",
+    "filename": "packing--quantity-only",
+    "packetPages": [
+      2
+    ],
+    "formatReference": "Combined invoice and packing list, packing section",
+    "evidence": [
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.03917050691244239,
+          0.17019543973941367,
+          0.1488225806451613,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 NOV 2026",
+        "page": 1,
+        "box": [
+          0.4423963133640553,
+          0.08387622149837133,
+          0.2653387096774194,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4435483870967742,
+          0.19381107491856678,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.44218241042345274,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.4788273615635179,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,200 kg",
+        "page": 1,
+        "box": [
+          0.16359447004608296,
+          0.5724755700325733,
+          0.06187096774193549,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Amount (USD)",
+        "value": "4,000.00",
+        "page": 1,
+        "box": [
+          0.8064516129032258,
+          0.7068403908794788,
+          0.06277419354838709,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "packing",
+    "title": "Packing List",
+    "variant": "weight-only",
+    "filename": "packing--weight-only",
+    "packetPages": [
+      2
+    ],
+    "formatReference": "Combined invoice and packing list, packing section",
+    "evidence": [
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.03917050691244239,
+          0.17019543973941367,
+          0.1488225806451613,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 NOV 2026",
+        "page": 1,
+        "box": [
+          0.4423963133640553,
+          0.08387622149837133,
+          0.2653387096774194,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4435483870967742,
+          0.19381107491856678,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.44218241042345274,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "480 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.4788273615635179,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,320 kg",
+        "page": 1,
+        "box": [
+          0.16359447004608296,
+          0.5724755700325733,
+          0.06187096774193549,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Amount (USD)",
+        "value": "4,000.00",
+        "page": 1,
+        "box": [
+          0.8064516129032258,
+          0.7068403908794788,
+          0.06277419354838709,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "packing",
+    "title": "Packing List",
+    "variant": "both",
+    "filename": "packing--both",
+    "packetPages": [
+      2
+    ],
+    "formatReference": "Combined invoice and packing list, packing section",
+    "evidence": [
+      {
+        "field": "Importer",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.03917050691244239,
+          0.17019543973941367,
+          0.1488225806451613,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 NOV 2026",
+        "page": 1,
+        "box": [
+          0.4423963133640553,
+          0.08387622149837133,
+          0.2653387096774194,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Country of origin",
+        "value": "Malaysia",
+        "page": 1,
+        "box": [
+          0.4435483870967742,
+          0.19381107491856678,
+          0.06362903225806452,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Invoice quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.44218241042345274,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.5990783410138248,
+          0.4788273615635179,
+          0.0654516129032258,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,320 kg",
+        "page": 1,
+        "box": [
+          0.16359447004608296,
+          0.5724755700325733,
+          0.06187096774193549,
+          0.014657980456026058
+        ]
+      },
+      {
+        "field": "Amount (USD)",
+        "value": "4,000.00",
+        "page": 1,
+        "box": [
+          0.8064516129032258,
+          0.7068403908794788,
+          0.06277419354838709,
+          0.014657980456026058
+        ]
+      }
+    ],
+    "pageCount": 1
+  },
+  {
+    "id": "bill-of-lading",
+    "title": "Ocean Bill of Lading",
+    "variant": "weight-only",
+    "filename": "bill-of-lading--weight-only",
+    "packetPages": [],
+    "formatReference": "Hapag-Lloyd published ocean bill of lading specimen",
+    "evidence": [
+      {
+        "field": "Bill of lading reference",
+        "value": "DEMO-BL-001",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.2211968096212469,
+          0.10729191274903535,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Shipper",
+        "value": "Selat Cocoa Trading Sdn. Bhd.",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.2211968096212469,
+          0.2080872509646429,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Consignee",
+        "value": "Meghna Trading Ltd.",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.26359599671496775,
+          0.14323962516733602,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Notify party",
+        "value": "Harbour Documentation Agency",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.26359599671496775,
+          0.21921017402945114,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Vessel / voyage",
+        "value": "MV Specimen / DEMO-V01",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3059951838086886,
+          0.19422789195999685,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Port of loading",
+        "value": "Port Klang, Malaysia",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3059951838086886,
+          0.14321993857784077,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Port of discharge",
+        "value": "Chattogram Port",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.3483943709024095,
+          0.11150484290101582,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Container reference",
+        "value": "DEMO-CONTAINER-01",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.3483943709024095,
+          0.17312386802110402,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Freight terms",
+        "value": "Prepaid - fictional",
+        "page": 1,
+        "box": [
+          0.08792030868572329,
+          0.39079355799613036,
+          0.12126939129065281,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Shipped-on-board date",
+        "value": "17 November 2026",
+        "page": 1,
+        "box": [
+          0.511103236475313,
+          0.39079355799613036,
+          0.1296755650051185,
+          0.013362842944836514
+        ]
+      },
+      {
+        "field": "Description of goods",
+        "value": "Packaged chocolate",
+        "page": 1,
+        "box": [
+          0.07681707221041027,
+          0.45579822107153295,
+          0.28210882746672966,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Packages",
+        "value": "100 cartons",
+        "page": 1,
+        "box": [
+          0.35892589967713995,
+          0.45579822107153295,
+          0.28210882746672966,
+          0.029022424520816804
+        ]
+      },
+      {
+        "field": "Gross weight",
+        "value": "1,200 kg",
+        "page": 1,
+        "box": [
+          0.6410347271438696,
+          0.45579822107153295,
+          0.28214820064572016,
+          0.029022424520816804
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fitness",
+    "title": "Fitness for Human Consumption Certificate",
+    "variant": "attestation-completed",
+    "filename": "fitness--attestation-completed",
+    "packetPages": [
+      6
+    ],
+    "formatReference": "Human consumption certificate and Malaysia MOH guidance",
+    "evidence": [
+      {
+        "field": "LC reference",
+        "value": "DEMO-LC-001 / 10 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.3135179153094462,
+          0.2388824884792627,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Proforma reference",
+        "value": "DEMO-PI-001 / 8 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.3786644951140065,
+          0.22556797235023043,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Invoice reference",
+        "value": "DEMO-INV-2026-014 / 15 November 2026",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.44136807817589574,
+          0.2830046082949309,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Product",
+        "value": "Packaged chocolate / lot DEMO-CH-2611",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.505700325732899,
+          0.27717857142857144,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "HS reference",
+        "value": "18069000",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.5537459283387622,
+          0.06661751152073733,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Quantity",
+        "value": "500 units",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.5936482084690554,
+          0.060776497695852534,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Quality",
+        "value": "Packaged food",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.6319218241042345,
+          0.09991129032258064,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Packages",
+        "value": "100 cartons",
+        "page": 1,
+        "box": [
+          0.4308755760368664,
+          0.6685667752442996,
+          0.07825460829493089,
+          0.013843648208469055
+        ]
+      },
+      {
+        "field": "Product / batch attestation",
+        "value": "Attestation recorded for lot DEMO-CH-2611",
+        "page": 1,
+        "box": [
+          0.14055299539170507,
+          0.7027687296416938,
+          0.28965437788018433,
+          0.013843648208469055
+        ]
+      }
+    ],
+    "pageCount": 1
+  }
+]

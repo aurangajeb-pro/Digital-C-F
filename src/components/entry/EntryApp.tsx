@@ -4,6 +4,8 @@ import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router'
 import { tr } from '../../data/catalog';
 import type { Lang, Role, Screen } from '../../types/cleardesk';
 import { TopHeader } from '../layout/TopHeader';
+import { ImporterWorkspace } from '../importer/ImporterWorkspace';
+import { readShipments, shipmentStorageKey, type ImporterShipment } from '../importer/shipments';
 import { HomeWorkspaceScreen, LanguageScreen, LoginScreen } from './EntryScreens';
 
 const preferenceKey = 'cleardesk.entry.language';
@@ -22,18 +24,33 @@ function readRole(): Role {
 export function EntryApp() {
   const [lang, setLang] = useState(readLanguage);
   const [role, setRole] = useState(readRole);
+  const [shipments, setShipments] = useState(readShipments);
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
   const workspace = role === 'cnf' ? '/agency' : '/importer';
   const returnTo = location.state?.returnTo;
   const screen: Screen = path === '/' ? 'language' :
-    path === '/agency' ? 'cnf' : path === '/importer' ? 'importer' :
+    path === '/agency' ? 'cnf' : path.startsWith('/importer') ? 'importer' :
     path.startsWith('/sign-in/') ? 'login' : 'home';
 
   useEffect(() => {
     document.documentElement.lang = path === '/' ? 'bn' : lang || 'bn';
   }, [lang, path]);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [path]);
+
+  useEffect(() => {
+    localStorage.setItem(shipmentStorageKey, JSON.stringify(shipments));
+  }, [shipments]);
+
+  function saveShipment(next: ImporterShipment) {
+    setShipments((previous) => previous.some((item) => item.id === next.id)
+      ? previous.map((item) => item.id === next.id ? next : item)
+      : [next, ...previous]);
+  }
 
   function selectLanguage(next: Lang) {
     localStorage.setItem(preferenceKey, next);
@@ -53,7 +70,10 @@ export function EntryApp() {
     navigate('/workspaces', { replace: true });
   }
 
-  const goBack = screen === 'login' ? () => navigate('/workspaces', { replace: true })
+  const shipmentRoute = path.match(/^(\/importer\/shipments\/[^/]+)\/(details|documents|submitted)$/);
+  const goBack = role === 'importer' && shipmentRoute
+    ? () => navigate(shipmentRoute[2] === 'documents' ? `${shipmentRoute[1]}/details` : '/importer')
+    : screen === 'login' ? () => navigate('/workspaces', { replace: true })
     : screen === 'home' && path === '/workspaces'
       ? () => navigate('/', { replace: true, state: { returnTo: '/workspaces' } })
       : undefined;
@@ -62,6 +82,7 @@ export function EntryApp() {
     if (!lang) return <Navigate to="/" replace />;
     if (!role) return <Navigate to={`/sign-in/${target}`} replace />;
     if (role !== target) return <Navigate to={workspace} replace />;
+    if (target === 'importer') return <ImporterWorkspace lang={lang} shipments={shipments} save={saveShipment} />;
     const title = target === 'cnf'
       ? tr(lang, 'C&F Agency', 'সিএন্ডএফ এজেন্সি')
       : tr(lang, 'Import and Export', 'আমদানি ও রপ্তানি');
@@ -103,7 +124,7 @@ export function EntryApp() {
               <LoginScreen key={target} lang={lang} target={target} onSuccess={signIn} />
             } />
           ))}
-          <Route path="/importer" element={renderWorkspace('importer')} />
+          <Route path="/importer/*" element={renderWorkspace('importer')} />
           <Route path="/agency" element={renderWorkspace('cnf')} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

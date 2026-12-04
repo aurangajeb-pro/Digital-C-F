@@ -1,0 +1,304 @@
+import { useRef, useState } from 'react';
+import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
+import { ArrowRight, CheckCircle2, FileText, Plus, Upload } from 'lucide-react';
+import { label, tr } from '../../data/catalog';
+import type { Lang } from '../../types/cleardesk';
+import { DocumentPreview, UploadPreview } from './DocumentPreview';
+import { ShipmentDetailsView } from './ShipmentDetailsView';
+import {
+  collectionDocuments, collectionProgress, isWalkthroughShipment, newShipment,
+  type CollectionDocument, type ImporterShipment, type ShipmentDetails,
+} from './shipments';
+
+const base = '/importer/shipments';
+
+export function ImporterWorkspace({ lang, shipments, save }: {
+  lang: Lang; shipments: ImporterShipment[]; save: (shipment: ImporterShipment) => void;
+}) {
+  const navigate = useNavigate();
+
+  function startShipment() {
+    const shipment = newShipment(shipments);
+    save(shipment);
+    navigate(`${base}/${shipment.id}/details`);
+  }
+
+  return (
+    <section className="mx-auto max-w-[1080px] px-5 py-9 sm:px-8 md:py-12">
+      <Routes>
+        <Route index element={<ShipmentDashboard lang={lang} shipments={shipments} onNew={startShipment} />} />
+        <Route path="shipments/:id/details" element={<ShipmentView lang={lang} shipments={shipments} save={save} view="details" />} />
+        <Route path="shipments/:id/documents" element={<ShipmentView lang={lang} shipments={shipments} save={save} view="documents" />} />
+        <Route path="shipments/:id/submitted" element={<ShipmentView lang={lang} shipments={shipments} save={save} view="submitted" />} />
+        <Route path="*" element={<Navigate to="/importer" replace />} />
+      </Routes>
+    </section>
+  );
+}
+
+function ShipmentDashboard({ lang, shipments, onNew }: {
+  lang: Lang; shipments: ImporterShipment[]; onNew: () => void;
+}) {
+  const t = (en: string, bn: string) => tr(lang, en, bn);
+  const navigate = useNavigate();
+  const number = (value: number) => new Intl.NumberFormat(lang).format(value);
+  return (
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1>{t('Import shipments', 'আমদানি চালান')}</h1>
+        {!!shipments.length && <button type="button" onClick={onNew} className="cd-btn cd-btn-primary"><Plus size={19} aria-hidden="true" />{t('New shipment', 'নতুন চালান')}</button>}
+      </div>
+      {!shipments.length ? (
+        <div className="cd-surface mt-7 flex flex-col items-center px-6 py-14 text-center">
+          <div className="mb-4 grid size-14 place-items-center rounded-lg bg-[#DDEEEC] text-[#276B6A]"><FileText size={27} aria-hidden="true" /></div>
+          <h2>{t('No shipments yet', 'এখনো কোনো চালান নেই')}</h2>
+          <p className="mt-2 text-[#4A5958]">{t('Create a shipment to begin collecting documents.', 'নথি সংগ্রহ শুরু করতে একটি চালান তৈরি করুন।')}</p>
+          <button type="button" onClick={onNew} className="cd-btn cd-btn-primary mt-5"><Plus size={19} aria-hidden="true" />{t('New shipment', 'নতুন চালান')}</button>
+        </div>
+      ) : (
+        <ul className="mt-7 grid gap-3" aria-label={t('Shipment history', 'চালানের ইতিহাস')}>
+          {shipments.map((shipment) => {
+            const progress = collectionProgress(shipment);
+            const submitted = shipment.status === 'submitted';
+            return (
+              <li key={shipment.id} className="cd-surface flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-5">
+                <div className="min-w-0 flex-1">
+                  <p className="cd-small cd-mono text-[#4A5958]">{shipment.id}</p>
+                  <h2 className="break-words text-xl">{shipment.details.company || t('New shipment', 'নতুন চালান')}</h2>
+                  {shipment.details.product && <p className="cd-small mt-0.5">{label(lang, shipment.details.product)} · {label(lang, shipment.details.port)}</p>}
+                </div>
+                <div>
+                  <span className={`cd-tag ${submitted ? 'cd-tag-info' : 'cd-tag-neutral'}`}>{submitted ? t('Submitted', 'জমা হয়েছে') : t('Draft', 'খসড়া')}</span>
+                  {!!progress.total && <p className="cd-small mt-1">{t(`${number(progress.count)} of ${number(progress.total)} collected`, `${number(progress.total)}টির মধ্যে ${number(progress.count)}টি সংগ্রহ হয়েছে`)}</p>}
+                  {submitted && <p className="cd-small text-[#4A5958]">{t('Awaiting C&F review', 'সিএন্ডএফ পর্যালোচনার অপেক্ষায়')}</p>}
+                </div>
+                <button type="button" className="cd-btn cd-btn-secondary" onClick={() =>
+                  navigate(`${base}/${shipment.id}/${submitted ? 'submitted' : isWalkthroughShipment(shipment.details) ? 'documents' : 'details'}`)}>
+                  {submitted ? t('View submission', 'জমা দেওয়া চালান দেখুন') : t('Continue', 'এগিয়ে যান')}
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </>
+  );
+}
+
+function ShipmentView({ lang, shipments, save, view }: {
+  lang: Lang; shipments: ImporterShipment[]; save: (shipment: ImporterShipment) => void;
+  view: 'details' | 'documents' | 'submitted';
+}) {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const shipment = shipments.find((item) => item.id === id);
+  if (!shipment) return <Navigate to="/importer" replace />;
+  const url = `${base}/${shipment.id}`;
+  const t = (en: string, bn: string) => tr(lang, en, bn);
+  const details = shipment.details;
+  const valid = isWalkthroughShipment(details);
+  if (view === 'submitted' && shipment.status !== 'submitted') return <Navigate to={`${url}/details`} replace />;
+  if (view !== 'submitted' && shipment.status === 'submitted') return <Navigate to={`${url}/submitted`} replace />;
+  if (view === 'documents' && !valid) return <Navigate to={`${url}/details`} replace />;
+
+  function updateDetails(next: ShipmentDetails) {
+    const nextDocuments = new Set(collectionDocuments(next).map((document) => document.id));
+    const orphaned = collectionDocuments(details).some((document) => shipment?.attachments[document.id] && !nextDocuments.has(document.id));
+    if (orphaned && !window.confirm(t(
+      'This change hides a document from the checklist. Its attachment will stay with the draft.',
+      'এই পরিবর্তনে একটি নথি তালিকা থেকে লুকানো হবে। সংযুক্তি খসড়ায় থাকবে।',
+    ))) return false;
+    if (shipment) save({ ...shipment, details: next });
+    return true;
+  }
+
+  return (
+    <>
+      <p className="cd-small cd-mono mb-2 font-medium text-[#276B6A]">{shipment.id}</p>
+      {view === 'details' && <ShipmentDetailsView lang={lang} details={details} onChange={updateDetails}
+        onContinue={() => navigate(`${url}/documents`)} />}
+      {view === 'documents' && <DocumentCollection key={shipment.id} lang={lang} shipment={shipment} save={save}
+        onEdit={() => navigate(`${url}/details`)}
+        onSubmit={() => {
+          save({ ...shipment, status: 'submitted', submittedAt: new Date().toISOString() });
+          navigate(`${url}/submitted`, { replace: true });
+        }} />}
+      {view === 'submitted' && <Submission lang={lang} shipment={shipment} />}
+    </>
+  );
+}
+
+function DocumentCollection({ lang, shipment, save, onEdit, onSubmit }: {
+  lang: Lang; shipment: ImporterShipment; save: (shipment: ImporterShipment) => void;
+  onEdit: () => void; onSubmit: () => void;
+}) {
+  const documents = collectionDocuments(shipment.details);
+  const [previewId, setPreviewId] = useState('');
+  const [upload, setUpload] = useState<CollectionDocument>();
+  const [error, setError] = useState(false);
+  const [confirm, setConfirm] = useState(false);
+  const previewPanel = useRef<HTMLElement>(null);
+  const t = (en: string, bn: string) => tr(lang, en, bn);
+  const number = (value: number) => new Intl.NumberFormat(lang).format(value);
+  const { count, total, missing } = collectionProgress(shipment);
+  const selected = documents.find((item) => item.id === previewId) ?? documents[0];
+
+  function attachSample(item: CollectionDocument) {
+    save({ ...shipment, attachments: { ...shipment.attachments, [item.id]: { kind: 'sample' } } });
+    setPreviewId(item.id);
+    setUpload(undefined);
+    setError(false);
+    setConfirm(false);
+  }
+
+  function remove(item: CollectionDocument) {
+    if (item.stage === 'reference') save({ ...shipment, manifestReference: '' });
+    else {
+      const attachments = { ...shipment.attachments };
+      delete attachments[item.id];
+      save({ ...shipment, attachments });
+    }
+    setConfirm(false);
+  }
+
+  function documentCard(item: CollectionDocument) {
+    const attachment = shipment.attachments[item.id];
+    const reference = item.stage === 'reference';
+    const attached = reference ? !!shipment.manifestReference : attachment?.kind === 'sample';
+    const name = label(lang, item.name);
+    return (
+      <li key={item.id} className={`cd-surface p-4 ${selected.id === item.id ? 'border-[#276B6A]' : ''}`}>
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <h3 className="min-w-0 flex-1 text-base">{name}</h3>
+          <span className={`cd-tag ${attached ? 'cd-tag-success' : 'cd-tag-neutral'}`}>
+            {reference
+              ? (attached ? t('Recorded', 'লেখা হয়েছে') : t('Not recorded', 'লেখা হয়নি'))
+              : (attached ? t('Uploaded', 'আপলোড হয়েছে') : t('Not uploaded', 'আপলোড হয়নি'))}
+          </span>
+        </div>
+        <p className="cd-small mt-1 text-[#4A5958]">{label(lang, item.issuer)} · {item.purpose[lang === 'bn' ? 1 : 0]}</p>
+        {reference && attached && <p className="cd-small cd-mono mt-1 break-all">{shipment.manifestReference}</p>}
+        <div className="mt-3 flex flex-wrap gap-2">
+          <button type="button" className="cd-btn cd-btn-secondary" aria-label={reference
+            ? t('Record manifest reference', 'ম্যানিফেস্ট রেফারেন্স লিখুন')
+            : `${attached ? t('Replace', 'বদলান') : t('Upload', 'আপলোড করুন')} · ${name}`}
+            onClick={() => { setPreviewId(item.id); setUpload(item); }}>
+            <Upload size={17} aria-hidden="true" />
+            {reference ? (attached ? t('Edit reference', 'রেফারেন্স সম্পাদনা করুন') : t('Record reference', 'রেফারেন্স লিখুন'))
+              : attached ? t('Replace', 'বদলান') : t('Upload', 'আপলোড করুন')}
+          </button>
+          <button type="button" className="cd-btn cd-btn-text" aria-label={`${t('Preview', 'পূর্বরূপ')} · ${name}`}
+            aria-pressed={selected.id === item.id} onClick={() => {
+              setPreviewId(item.id);
+              if (window.matchMedia('(max-width: 1023px)').matches) {
+                previewPanel.current?.focus();
+                previewPanel.current?.scrollIntoView({ block: 'start' });
+              }
+            }}>{t('Preview', 'পূর্বরূপ')}</button>
+          {(attached || attachment) && <button type="button" className="cd-btn cd-btn-text" aria-label={`${t('Remove', 'সরান')} · ${name}`}
+            onClick={() => remove(item)}>{t('Remove', 'সরান')}</button>}
+        </div>
+      </li>
+    );
+  }
+
+  return (
+    <>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1>{t('Collect documents', 'নথি সংগ্রহ করুন')}</h1>
+          <p className="mt-2 text-[#4A5958]">{shipment.details.company} · {label(lang, shipment.details.product)} · {label(lang, shipment.details.port)}</p>
+        </div>
+        <button type="button" className="cd-btn cd-btn-secondary" onClick={onEdit}>{t('Edit shipment details', 'চালানের বিবরণ সম্পাদনা করুন')}</button>
+      </div>
+      <div className="cd-surface my-6 p-4">
+        <label className="block font-medium" htmlFor="collection-progress">
+          {t(`${number(count)} of ${number(total)} required documents collected`, `প্রয়োজনীয় ${number(total)}টি নথির মধ্যে ${number(count)}টি সংগ্রহ হয়েছে`)}
+        </label>
+        <progress id="collection-progress" className="mt-2 block h-2 w-full overflow-hidden rounded-full [&::-webkit-progress-bar]:bg-[#DDEEEC] [&::-webkit-progress-value]:bg-[#276B6A] [&::-moz-progress-bar]:bg-[#276B6A]" max={total} value={count} />
+      </div>
+      <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[1.15fr_1fr]">
+        <div className="min-w-0 space-y-5">
+          {([
+            [undefined, t('Required documents', 'প্রয়োজনীয় নথি')],
+            ['supporting', t('Supporting documents', 'সহায়ক নথি')],
+            ['reference', t('Carrier reference', 'পরিবহন রেফারেন্স')],
+            ['later', t('Later clearance', 'পরবর্তী ছাড়পত্র')],
+          ] as const).map(([stage, title]) => (
+            <section key={stage ?? 'required'}>
+              <h2 className="mb-2 text-lg">{title}</h2>
+              <ul className="grid gap-2.5">{documents.filter((item) => item.stage === stage).map(documentCard)}</ul>
+            </section>
+          ))}
+        </div>
+        <aside ref={previewPanel} tabIndex={-1} aria-labelledby="document-preview-title"
+          className="cd-surface min-w-0 scroll-mt-36 overflow-hidden lg:sticky lg:top-24">
+          <div className="border-b border-[#276B6A]/20 p-4">
+            <h2 id="document-preview-title" className="text-lg">{label(lang, selected.name)}</h2>
+            <p className="cd-small mt-1 text-[#4A5958]">{selected.purpose[lang === 'bn' ? 1 : 0]}</p>
+          </div>
+          <DocumentPreview key={selected.id} lang={lang} item={selected} attachment={shipment.attachments[selected.id]} showSample={selected.stage === 'reference'} />
+        </aside>
+      </div>
+      <div className="cd-surface mt-6 p-4 sm:p-5">
+        {confirm ? (
+          <>
+            <h2 className="text-lg">{t('Submit this dossier?', 'এই চালানের নথি জমা দেবেন?')}</h2>
+            {!!missing.length && <>
+              <p className="mt-1 text-[#4A5958]">{t('These documents are still missing:', 'এই নথিগুলো এখনো যুক্ত হয়নি:')}</p>
+              <ul className="cd-small mt-2 grid list-disc gap-x-6 pl-5 sm:grid-cols-2">{missing.map((item) => <li key={item.id}>{label(lang, item.name)}</li>)}</ul>
+            </>}
+            <div className="mt-4 flex flex-wrap justify-end gap-2">
+              <button type="button" className="cd-btn cd-btn-secondary" onClick={() => setConfirm(false)}>{t('Keep collecting', 'সংগ্রহ চালিয়ে যান')}</button>
+              <button type="button" className="cd-btn cd-btn-primary" onClick={onSubmit}>{t('Confirm submission', 'জমা নিশ্চিত করুন')}</button>
+            </div>
+          </>
+        ) : (
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-lg">{t('Submit to C&F agency', 'সিএন্ডএফ এজেন্সিতে জমা দিন')}</h2>
+              {!!missing.length && <p className="cd-small text-[#4A5958]">{t(`${number(missing.length)} required documents still missing`, `প্রয়োজনীয় ${number(missing.length)}টি নথি এখনো যুক্ত হয়নি`)}</p>}
+              {error && <p role="alert" className="cd-small mt-1 text-[#A32C2C]">{t('Attach at least one document before submitting.', 'জমা দেওয়ার আগে অন্তত একটি নথি যুক্ত করুন।')}</p>}
+            </div>
+            <button type="button" className="cd-btn cd-btn-primary" onClick={() => {
+              const hasDocument = documents.some((item) => item.stage !== 'reference' && shipment.attachments[item.id]?.kind === 'sample');
+              setError(!hasDocument);
+              setConfirm(hasDocument);
+            }}>
+              {t('Submit dossier', 'চালানের নথি জমা দিন')} <ArrowRight size={17} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+      {upload && <UploadPreview key={upload.id} lang={lang} item={upload}
+        isReplace={!!shipment.attachments[upload.id]} reference={shipment.manifestReference}
+        onClose={() => setUpload(undefined)}
+        onChooseSample={() => attachSample(upload)}
+        onSaveReference={(manifestReference) => {
+          save({ ...shipment, manifestReference });
+          setUpload(undefined);
+        }} />}
+    </>
+  );
+}
+
+function Submission({ lang, shipment }: { lang: Lang; shipment: ImporterShipment }) {
+  const navigate = useNavigate();
+  const t = (en: string, bn: string) => tr(lang, en, bn);
+  const { count, total, missing } = collectionProgress(shipment);
+  const number = (value: number) => new Intl.NumberFormat(lang).format(value);
+  return (
+    <div className="cd-surface mt-4 max-w-[660px] p-6 sm:p-9">
+      <CheckCircle2 size={32} className="mb-3 text-[#276B6A]" aria-hidden="true" />
+      <h1>{t('Dossier submitted', 'চালানের নথি জমা হয়েছে')}</h1>
+      <p className="mt-2">{shipment.details.company} · {label(lang, shipment.details.product)}</p>
+      <p className="mt-2 text-[#4A5958]">{t(`${number(count)} of ${number(total)} required documents collected. Awaiting C&F review.`, `প্রয়োজনীয় ${number(total)}টি নথির মধ্যে ${number(count)}টি সংগ্রহ হয়েছে। সিএন্ডএফ পর্যালোচনার অপেক্ষায়।`)}</p>
+      {!!missing.length && <details className="mt-4">
+        <summary className="cursor-pointer font-medium text-[#276B6A]">{t('Missing documents', 'যুক্ত না হওয়া নথি')}</summary>
+        <ul className="cd-small mt-2 list-disc pl-5">{missing.map((item) => <li key={item.id}>{label(lang, item.name)}</li>)}</ul>
+      </details>}
+      <button type="button" className="cd-btn cd-btn-primary mt-6" onClick={() => navigate('/importer')}>{t('Back to shipments', 'চালানের তালিকায় ফিরুন')}</button>
+    </div>
+  );
+}
