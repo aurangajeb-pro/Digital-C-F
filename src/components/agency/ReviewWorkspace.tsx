@@ -22,13 +22,15 @@ function verdict(lang: Lang, check: Check, passes: boolean) {
 }
 
 export function DossierNav({ lang, shipment, active }: {
-  lang: Lang; shipment: ImporterShipment; active: CheckGroup | 'received';
+  lang: Lang; shipment: ImporterShipment; active: CheckGroup | 'received' | 'declaration' | 'report';
 }) {
   const base = `/agency/dossiers/${shipment.id}`;
   const items = [
     ['received', base, tr(lang, 'Received documents', 'প্রাপ্ত নথি')],
     ['verification', `${base}/verification`, tr(lang, 'Verification', 'তথ্য যাচাই')],
     ['compliance', `${base}/compliance`, tr(lang, 'Compliance', 'মানদণ্ড যাচাই')],
+    ['declaration', `${base}/declaration`, tr(lang, 'Declaration preview', 'ঘোষণার প্রিভিউ')],
+    ['report', `${base}/report`, tr(lang, 'Internal report', 'অভ্যন্তরীণ প্রতিবেদন')],
   ] as const;
   return <nav className="flex flex-wrap gap-2 border-b border-[#1F2D2C]/15 pb-3" aria-label={tr(lang, 'Dossier sections', 'চালানের বিভাগ')}>
     {items.map(([id, to, title]) => <Link key={id} to={to} aria-current={id === active ? 'page' : undefined}

@@ -1,4 +1,4 @@
-import { ArrowLeft, Globe, LogOut } from 'lucide-react';
+import { ArrowLeft, BookOpen, Globe, LogOut } from 'lucide-react';
 import type { Lang, Role, Screen } from '../../types/cleardesk';
 import { tr } from '../../data/catalog';
 
@@ -10,6 +10,7 @@ interface TopHeaderProps {
   onNavigate: (s: Screen) => void;
   onLogout: () => void;
   onBack?: () => void;
+  onGuide?: () => void;
 }
 
 export function TopHeader({
@@ -20,6 +21,7 @@ export function TopHeader({
   onNavigate,
   onLogout,
   onBack,
+  onGuide,
 }: TopHeaderProps) {
   if (screen === 'language' && !onBack) return null;
 
@@ -82,6 +84,9 @@ export function TopHeader({
               <span>{tr(lang, 'Language', 'ভাষা')}</span>
             </button>
           )}
+          {onGuide && <button type="button" onClick={onGuide} className="cd-btn cd-btn-text cd-btn-plain whitespace-nowrap">
+            <BookOpen size={18} aria-hidden="true" />{tr(lang, 'Guide', 'ব্যবহার নির্দেশিকা')}
+          </button>}
         </nav>
 
         {/* Zone 3: Session actions */}

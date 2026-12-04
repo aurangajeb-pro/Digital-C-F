@@ -9,6 +9,7 @@ import { dossierStatus, dueLabel, outstandingDocuments, statusLabel } from '../i
 import { collectionDocuments, collectionProgress, dossierDocuments, isCollected, isWalkthroughShipment, type ImporterShipment } from '../importer/shipments';
 import type { CheckGroup } from '../../data/reviewChecks';
 import { DossierNav, ReviewWorkspace, RunChecks } from './ReviewWorkspace';
+import { DeclarationWorkspace } from './DeclarationWorkspace';
 
 type Save = (shipment: ImporterShipment) => void;
 
@@ -22,6 +23,8 @@ export function AgencyWorkspace({ lang, shipments, save }: { lang: Lang; shipmen
         <Route path="dossiers/:id/collect" element={<AssignedDossier lang={lang} received={received} save={save} collect />} />
         {(['verification', 'compliance'] as const).map((group) => <Route key={group} path={`dossiers/:id/${group}/:checkId?`}
           element={<AssignedDossier lang={lang} received={received} save={save} group={group} />} />)}
+        {(['declaration', 'report'] as const).map((view) => <Route key={view} path={`dossiers/:id/${view}`}
+          element={<AssignedDossier lang={lang} received={received} save={save} view={view} />} />)}
         <Route path="*" element={<Navigate to="/agency" replace />} />
       </Routes>
     </section>
@@ -38,7 +41,7 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
   const [filter, setFilter] = useState('all');
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const number = new Intl.NumberFormat(lang);
-  const statuses = ['submitted', 'review', 'action', 'resubmitted'] as const;
+  const statuses = ['submitted', 'review', 'action', 'resubmitted', 'ready'] as const;
   const visible = received.filter((shipment) => {
     const { company, port, product } = shipment.details;
     const text = [shipment.id, company, port, product, label(lang, port), label(lang, product)].join(' ').toLowerCase();
@@ -133,12 +136,13 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
   </>;
 }
 
-function AssignedDossier({ lang, received, save, collect = false, group }: {
-  lang: Lang; received: ImporterShipment[]; save: Save; collect?: boolean; group?: CheckGroup;
+function AssignedDossier({ lang, received, save, collect = false, group, view }: {
+  lang: Lang; received: ImporterShipment[]; save: Save; collect?: boolean; group?: CheckGroup; view?: 'declaration' | 'report';
 }) {
   const { id } = useParams();
   const shipment = received.find((entry) => entry.id === id);
   if (!shipment) return <Navigate to="/agency" replace />;
+  if (view) return <DeclarationWorkspace key={`${shipment.id}-${view}`} lang={lang} shipment={shipment} view={view} />;
   if (group) return <ReviewWorkspace lang={lang} shipment={shipment} save={save} group={group} />;
   if (collect && !collectionDocuments(shipment.details).length) return <Navigate to={`/agency/dossiers/${shipment.id}`} replace />;
   return <>

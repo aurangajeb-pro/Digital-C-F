@@ -1,5 +1,5 @@
 import evidence from './documentEvidence.json';
-import { isWalkthroughShipment, type ImporterShipment } from '../components/importer/shipments';
+import { collectionProgress, dossierDocuments, isCollected, isWalkthroughShipment, type ImporterShipment } from '../components/importer/shipments';
 
 type Copy = readonly [en: string, bn: string];
 type Source = readonly [documentId: string, field: string, label: Copy];
@@ -102,4 +102,20 @@ export function replacementFixtures(documentId: string) {
 export function replacementIsCurrent(shipment: ImporterShipment, request: { documentId: string; replacementVersion?: string }) {
   const attachment = shipment.attachments[request.documentId];
   return !!request.replacementVersion && attachment?.kind === 'sample' && attachment.version === request.replacementVersion;
+}
+
+export function declarationReadiness(shipment: ImporterShipment) {
+  const supported = shipment.status === 'submitted' && isWalkthroughShipment(shipment.details);
+  const { missing } = collectionProgress(shipment);
+  const requests = dossierDocuments(shipment).filter((doc) => shipment.agency?.requests?.[doc.id] && !isCollected(shipment, doc));
+  const corrections = Object.values(shipment.agency?.evidenceRequests ?? {}).filter((request) => !request.resolved);
+  const checks = reviewChecks.map((check) => {
+    const result = evaluateCheck(shipment, check);
+    const review = shipment.agency?.reviews?.[check.id];
+    const evaluated = result && review?.signature === result.signature ? result : undefined;
+    const accepted = Boolean(evaluated?.passes && review?.accepted);
+    return { check, evaluated, accepted };
+  });
+  const ready = supported && !missing.length && !requests.length && !corrections.length && checks.every((check) => check.accepted);
+  return { supported, ready, missing, requests, corrections, checks };
 }

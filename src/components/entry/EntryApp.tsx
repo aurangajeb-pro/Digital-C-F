@@ -7,6 +7,7 @@ import { TopHeader } from '../layout/TopHeader';
 import { ImporterWorkspace } from '../importer/ImporterWorkspace';
 import { readShipments, shipmentStorageKey, type ImporterShipment } from '../importer/shipments';
 import { HomeWorkspaceScreen, LanguageScreen, LoginScreen } from './EntryScreens';
+import { WalkthroughGuide } from './WalkthroughGuide';
 
 const preferenceKey = 'cleardesk.entry.language';
 const sessionKey = 'cleardesk.entry.role';
@@ -71,8 +72,9 @@ export function EntryApp() {
   }
 
   const shipmentRoute = path.match(/^(\/importer\/shipments\/[^/]+)\/(details|documents|submitted|requests)$/);
-  const agencyRoute = path.match(/^(\/agency\/dossiers\/[^/]+)(\/(?:collect|verification|compliance))?(\/[^/]+)?$/);
-  const goBack = role === 'importer' && shipmentRoute
+  const agencyRoute = path.match(/^(\/agency\/dossiers\/[^/]+)(\/(?:collect|verification|compliance|declaration|report))?(\/[^/]+)?$/);
+  const goBack = path === '/guide' ? () => navigate(location.state?.guideFrom ?? (role ? workspace : '/workspaces'))
+    : role === 'importer' && shipmentRoute
     ? () => navigate(shipmentRoute[2] === 'documents' ? `${shipmentRoute[1]}/details`
       : shipmentRoute[2] === 'requests' ? `${shipmentRoute[1]}/submitted` : '/importer')
     : role === 'cnf' && agencyRoute
@@ -104,10 +106,12 @@ export function EntryApp() {
         }}
         onLogout={() => endSession('/workspaces')}
         onBack={goBack}
+        onGuide={lang && path !== '/' && path !== '/guide' ? () => navigate('/guide', { state: { guideFrom: path } }) : undefined}
       />
       <main>
         <Routes>
           <Route path="/" element={<LanguageScreen onSelectLang={selectLanguage} />} />
+          <Route path="/guide" element={lang ? <WalkthroughGuide lang={lang} /> : <Navigate to="/" replace />} />
           <Route path="/workspaces" element={
             !lang ? <Navigate to="/" replace /> :
             role ? <Navigate to={workspace} replace /> :

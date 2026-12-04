@@ -31,6 +31,7 @@ The prototype opens on language selection. After choosing Bangla or English, sel
 7. In C&F, select **Run verification**. Attach the invoice and packing list for the quantity comparison, the bill of lading for gross weight, and the BIN certificate for importer identity. The food fitness and radioactivity certificates have separate demo compliance checks.
 8. Open **Review** on a completed check to see the original document pages and highlighted fields. An officer can confirm a passing check or request a replacement with written instructions. Importers can see the request and its original evidence in the submitted dossier.
 9. As the importer, open the request, preview a prepared replacement and select **Submit replacement**. As C&F, run verification again, inspect the replacement and accept it if the check passes. A quantity-only replacement leaves the weight discrepancy open.
+10. Open **Declaration preview** to inspect available fields, their source documents and conflicts. **Internal report** offers a printable checklist of attachments, officer decisions, pending actions and deadlines. **Guide** opens the walkthrough from the navigation bar.
 
 The dropdowns show the catalogue, with only the choices for the prepared shipment enabled. **Choose my own file** and **I do not have it** are visible and disabled in the document previews.
 
