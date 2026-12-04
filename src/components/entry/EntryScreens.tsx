@@ -5,7 +5,7 @@ import {
   ClipboardList,
   PackageCheck,
 } from 'lucide-react';
-import { motion } from 'motion/react';
+import { m } from 'motion/react';
 import type { Lang, Role } from '../../types/cleardesk';
 import { tr } from '../../data/catalog';
 
@@ -23,7 +23,7 @@ export function LanguageScreen({
         </p>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <motion.button
+          <m.button
             type="button"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -40,9 +40,9 @@ export function LanguageScreen({
               <span>শুরু করুন</span>
               <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </span>
-          </motion.button>
+          </m.button>
 
-          <motion.button
+          <m.button
             type="button"
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -60,7 +60,7 @@ export function LanguageScreen({
               <span>Continue</span>
               <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </span>
-          </motion.button>
+          </m.button>
         </div>
       </div>
     </div>
@@ -84,7 +84,7 @@ export function HomeWorkspaceScreen({
       </div>
 
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <motion.button
+        <m.button
           type="button"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -112,9 +112,9 @@ export function HomeWorkspaceScreen({
             <span>{tr(lang, 'Sign in to importer workspace', 'আমদানিকারকের কর্মক্ষেত্রে লগইন')}</span>
             <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
-        </motion.button>
+        </m.button>
 
-        <motion.button
+        <m.button
           type="button"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -142,7 +142,7 @@ export function HomeWorkspaceScreen({
             <span>{tr(lang, 'Sign in to C&F agency', 'সিএন্ডএফ এজেন্সিতে লগইন')}</span>
             <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
-        </motion.button>
+        </m.button>
       </div>
 
     </div>

@@ -5,7 +5,91 @@ const { spawn } = require('node:child_process');
 const { chromium } = require(process.env.CLEARDESK_PLAYWRIGHT || 'playwright');
 
 const url = process.env.CLEARDESK_URL || 'http://127.0.0.1:4178/';
-const output = path.resolve(__dirname, '../../output/digital-c-f-batch-4');
+const output = path.resolve(__dirname, '../../output/digital-c-f-final-review');
+
+async function banglaReview(browser) {
+  const page = await browser.newPage({ viewport: { width: 768, height: 900 }, reducedMotion: 'reduce' });
+  page.setDefaultTimeout(8000);
+  const errors = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  const button = (name) => page.getByRole('button', { name, exact: typeof name === 'string' });
+  const heading = (name) => page.getByRole('heading', { name, exact: true });
+  const link = (name) => page.getByRole('link', { name, exact: true });
+  const restrictWidth = () => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
+  const quantity = 'ইনভয়েস ও প্যাকিং তালিকায় পণ্যের পরিমাণ';
+  const review = () => link('পর্যালোচনা করুন · ' + quantity);
+  async function login(workspace) {
+    await button(workspace).click();
+    await page.getByLabel(/^ইমেইল\s/).waitFor();
+    await button('নমুনা তথ্য পূরণ করুন').click();
+    await button('লগইন করুন').click();
+  }
+  try {
+    await page.goto(url);
+    await button(/বাংলা/).click();
+    await page.getByText('আমদানি পণ্যের চালানের প্রয়োজনীয় কাগজপত্র প্রস্তুত ও জমা দেওয়া।').waitFor();
+    await login(/আমদানি ও রপ্তানি/);
+    await button('নতুন চালান').click();
+    for (const [field, option] of [
+      [/^আমদানিকারক প্রতিষ্ঠান/, 'Meghna Trading Ltd.'],
+      [/^প্রবেশ বন্দর/, /^চট্টগ্রাম বন্দর/],
+      [/^পণ্যের শ্রেণি/, 'প্যাকেটজাত খাদ্য'],
+      [/^পণ্য যেমন/, /^চকলেট/],
+      [/^উৎপত্তি দেশ/, 'মালয়েশিয়া'],
+      [/^পরিশোধ পদ্ধতি/, 'ঋণপত্র (LC)'],
+    ]) {
+      await button(field).click();
+      await page.getByRole('option', { name: option, exact: typeof option === 'string' }).click();
+    }
+    await button('নথিতে এগিয়ে যান').click();
+    assert.equal(await restrictWidth(), true);
+    for (const name of ['বাণিজ্যিক চালান', 'প্যাকিং তালিকা', 'জাহাজের পরিবহন দলিল (B/L)']) {
+      await button('আপলোড করুন · ' + name).click();
+      await button('নমুনা নথি ব্যবহার করুন').click();
+    }
+    await button('চালানের নথি জমা দিন').click();
+    await button('জমা নিশ্চিত করুন').click();
+    await heading('চালানের নথি জমা হয়েছে').waitFor();
+    await button('চালানের তালিকায় ফিরে যান').waitFor();
+    await button('লগআউট').click();
+    await login(/সিএন্ডএফ এজেন্সি/);
+    await link('পর্যালোচনা করুন').click();
+    await button('তথ্য যাচাই চালান').click();
+    await review().click();
+    await page.getByText('তথ্যে অসামঞ্জস্য আছে', { exact: true }).waitFor();
+    await page.getByLabel('যে নথিটি বদলাতে হবে').selectOption('packing');
+    await page.getByLabel('আমদানিকারকের জন্য নির্দেশনা').fill('প্যাকিং তালিকায় পণ্যের পরিমাণ যাচাই করে বদলি নথি পাঠান।');
+    await button('নথি বদলানোর অনুরোধ পাঠান').click();
+    await page.getByText(/নথি বদলানোর অনুরোধ পাঠানো হয়েছে/).waitFor();
+    await button('লগআউট').click();
+    await login(/আমদানি ও রপ্তানি/);
+    await button('জমা দেওয়া চালান দেখুন').click();
+    await page.getByText('প্যাকিং তালিকা · ' + quantity, { exact: true }).click();
+    await button('বদলি নথি বেছে নিন').click();
+    await button('বদলি নথি জমা দিন').click();
+    await page.getByRole('status').getByText(/পুনঃপর্যালোচনার জন্য বদলি নথি জমা হয়েছে/).waitFor();
+    await button('লগআউট').click();
+    await login(/সিএন্ডএফ এজেন্সি/);
+    await link('পর্যালোচনা করুন').click();
+    await button('তথ্য যাচাই চালান').click();
+    await review().click();
+    await button('বদলি নথি গ্রহণ করুন').click();
+    await link('অভ্যন্তরীণ প্রতিবেদন').click();
+    await heading('অভ্যন্তরীণ পর্যালোচনা প্রতিবেদন').waitFor();
+    await page.getByText('সমস্যার সমাধান বাকি', { exact: true }).waitFor();
+    for (const width of [1440, 768, 390]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await restrictWidth(), true);
+      await page.screenshot({ path: path.join(output, `bangla-report-${width}.png`), animations: 'disabled' });
+    }
+    await page.emulateMedia({ media: 'print' });
+    assert.equal(await button('প্রতিবেদন প্রিন্ট করুন').isVisible(), false);
+    assert.deepEqual(errors, []);
+    console.log('Bangla shipment submission, correction, report and responsive checks passed.');
+  } finally {
+    await page.close();
+  }
+}
 
 async function review() {
   await fs.mkdir(output, { recursive: true });
@@ -480,7 +564,8 @@ async function review() {
     await button('Go back').click();
     await heading('Choose your workspace').waitFor();
     assert.deepEqual(errors, []);
-    console.log('Entry, collection, agency handoff, deadlines, evidence, officer decisions, requests and role guards passed.');
+    console.log('English journey, evidence, requests, declaration readiness and role guards passed.');
+    await banglaReview(browser);
   } finally {
     await browser.close();
   }

@@ -13,6 +13,8 @@ npm run dev
 
 Open http://localhost:3000. Run `npm run lint` for the TypeScript check and `npm run build` to build the static site.
 
+The browser walkthrough checks run against the production build. Use Microsoft Edge and Playwright, then run `npm run test:browser`. Set `CLEARDESK_PLAYWRIGHT` to the package directory if Playwright is provided by your environment. Set `CLEARDESK_URL` to run the same checks against an existing build or a packaged HTML file.
+
 ## Round 1 walkthrough
 
 The prototype opens on language selection. After choosing Bangla or English, select the workspace you want to sign in to and submit its sign-in form. Successful sign-in opens the corresponding importer or C&F interface.

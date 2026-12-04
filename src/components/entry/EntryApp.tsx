@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { domAnimation, LazyMotion, MotionConfig } from 'motion/react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router';
 import type { Lang, Role, Screen } from '../../types/cleardesk';
 import { AgencyWorkspace } from '../agency/AgencyWorkspace';
@@ -95,6 +95,7 @@ export function EntryApp() {
 
   return (
     <MotionConfig reducedMotion="user">
+      <LazyMotion features={domAnimation}>
       <TopHeader
         lang={lang}
         role={role}
@@ -129,6 +130,7 @@ export function EntryApp() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      </LazyMotion>
     </MotionConfig>
   );
 }

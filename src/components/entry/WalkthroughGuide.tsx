@@ -5,7 +5,7 @@ export function WalkthroughGuide({ lang }: { lang: Lang }) {
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const steps = [
     t('Sign in as the importer. Start a shipment for Meghna Trading Ltd. Select Chattogram Port, Packaged food, Chocolate, Malaysia, and letter of credit.',
-      'আমদানিকারক হিসেবে লগইন করুন। Meghna Trading Ltd. এর চালান খুলুন। চট্টগ্রাম বন্দর, প্যাকেটজাত খাবার, চকলেট, মালয়েশিয়া ও ঋণপত্র বেছে নিন।'),
+      'আমদানিকারক হিসেবে লগইন করুন। Meghna Trading Ltd. এর চালান খুলুন। চট্টগ্রাম বন্দর, প্যাকেটজাত খাদ্য, চকলেট, মালয়েশিয়া ও ঋণপত্র বেছে নিন।'),
     t('Preview and attach the sample invoice, packing list and bill of lading. Submit the dossier, then sign in as C&F.',
       'নমুনা ইনভয়েস, প্যাকিং তালিকা ও বিল অব লেডিং দেখে সংযুক্ত করুন। চালান জমা দিয়ে সিএন্ডএফ হিসেবে লগইন করুন।'),
     t('Open the dossier and run verification. Review the highlighted quantity discrepancy and send a replacement request for the packing list.',
