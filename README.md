@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000. Run `npm run lint` for the TypeScript check and `npm run build` to build the static site.
 
-The browser walkthrough checks run against the production build. Use Microsoft Edge and Playwright, then run `npm run test:browser`. Set `CLEARDESK_PLAYWRIGHT` to the package directory if Playwright is provided by your environment. Set `CLEARDESK_URL` to run the same checks against an existing build or a packaged HTML file.
+With Microsoft Edge installed, run `npm run build` followed by `npm run test:browser`. The tests use the pinned Playwright dependency and write screenshots to the ignored `test-results/` directory. Set `CLEARDESK_URL` to test an existing build or local HTML preview. Set `CLEARDESK_TEST_OUTPUT` to choose a different screenshot directory.
 
 ## Round 1 walkthrough
 
@@ -26,14 +26,12 @@ The prototype opens on language selection. After choosing Bangla or English, sel
 
 1. Sign in to **Import and Export** and select **New shipment**.
 2. Select **Meghna Trading Ltd.** as the importing company. Select **Chattogram Port**, **Packaged food**, **Chocolate**, and **Malaysia**. Use the letter of credit payment method.
-3. Open **Upload** on a document and select the displayed sample. Record the manifest reference separately.
-4. Attach at least one document and select **Submit dossier**. Review any missing items before confirming. The submitted dossier is available in the shipment history.
-5. Log out, sign in to **C&F Agency**, and select **Review** on the received dossier. Preview an attachment or open the dossier’s importer workspace to collect on behalf of the importer.
-6. To ask the importer for a missing document, select **Request document**, enter instructions, and send the request. Sign back in as the importer and open the submitted dossier to see the request and attach the document.
-7. In C&F, select **Run verification**. Attach the invoice and packing list for the quantity comparison, the bill of lading for gross weight, and the BIN certificate for importer identity. The food fitness and radioactivity certificates have separate demo compliance checks.
-8. Open **Review** on a completed check to see the original document pages and highlighted fields. An officer can confirm a passing check or request a replacement with written instructions. Importers can see the request and its original evidence in the submitted dossier.
-9. As the importer, open the request, preview a prepared replacement and select **Submit replacement**. As C&F, run verification again, inspect the replacement and accept it if the check passes. A quantity-only replacement leaves the weight discrepancy open.
-10. Open **Declaration preview** to inspect available fields, their source documents and conflicts. **Internal report** offers a printable checklist of attachments, officer decisions, pending actions and deadlines. **Guide** opens the walkthrough from the navigation bar.
+3. Attach the prepared **Commercial Invoice**, **Packing List**, and **Fitness for Human Consumption Certificate**, then select **Submit dossier**. These three samples demonstrate the quantity mismatch and the missing batch attestation.
+4. Log out, sign in to **C&F Agency**, open the received dossier, and select **Run verification**. Open **Review** on the quantity finding or the food fitness finding to see the highlighted fields side by side.
+5. In the quantity finding, open **Officer review**, select the packing list, and enter a review note. Select **Request from importer**. **Request from exporter** records an in-app request for the importer to forward. The same dossier can also receive requests for missing documents from **Received documents**.
+6. Sign back in as the importer and select **Notifications**. A request opens the specific document or prepared replacement. Submit the quantity-only replacement. Deadline warnings also appear here and open the relevant upload preview.
+7. As C&F, open **Internal report** to see the resubmitted issue awaiting review. Run verification again, review the replacement, and select **Accept**. The report marks the quantity issue **Resolved**, shows the original and corrected values, and retains the officer note. The dashboard lists accepted checks. The food fitness finding stays open until it is resolved separately.
+8. Open **Declaration preview** to inspect shipment fields, source documents, and conflicts. **Internal report** can be printed and lists attachments, officer decisions, pending actions, and deadlines. **Guide** opens the walkthrough from the header.
 
 The dropdowns show the catalogue, with only the choices for the prepared shipment enabled. **Choose my own file** and **I do not have it** are visible and disabled in the document previews.
 
@@ -47,6 +45,4 @@ Language preference and shipments are stored in the browser. The demo login last
 
 The walkthrough uses edited pages from the agent packet for the invoice, packing list, certificate of origin, letter of credit, food fitness certificate, radioactivity certificate, proforma invoice, and insurance cover note. The proforma invoice and insurance cover note appear under **Supporting documents** by default and count toward required document progress only when the officer marks them required. The edited pages retain the form structure and use fictional Digital-C-F shipment details. The app excludes the original packet, customer details and endorsements. The remaining documents are fictional filled layouts. Where a public format reference is available, the preview links to it. The checklist reflects the example scenario and makes no claim about current legal requirements.
 
-Keep general prototype and demo-access explanations in the README across subsequent batches. In the interface, use short labels and status text that help users complete the current task.
-
-The prototype uses React, React Router, TypeScript, Vite, Tailwind CSS, Motion, Lucide, DM Sans and Noto Sans Bengali. Codex assisted with implementation and verification. The supplied Google AI Studio design provided the visual reference.
+The frontend uses React, React Router, TypeScript, Vite, Tailwind CSS, Motion, Lucide, IBM Plex and Noto Sans Bengali. The interface follows the approved [IBM Carbon Design System](https://carbondesignsystem.com/) reference. Codex assisted with implementation and verification.

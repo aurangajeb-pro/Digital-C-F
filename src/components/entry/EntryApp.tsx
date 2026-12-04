@@ -106,7 +106,6 @@ export function EntryApp() {
         lang={lang}
         role={role}
         screen={screen}
-        entryOnly
         onNavigate={(destination) => {
           if (destination === 'language') navigate('/', { state: { returnTo: path + location.search } });
           else navigate(role ? workspace : '/workspaces');

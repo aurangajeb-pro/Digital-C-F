@@ -6,7 +6,6 @@ interface TopHeaderProps {
   lang: Lang | '';
   role: Role;
   screen: Screen;
-  entryOnly?: boolean;
   onNavigate: (s: Screen) => void;
   onLogout: () => void;
   onBack?: () => void;
@@ -17,7 +16,6 @@ export function TopHeader({
   lang,
   role,
   screen,
-  entryOnly = false,
   onNavigate,
   onLogout,
   onBack,
@@ -50,30 +48,6 @@ export function TopHeader({
           aria-label={tr(lang, 'Workspace navigation', 'কর্মক্ষেত্র নেভিগেশন')}
           className="flex flex-wrap items-center gap-3 md:gap-5"
         >
-          {!entryOnly && role === 'cnf' && (
-            <button
-              type="button"
-              onClick={() => onNavigate('cnf')}
-              className={`cd-btn cd-btn-text whitespace-nowrap shrink-0 ${
-                screen === 'cnf' || screen === 'review' ? 'font-bold text-[#0043ce]' : ''
-              }`}
-            >
-              {tr(lang, 'Agency dashboard', 'এজেন্সি ড্যাশবোর্ড')}
-            </button>
-          )}
-          {!entryOnly && role && (
-            <button
-              type="button"
-              onClick={() => onNavigate('importer')}
-              className={`cd-btn cd-btn-text whitespace-nowrap shrink-0 ${
-                screen === 'importer' || screen === 'sent' || screen === 'notifications'
-                  ? 'font-bold text-[#0043ce]'
-                  : ''
-              }`}
-            >
-              {tr(lang, 'Importer workspace', 'আমদানিকারকের কর্মক্ষেত্র')}
-            </button>
-          )}
           {lang && screen !== 'language' && (
             <button
               type="button"

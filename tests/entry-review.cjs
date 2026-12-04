@@ -5,7 +5,7 @@ const { spawn } = require('node:child_process');
 const { chromium } = require(process.env.CLEARDESK_PLAYWRIGHT || 'playwright');
 
 const url = process.env.CLEARDESK_URL || 'http://127.0.0.1:4178/';
-const output = path.resolve(__dirname, '../../output/digital-c-f-final-review');
+const output = process.env.CLEARDESK_TEST_OUTPUT || path.resolve(__dirname, '../test-results');
 
 async function banglaReview(browser) {
   const page = await browser.newPage({ viewport: { width: 768, height: 900 }, reducedMotion: 'reduce' });
@@ -577,6 +577,9 @@ async function review() {
     await page.getByRole('link', { name: 'Internal report' }).click();
     await page.getByText('BSTI Clearance Certificate', { exact: false }).waitFor();
     await screenshot('19-internal-report', false);
+    await button('Digital-C-F').click();
+    await page.getByText('Accepted checks · 5', { exact: true }).click();
+    await page.getByText(quantity, { exact: true }).waitFor();
     await button('Log out').click();
     await page.goto(url + '#/agency');
     await page.waitForURL((current) => current.hash === '#/sign-in/cnf');

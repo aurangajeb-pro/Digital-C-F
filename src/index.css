@@ -3,18 +3,15 @@
 :root {
   color-scheme: light;
 
-  /* User palette tokens */
+  /* Carbon light theme */
   --cd-bg: #f4f4f4;
-  --cd-surface: #ffffff;
+  --cd-surface: #fff;
   --cd-band: #edf5ff;
   --cd-ink: #161616;
   --cd-muted: #525252;
-  --cd-teal: #0f62fe;
-  --cd-teal-hover: #0043ce;
+  --cd-action: #0f62fe;
+  --cd-action-hover: #0353e9;
   --cd-link-visited: #8a3ffc;
-  --cd-large-fill: #a6c8ff;
-  --cd-coral: #fff1f1;
-  --cd-highlight: #e6b30a;
 
   /* Semantic text & subtle tints */
   --cd-error: #a2191f;
@@ -23,16 +20,14 @@
   --cd-success-bg: #defbe6;
   --cd-warning: #684e00;
   --cd-warning-bg: #fcf4d6;
-  --cd-info-bg: #edf5ff;
   --cd-neutral-bg: #e0e0e0;
 
   /* Structural borders */
-  --cd-border: rgba(31, 45, 44, 0.16);
-  --cd-border-strong: #0f62fe;
+  --cd-border: #e0e0e0;
 
   /* Typography */
-  --cd-font-sans: "DM Sans", "Noto Sans Bengali", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --cd-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --cd-font-sans: "IBM Plex Sans","Noto Sans Bengali",system-ui,sans-serif;
+  --cd-font-mono: "IBM Plex Mono",Consolas,monospace;
 }
 
 @layer base {
@@ -107,14 +102,14 @@
   }
 
   a {
-    color: var(--cd-teal);
+    color: var(--cd-action);
     text-decoration: underline;
     text-underline-offset: 0.18em;
     transition: color 150ms ease-out;
   }
 
   a:hover {
-    color: var(--cd-teal-hover);
+    color: var(--cd-action-hover);
   }
 
   a:visited {
@@ -122,14 +117,11 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--cd-teal);
+    outline: 2px solid var(--cd-action);
     outline-offset: 2px;
   }
 
-  .cd-dark-surface :focus-visible,
-  button.cd-btn-primary:focus-visible,
-  button.cd-btn-ink:focus-visible,
-  button.cd-btn-danger-solid:focus-visible {
+  button.cd-btn-primary:focus-visible {
     outline: 2px solid #FFFFFF;
     outline-offset: 2px;
   }
@@ -167,10 +159,6 @@ html[lang="bn"] .cd-small {
   line-height: 1.65;
 }
 
-.cd-tabular {
-  font-variant-numeric: tabular-nums;
-}
-
 .cd-mono {
   font-family: var(--cd-font-mono);
   font-variant-numeric: tabular-nums;
@@ -202,7 +190,7 @@ html[lang="bn"] .cd-dense-h1 {
 
 .cd-input {
   min-height: 44px;
-  border: 1.5px solid var(--cd-teal);
+  border: 1.5px solid var(--cd-action);
   background-color: var(--cd-surface);
   color: var(--cd-ink);
   border-radius: 6px;
@@ -246,42 +234,31 @@ html[lang="bn"] .cd-btn {
 }
 
 .cd-btn-primary {
-  background-color: var(--cd-teal);
+  background-color: var(--cd-action);
   color: #FFFFFF;
-  border: 2px solid var(--cd-teal);
+  border: 2px solid var(--cd-action);
 }
 
 .cd-btn-primary:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--cd-teal-hover);
-  border-color: var(--cd-teal-hover);
+  background-color: var(--cd-action-hover);
+  border-color: var(--cd-action-hover);
 }
 
 .cd-btn-secondary {
   background-color: transparent;
-  color: var(--cd-teal);
-  border: 2px solid var(--cd-teal);
+  color: var(--cd-action);
+  border: 2px solid var(--cd-action);
 }
 
 .cd-btn-secondary:hover:not(:disabled):not([aria-disabled="true"]) {
   background-color: var(--cd-band);
-  color: var(--cd-teal-hover);
-  border-color: var(--cd-teal-hover);
-}
-
-.cd-btn-ink {
-  background-color: var(--cd-ink);
-  color: #FFFFFF;
-  border: 2px solid var(--cd-ink);
-}
-
-.cd-btn-ink:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: #131D1C;
-  border-color: #131D1C;
+  color: var(--cd-action-hover);
+  border-color: var(--cd-action-hover);
 }
 
 .cd-btn-text {
   background-color: transparent;
-  color: var(--cd-teal);
+  color: var(--cd-action);
   border: 2px solid transparent;
   min-width: auto;
   padding: 0.5rem 0.625rem;
@@ -290,7 +267,7 @@ html[lang="bn"] .cd-btn {
 }
 
 .cd-btn-text:hover:not(:disabled):not([aria-disabled="true"]) {
-  color: var(--cd-teal-hover);
+  color: var(--cd-action-hover);
   background-color: rgba(39, 107, 106, 0.08);
 }
 
@@ -303,29 +280,8 @@ html[lang="bn"] .cd-btn {
 }
 
 .cd-header-logout:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--cd-teal-hover);
+  background-color: var(--cd-action-hover);
   color: #FFFFFF;
-}
-
-.cd-btn-danger {
-  background-color: transparent;
-  color: var(--cd-error);
-  border: 2px solid var(--cd-error);
-}
-
-.cd-btn-danger:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--cd-error-bg);
-}
-
-.cd-btn-danger-solid {
-  background-color: var(--cd-error);
-  color: #FFFFFF;
-  border: 2px solid var(--cd-error);
-}
-
-.cd-btn-danger-solid:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: #842222;
-  border-color: #842222;
 }
 
 .cd-tag {
@@ -340,12 +296,6 @@ html[lang="bn"] .cd-btn {
   line-height: 1.25;
   white-space: nowrap;
   flex-shrink: 0;
-}
-
-.cd-tag-highlight {
-  background-color: var(--cd-highlight);
-  color: var(--cd-ink);
-  border: 1px solid var(--cd-ink);
 }
 
 .cd-tag-dossier {
@@ -366,7 +316,7 @@ html[lang="bn"] .cd-btn {
 .cd-tag-info {
   background-color: var(--cd-band);
   color: var(--cd-ink);
-  border: 1px solid var(--cd-teal);
+  border: 1px solid var(--cd-action);
 }
 
 .cd-tag-success {
@@ -385,23 +335,6 @@ html[lang="bn"] .cd-btn {
   background-color: var(--cd-error-bg);
   color: var(--cd-error);
   border: 1px solid var(--cd-error);
-}
-
-.cd-doc-marker {
-  background-color: var(--cd-highlight);
-  color: var(--cd-ink);
-  border-bottom: 2px solid var(--cd-warning);
-  padding: 0.25rem 0.5rem;
-  border-radius: 4px 4px 0 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-weight: 700;
-}
-
-.cd-doc-marker:focus-visible {
-  outline: 2px solid var(--cd-teal);
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -436,14 +369,6 @@ html[lang="bn"] .cd-btn {
 }
 
 /* Carbon design treatments */
-
-:root {
- --cd-bg:#f4f4f4; --cd-surface:#fff; --cd-band:#edf5ff; --cd-ink:#161616;
- --cd-muted:#525252; --cd-teal:#0f62fe; --cd-teal-hover:#0353e9;
- --cd-link-visited:#8a3ffc; --cd-border:#e0e0e0; --cd-border-strong:#8d8d8d;
- --cd-font-sans:"IBM Plex Sans","Noto Sans Bengali",system-ui,sans-serif;
- --cd-font-mono:"IBM Plex Mono",Consolas,monospace;
-}
 body {background:#f4f4f4}
 h1,h2,h3,h4 {letter-spacing:0;color:#161616;font-family:var(--cd-font-sans)}
 h1 {font-size:clamp(1.75rem,4vw,2.625rem);line-height:1.2;font-weight:400}
