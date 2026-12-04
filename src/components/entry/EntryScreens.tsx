@@ -18,7 +18,7 @@ export function LanguageScreen({
     <div className="mx-auto max-w-[680px] px-6 py-16 md:py-24">
       <div className="cd-surface p-8 md:p-10">
         <h1>স্বাগতম</h1>
-        <p className="mt-3 cd-lead text-[#4A5958]">
+        <p className="mt-3 cd-lead text-[#525252]">
           আপনি কোন ভাষায় অ্যাপটি ব্যবহার করতে চান?
         </p>
 
@@ -30,13 +30,13 @@ export function LanguageScreen({
             whileHover={{ y: -2 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => onSelectLang('bn')}
-            className="group flex min-h-[144px] flex-col justify-between rounded-[8px] border-2 border-[#276B6A] bg-[#FFF8E8] p-6 text-left transition-colors duration-150 hover:bg-[#DDEEEC]"
+            className="group flex min-h-[144px] flex-col justify-between rounded-[8px] border-2 border-[#0f62fe] bg-[#ffffff] p-6 text-left transition-colors duration-150 hover:bg-[#edf5ff]"
           >
             <div>
-              <h2 className="text-[1.5rem] font-bold text-[#1F2D2C]">বাংলা</h2>
-              <p className="mt-1 cd-small text-[#4A5958]">বাংলায় ব্যবহার করুন</p>
+              <h2 className="text-[1.5rem] font-bold text-[#161616]">বাংলা</h2>
+              <p className="mt-1 cd-small text-[#525252]">বাংলায় ব্যবহার করুন</p>
             </div>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#276B6A] underline">
+            <span className="mt-4 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#0f62fe] underline">
               <span>শুরু করুন</span>
               <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </span>
@@ -50,13 +50,13 @@ export function LanguageScreen({
             transition={{ duration: 0.2, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             onClick={() => onSelectLang('en')}
             lang="en"
-            className="group flex min-h-[144px] flex-col justify-between rounded-[8px] border-2 border-[#276B6A] bg-[#FFF8E8] p-6 text-left transition-colors duration-150 hover:bg-[#DDEEEC]"
+            className="group flex min-h-[144px] flex-col justify-between rounded-[8px] border-2 border-[#0f62fe] bg-[#ffffff] p-6 text-left transition-colors duration-150 hover:bg-[#edf5ff]"
           >
             <div>
-              <h2 className="text-[1.5rem] font-bold text-[#1F2D2C]">English</h2>
-              <p className="mt-1 cd-small text-[#4A5958]">Continue in English</p>
+              <h2 className="text-[1.5rem] font-bold text-[#161616]">English</h2>
+              <p className="mt-1 cd-small text-[#525252]">Continue in English</p>
             </div>
-            <span className="mt-4 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#276B6A] underline">
+            <span className="mt-4 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#0f62fe] underline">
               <span>Continue</span>
               <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
             </span>
@@ -78,7 +78,7 @@ export function HomeWorkspaceScreen({
     <div className="mx-auto max-w-[960px] px-6 py-12 md:py-16">
       <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <h1>{tr(lang, 'Choose your workspace', 'আপনার কর্মক্ষেত্র নির্বাচন করুন')}</h1>
-        <p className="cd-lead text-[#4A5958]">
+        <p className="cd-lead text-[#525252]">
           {tr(lang, 'Review with confidence.', 'নিশ্চিন্তে যাচাই করুন')}
         </p>
       </div>
@@ -91,16 +91,16 @@ export function HomeWorkspaceScreen({
           whileHover={{ y: -2 }}
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => onSelectWorkspace('importer')}
-          className="group flex min-h-[210px] flex-col justify-between rounded-[8px] border-2 border-[#276B6A] bg-[#FFF8E8] p-7 text-left transition-colors duration-150 hover:bg-[#DDEEEC]"
+          className="group flex min-h-[210px] flex-col justify-between rounded-[8px] border-2 border-[#0f62fe] bg-[#ffffff] p-7 text-left transition-colors duration-150 hover:bg-[#edf5ff]"
         >
           <div>
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#DDEEEC] text-[#276B6A]">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#edf5ff] text-[#0f62fe]">
               <PackageCheck size={22} strokeWidth={1.75} aria-hidden="true" />
             </div>
-            <h2 className="mt-5 text-[1.5rem] font-bold text-[#1F2D2C]">
+            <h2 className="mt-5 text-[1.5rem] font-bold text-[#161616]">
               {tr(lang, 'Import and Export', 'আমদানি ও রপ্তানি')}
             </h2>
-            <p className="mt-2 text-[1rem] text-[#1F2D2C]">
+            <p className="mt-2 text-[1rem] text-[#161616]">
               {tr(
                 lang,
                 'Prepare and submit import shipment documents.',
@@ -108,7 +108,7 @@ export function HomeWorkspaceScreen({
               )}
             </p>
           </div>
-          <span className="mt-6 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#276B6A] underline">
+          <span className="mt-6 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#0f62fe] underline">
             <span>{tr(lang, 'Sign in to importer workspace', 'আমদানিকারকের কর্মক্ষেত্রে লগইন')}</span>
             <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
@@ -121,16 +121,16 @@ export function HomeWorkspaceScreen({
           whileHover={{ y: -2 }}
           transition={{ duration: 0.2, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
           onClick={() => onSelectWorkspace('cnf')}
-          className="group flex min-h-[210px] flex-col justify-between rounded-[8px] border-2 border-[#276B6A] bg-[#FFF8E8] p-7 text-left transition-colors duration-150 hover:bg-[#DDEEEC]"
+          className="group flex min-h-[210px] flex-col justify-between rounded-[8px] border-2 border-[#0f62fe] bg-[#ffffff] p-7 text-left transition-colors duration-150 hover:bg-[#edf5ff]"
         >
           <div>
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#DDEEEC] text-[#276B6A]">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-[6px] bg-[#edf5ff] text-[#0f62fe]">
               <ClipboardList size={22} strokeWidth={1.75} aria-hidden="true" />
             </div>
-            <h2 className="mt-5 text-[1.5rem] font-bold text-[#1F2D2C]">
+            <h2 className="mt-5 text-[1.5rem] font-bold text-[#161616]">
               {tr(lang, 'C&F Agency', 'সিএন্ডএফ এজেন্সি')}
             </h2>
-            <p className="mt-2 text-[1rem] text-[#1F2D2C]">
+            <p className="mt-2 text-[1rem] text-[#161616]">
               {tr(
                 lang,
                 'Review incoming dossiers, check evidence side by side, and prepare internal declaration data.',
@@ -138,7 +138,7 @@ export function HomeWorkspaceScreen({
               )}
             </p>
           </div>
-          <span className="mt-6 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#276B6A] underline">
+          <span className="mt-6 inline-flex items-center gap-1.5 text-[1rem] font-medium text-[#0f62fe] underline">
             <span>{tr(lang, 'Sign in to C&F agency', 'সিএন্ডএফ এজেন্সিতে লগইন')}</span>
             <ArrowRight size={18} strokeWidth={1.75} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
@@ -241,10 +241,10 @@ export function LoginScreen({
         <div className="cd-band mt-5 p-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <div className="cd-small font-bold text-[#1F2D2C]">
+              <div className="cd-small font-bold text-[#161616]">
                 {tr(lang, 'Demo credentials', 'নমুনা লগইন তথ্য')}
               </div>
-              <div className="cd-mono cd-small mt-1 text-[#1F2D2C]">
+              <div className="cd-mono cd-small mt-1 text-[#161616]">
                 <div>{expectedEmail}</div>
                 <div>{expectedPass}</div>
               </div>
@@ -268,23 +268,23 @@ export function LoginScreen({
         {hasSummary && (
           <div
             role="alert"
-            className="mt-5 rounded-[8px] border border-[#A32C2C] bg-[#FDF0ED] p-4"
+            className="mt-5 rounded-[8px] border border-[#a2191f] bg-[#fff1f1] p-4"
           >
-            <div className="flex items-center gap-2 font-bold text-[#A32C2C]">
+            <div className="flex items-center gap-2 font-bold text-[#a2191f]">
               <AlertCircle size={18} strokeWidth={1.75} aria-hidden="true" />
               <span>{tr(lang, 'Sign in could not be completed', 'লগইন সম্পন্ন হয়নি')}</span>
             </div>
-            <ul className="mt-2 list-disc pl-6 cd-small text-[#A32C2C] space-y-1">
+            <ul className="mt-2 list-disc pl-6 cd-small text-[#a2191f] space-y-1">
               {emailError && (
                 <li>
-                  <a href="#login-email" className="text-[#A32C2C]">
+                  <a href="#login-email" className="text-[#a2191f]">
                     {emailError}
                   </a>
                 </li>
               )}
               {passwordError && (
                 <li>
-                  <a href="#login-password" className="text-[#A32C2C]">
+                  <a href="#login-password" className="text-[#a2191f]">
                     {passwordError}
                   </a>
                 </li>
@@ -296,9 +296,9 @@ export function LoginScreen({
 
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="login-email" className="cd-small font-medium text-[#1F2D2C]">
+            <label htmlFor="login-email" className="cd-small font-medium text-[#161616]">
               {tr(lang, 'Email address', 'ইমেইল')}{' '}
-              <span className="text-[#4A5958]">{tr(lang, '(required)', '(আবশ্যক)')}</span>
+              <span className="text-[#525252]">{tr(lang, '(required)', '(আবশ্যক)')}</span>
             </label>
             <input
               id="login-email"
@@ -315,7 +315,7 @@ export function LoginScreen({
               className="cd-input w-full"
             />
             {emailError && (
-              <p id="login-email-err" className="flex items-center gap-1.5 cd-small font-medium text-[#A32C2C]">
+              <p id="login-email-err" className="flex items-center gap-1.5 cd-small font-medium text-[#a2191f]">
                 <AlertCircle size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
                 <span>{emailError}</span>
               </p>
@@ -323,9 +323,9 @@ export function LoginScreen({
           </div>
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="login-password" className="cd-small font-medium text-[#1F2D2C]">
+            <label htmlFor="login-password" className="cd-small font-medium text-[#161616]">
               {tr(lang, 'Password', 'পাসওয়ার্ড')}{' '}
-              <span className="text-[#4A5958]">{tr(lang, '(required)', '(আবশ্যক)')}</span>
+              <span className="text-[#525252]">{tr(lang, '(required)', '(আবশ্যক)')}</span>
             </label>
             <input
               id="login-password"
@@ -341,7 +341,7 @@ export function LoginScreen({
               className="cd-input w-full"
             />
             {passwordError && (
-              <p id="login-pass-err" className="flex items-center gap-1.5 cd-small font-medium text-[#A32C2C]">
+              <p id="login-pass-err" className="flex items-center gap-1.5 cd-small font-medium text-[#a2191f]">
                 <AlertCircle size={16} strokeWidth={1.75} aria-hidden="true" className="shrink-0" />
                 <span>{passwordError}</span>
               </p>

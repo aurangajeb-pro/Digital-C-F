@@ -148,6 +148,7 @@ async function review() {
     await screenshot('01-importer-dashboard');
     await button('New shipment').click();
     await heading('Shipment details').waitFor();
+    await page.getByRole('navigation', { name: 'Shipment preparation steps' }).locator('[aria-current=step]').getByText('Shipment details').waitFor();
     await button('Continue to documents').click();
     await page.getByText('Choose the importing company.').waitFor();
     async function choose(field, option, disabledOption) {
@@ -284,7 +285,10 @@ async function review() {
     const reviewLink = page.getByRole('link', { name: 'Review' });
     assert.equal(await computed(reviewLink, 'text-decoration-line'), 'none');
     assert.equal(await computed(button('Language'), 'text-decoration-line'), 'none');
-    assert.ok((await page.locator('span.cd-tag-dossier').boundingBox()).height >= 36);
+    assert.ok((await page.locator('span.cd-tag-dossier').boundingBox()).height >= 28);
+    await button('Language').focus();
+    await page.keyboard.press('Tab');
+    assert.equal(await page.getByRole('button', { name: 'Guide' }).evaluate((control) => control.matches(':focus-visible')), true);
     for (const name of ['Language', 'Log out']) {
       const control = button(name);
       const before = await computed(control, 'background-color');

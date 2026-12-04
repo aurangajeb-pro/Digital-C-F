@@ -32,7 +32,7 @@ export function DossierNav({ lang, shipment, active }: {
     ['declaration', `${base}/declaration`, tr(lang, 'Declaration preview', 'ঘোষণার প্রিভিউ')],
     ['report', `${base}/report`, tr(lang, 'Internal report', 'অভ্যন্তরীণ প্রতিবেদন')],
   ] as const;
-  return <nav className="flex flex-wrap gap-2 border-b border-[#1F2D2C]/15 pb-3" aria-label={tr(lang, 'Dossier sections', 'চালানের বিভাগ')}>
+  return <nav className="flex flex-wrap gap-2 border-b border-[#161616]/15 pb-3" aria-label={tr(lang, 'Dossier sections', 'চালানের বিভাগ')}>
     {items.map(([id, to, title]) => <Link key={id} to={to} aria-current={id === active ? 'page' : undefined}
       className={`cd-btn cd-btn-plain ${id === active ? 'cd-btn-primary' : 'cd-btn-text'}`}>{title}</Link>)}
   </nav>;
@@ -61,7 +61,7 @@ export function ReviewWorkspace({ lang, shipment, group, save }: { lang: Lang; s
   return <>
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p className="cd-small cd-mono text-[#276B6A]">{shipment.id}</p>
+        <p className="cd-small cd-mono text-[#0f62fe]">{shipment.id}</p>
         <h1 className="cd-dense-h1">{shipment.details.company}</h1>
       </div>
       <RunChecks lang={lang} shipment={shipment} save={save} />
@@ -69,8 +69,8 @@ export function ReviewWorkspace({ lang, shipment, group, save }: { lang: Lang; s
     <DossierNav lang={lang} shipment={shipment} active={group} />
     {chosen ? <ReviewDetail key={chosen.id} lang={lang} shipment={shipment} check={chosen} result={result} request={request} save={save} /> :
       <section className="cd-surface overflow-hidden">
-        <h2 className="border-b border-[#1F2D2C]/15 p-4 text-xl">{group === 'verification' ? t('Cross-document verification', 'নথির তথ্য তুলনা') : t('Compliance checks', 'মানদণ্ড যাচাই')}</h2>
-        <ul className="divide-y divide-[#1F2D2C]/15">
+        <h2 className="border-b border-[#161616]/15 p-4 text-xl">{group === 'verification' ? t('Cross-document verification', 'নথির তথ্য তুলনা') : t('Compliance checks', 'মানদণ্ড যাচাই')}</h2>
+        <ul className="divide-y divide-[#161616]/15">
           {checks.map((check) => {
             const completed = currentReview(shipment, check);
             const correction = shipment.agency?.evidenceRequests?.[check.id];
@@ -81,13 +81,13 @@ export function ReviewWorkspace({ lang, shipment, group, save }: { lang: Lang; s
             const status = pending && !resubmitted ? verdict(lang, check, false) : completed ? verdict(lang, check, completed.passes)
               : missing.length ? t('Not uploaded', 'প্রয়োজনীয় নথি জমা বাকি') : t('In verification', 'যাচাইয়ের অপেক্ষায়');
             const tone = pending && !resubmitted ? 'error' : completed ? completed.passes ? 'success' : 'error' : 'neutral';
-            return <li key={check.id} className={`flex flex-wrap items-center gap-3 p-4 ${!completed && !pending ? 'bg-[#FFF8E8]' : ''}`}>
+            return <li key={check.id} className={`flex flex-wrap items-center gap-3 p-4 ${!completed && !pending ? 'bg-[#ffffff]' : ''}`}>
               <div className="min-w-0 flex-1 basis-56">
                 <h3 className="text-base">{check.title[index]}</h3>
-                {missing.length > 0 && <p className="cd-small mt-1 text-[#4A5958]">{missing.map((name) => label(lang, name)).join(' · ')}</p>}
+                {missing.length > 0 && <p className="cd-small mt-1 text-[#525252]">{missing.map((name) => label(lang, name)).join(' · ')}</p>}
               </div>
               <span className={`cd-tag cd-tag-${tone}`}>{status}</span>
-              {pending && <span className="cd-small text-[#805117]">{resubmitted
+              {pending && <span className="cd-small text-[#684e00]">{resubmitted
                 ? t('Replacement submitted', 'বদলি নথি জমা হয়েছে')
                 : t('Under review', 'নথি সংশোধনের অপেক্ষায়')}</span>}
               {completed?.accepted && !pending && <span className="cd-tag cd-tag-success">{t('Accepted', 'কর্মকর্তা নিশ্চিত করেছেন')}</span>}
@@ -111,9 +111,9 @@ export function EvidenceDocuments({ lang, shipment, check, fixtures, issue }: {
       const doc = documents.find((item) => item.id === field.documentId);
       if (!doc) return null;
       return <section key={field.documentId} className="cd-surface min-w-0 overflow-hidden">
-        <div className="border-b border-[#1F2D2C]/15 p-4">
+        <div className="border-b border-[#161616]/15 p-4">
           <h3 className="text-lg">{label(lang, doc.name)}</h3>
-          <p className="cd-small text-[#4A5958]">{field.label[index]} · {t('Page', 'পৃষ্ঠা')} {new Intl.NumberFormat(lang).format(field.page)}</p>
+          <p className="cd-small text-[#525252]">{field.label[index]} · {t('Page', 'পৃষ্ঠা')} {new Intl.NumberFormat(lang).format(field.page)}</p>
           <p className="mt-1 break-words text-lg font-bold">{field.value}</p>
         </div>
         <DocumentPreview key={field.filename} lang={lang} item={doc} attachment={{ kind: 'sample', fixture: field.filename }}
@@ -123,7 +123,7 @@ export function EvidenceDocuments({ lang, shipment, check, fixtures, issue }: {
     {check.requirement && <section className="cd-surface p-4">
       <h3 className="text-lg">{t('Review criterion', 'যাচাইয়ের মানদণ্ড')}</h3>
       <p className="mt-2">{check.requirement[index]}</p>
-      <p className="mt-3 cd-small text-[#4A5958]">{t('Source: Chocolate shipment walkthrough', 'উৎস: চকলেট চালানের ডেমো নির্দেশিকা')}</p>
+      <p className="mt-3 cd-small text-[#525252]">{t('Source: Chocolate shipment walkthrough', 'উৎস: চকলেট চালানের ডেমো নির্দেশিকা')}</p>
     </section>}
   </div>;
 }
@@ -158,7 +158,7 @@ function ReviewDetail({ lang, shipment, check, result, request, save }: {
     <div className="flex flex-wrap items-center gap-3">
       <h2>{check.title[index]}</h2>
       {(result || (pending && !resubmitted)) && <span className={`cd-tag ${canAccept ? 'cd-tag-success' : 'cd-tag-error'}`}>{verdict(lang, check, Boolean(canAccept))}</span>}
-      {pending && <span className="cd-small text-[#805117]">{resubmitted
+      {pending && <span className="cd-small text-[#684e00]">{resubmitted
         ? t('Replacement submitted', 'বদলি নথি জমা হয়েছে')
         : t('Under review', 'নথি সংশোধনের অপেক্ষায়')}</span>}
     </div>
@@ -169,7 +169,7 @@ function ReviewDetail({ lang, shipment, check, result, request, save }: {
     </section>
     {fixtures && <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={fixtures} issue={issue} />}
     {(resubmitted || request?.resolved) && <details className="cd-surface p-4">
-      <summary className="cursor-pointer font-medium text-[#276B6A]">{t('Original evidence', 'আগের প্রমাণপত্র')}</summary>
+      <summary className="cursor-pointer font-medium text-[#0f62fe]">{t('Original evidence', 'আগের প্রমাণপত্র')}</summary>
       {request && <div className="mt-3"><EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} /></div>}
     </details>}
     {shipment.agency?.evidenceHistory?.[check.id]?.map((entry, position) => <details key={position} className="cd-surface p-4">

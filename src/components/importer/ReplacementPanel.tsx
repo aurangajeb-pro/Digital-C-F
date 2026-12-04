@@ -40,10 +40,10 @@ export function ReplacementPanel({ lang, shipment, check, request, document, sav
     setShowPreview(false);
   }
 
-  if (request.resolved) return <p className="mt-3 font-medium text-[#1F6B3A]">{t('Replacement accepted', 'বদলি নথি গ্রহণ করা হয়েছে')}</p>;
+  if (request.resolved) return <p className="mt-3 font-medium text-[#0e6027]">{t('Replacement accepted', 'বদলি নথি গ্রহণ করা হয়েছে')}</p>;
 
-  return <section className="mt-3 rounded-md border border-[#276B6A]/25 bg-[#FFF8E8] p-4">
-    {resubmitted && <p role="status" className="font-medium text-[#276B6A]">{t('Replacement submitted for C&F re-review', 'সিএন্ডএফের পুনঃপর্যালোচনার জন্য বদলি নথি জমা হয়েছে')}</p>}
+  return <section className="mt-3 rounded-md border border-[#0f62fe]/25 bg-[#ffffff] p-4">
+    {resubmitted && <p role="status" className="font-medium text-[#0f62fe]">{t('Replacement submitted for C&F re-review', 'সিএন্ডএফের পুনঃপর্যালোচনার জন্য বদলি নথি জমা হয়েছে')}</p>}
     {(!resubmitted || !current?.passes) && <>
       <button type="button" className="cd-btn cd-btn-secondary mt-2" onClick={() => setShowPreview(!showPreview)} aria-expanded={showPreview}>
         {showPreview ? t('Close replacement preview', 'বদলি নথির প্রিভিউ বন্ধ করুন') : t('Choose replacement', 'বদলি নথি বেছে নিন')}
@@ -59,7 +59,7 @@ export function ReplacementPanel({ lang, shipment, check, request, document, sav
             })}
           </select>
         </label>}
-        <div className="mt-3 max-w-2xl overflow-hidden rounded-md border border-[#276B6A]/25">
+        <div className="mt-3 max-w-2xl overflow-hidden rounded-md border border-[#0f62fe]/25">
           <DocumentPreview key={fixture} lang={lang} item={document} attachment={{ kind: 'sample', fixture }} />
         </div>
         <button type="button" className="cd-btn cd-btn-primary mt-3" onClick={resubmit}>{t('Submit replacement', 'বদলি নথি জমা দিন')}</button>

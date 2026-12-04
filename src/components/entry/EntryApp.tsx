@@ -5,6 +5,7 @@ import type { Lang, Role, Screen } from '../../types/cleardesk';
 import { AgencyWorkspace } from '../agency/AgencyWorkspace';
 import { TopHeader } from '../layout/TopHeader';
 import { ImporterWorkspace } from '../importer/ImporterWorkspace';
+import { ShipmentProgress } from '../importer/ShipmentProgress';
 import { readShipments, shipmentStorageKey, type ImporterShipment } from '../importer/shipments';
 import { HomeWorkspaceScreen, LanguageScreen, LoginScreen } from './EntryScreens';
 import { WalkthroughGuide } from './WalkthroughGuide';
@@ -34,6 +35,10 @@ export function EntryApp() {
   const screen: Screen = path === '/' ? 'language' :
     path.startsWith('/agency') ? 'cnf' : path.startsWith('/importer') ? 'importer' :
     path.startsWith('/sign-in/') ? 'login' : 'home';
+  const visualScreen = path === '/workspaces' ? 'workspace'
+    : screen === 'login' ? 'signin'
+    : screen === 'cnf' ? path === '/agency' ? 'agency' : /\/(declaration|report)$/.test(path) ? 'report' : 'dossier'
+    : screen;
 
   useEffect(() => {
     document.documentElement.lang = path === '/' ? 'bn' : lang || 'bn';
@@ -109,7 +114,8 @@ export function EntryApp() {
         onBack={goBack}
         onGuide={lang && path !== '/' && path !== '/guide' ? () => navigate('/guide', { state: { guideFrom: path } }) : undefined}
       />
-      <main>
+      <main data-screen={visualScreen}>
+        {role === 'importer' && lang && shipmentRoute && <ShipmentProgress lang={lang} step={shipmentRoute[2]} />}
         <Routes>
           <Route path="/" element={<LanguageScreen onSelectLang={selectLanguage} />} />
           <Route path="/guide" element={lang ? <WalkthroughGuide lang={lang} /> : <Navigate to="/" replace />} />

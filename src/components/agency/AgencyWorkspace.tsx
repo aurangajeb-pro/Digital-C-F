@@ -60,11 +60,11 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
     <h1 className="cd-dense-h1">{t('C&F agency dashboard', 'সিএন্ডএফ এজেন্সি ড্যাশবোর্ড')}</h1>
     <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {metrics.map(([title, count]) => (
-        <div key={title} className="cd-surface p-5"><dt className="cd-small text-[#4A5958]">{title}</dt><dd className="mt-1 text-3xl font-bold tabular-nums">{number.format(count)}</dd></div>
+        <div key={title} className="cd-surface p-5"><dt className="cd-small text-[#525252]">{title}</dt><dd className="mt-1 text-3xl font-bold tabular-nums">{number.format(count)}</dd></div>
       ))}
     </dl>
     <section className="cd-surface overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#1F2D2C]/15 p-4 sm:p-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#161616]/15 p-4 sm:p-5">
         <h2 className="text-xl">{t('Received import dossiers', 'প্রাপ্ত আমদানি চালান')}</h2>
         {received.length > 0 && <div className="flex flex-wrap items-center gap-2">
           <label className="inline-flex items-center gap-2">
@@ -79,25 +79,25 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
           </select>
         </div>}
       </div>
-      {visible.length === 0 ? <div className="grid justify-items-center gap-3 px-5 py-10 text-center text-[#4A5958]">
+      {visible.length === 0 ? <div className="grid justify-items-center gap-3 px-5 py-10 text-center text-[#525252]">
         <FolderOpen size={30} aria-hidden="true" />
         <p>{received.length ? t('No dossiers match your search.', 'খোঁজের সঙ্গে কোনো চালান মেলেনি।')
           : t('Dossiers appear here after an importer submits them.', 'আমদানিকারক জমা দিলে চালান এখানে দেখা যাবে।')}</p>
       </div> : (
-        <ul className="divide-y divide-[#1F2D2C]/15">
+        <ul className="divide-y divide-[#161616]/15">
           {visible.map((shipment) => {
             const { count, total, missing } = collectionProgress(shipment);
             const requested = outstandingDocuments(shipment).filter((entry) => entry.note).length +
               Object.values(shipment.agency?.evidenceRequests ?? {}).filter((request) => !request.resolved).length;
             return <li key={shipment.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:p-5">
               <div className="min-w-0 flex-1 basis-48">
-                <p className="cd-mono cd-small text-[#276B6A]">{shipment.id}</p>
+                <p className="cd-mono cd-small text-[#0f62fe]">{shipment.id}</p>
                 <h3 className="break-words text-lg">{shipment.details.company}</h3>
-                <p className="cd-small text-[#4A5958]">{label(lang, shipment.details.port)} · {label(lang, shipment.details.product)}</p>
+                <p className="cd-small text-[#525252]">{label(lang, shipment.details.port)} · {label(lang, shipment.details.product)}</p>
               </div>
               <div className="min-w-36">
                 <p className="cd-small">{t(`${number.format(count)} of ${number.format(total)} collected`, `${number.format(total)}টির মধ্যে ${number.format(count)}টি সংগ্রহ হয়েছে`)}</p>
-                <p className="cd-small text-[#4A5958]">{t(`${number.format(missing.length)} required missing`, `প্রয়োজনীয় ${number.format(missing.length)}টি নথি বাকি`)}</p>
+                <p className="cd-small text-[#525252]">{t(`${number.format(missing.length)} required missing`, `প্রয়োজনীয় ${number.format(missing.length)}টি নথি বাকি`)}</p>
               </div>
               <div className="min-w-32">
                 <Status lang={lang} shipment={shipment} />
@@ -113,14 +113,14 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
     </section>
     <section className="cd-surface p-4 sm:p-5">
       <h2 className="flex items-center gap-2 text-xl"><CalendarClock size={21} aria-hidden="true" />{t('Document deadline tracker', 'নথি জমার সময়সীমা')}</h2>
-      {!deadlines.length ? <p className="mt-4 text-[#4A5958]">{t('No outstanding document deadlines.', 'নথি জমার কোনো সময়সীমা নেই')}</p> :
-        <ul className="mt-3 divide-y divide-[#1F2D2C]/15">
+      {!deadlines.length ? <p className="mt-4 text-[#525252]">{t('No outstanding document deadlines.', 'নথি জমার কোনো সময়সীমা নেই')}</p> :
+        <ul className="mt-3 divide-y divide-[#161616]/15">
           {deadlines.map(({ shipment, doc, target, days }) => (
             <li key={`${shipment.id}-${doc.id}`} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
               <div className="min-w-0 flex-1 basis-48">
                 <p className="font-medium">{label(lang, doc.name)}</p>
                 <Link className="cd-small cd-mono" to={`dossiers/${shipment.id}`}>{shipment.id}</Link>
-                {doc.stage === 'later' && <span className="cd-small ml-2 text-[#4A5958]">{t('Later clearance', 'পরবর্তী ছাড়পত্র')}</span>}
+                {doc.stage === 'later' && <span className="cd-small ml-2 text-[#525252]">{t('Later clearance', 'পরবর্তী ছাড়পত্র')}</span>}
               </div>
               <span className={`cd-tag ${days < 0 ? 'cd-tag-error' : days <= 3 ? 'cd-tag-warning' : 'cd-tag-neutral'}`}>{dueLabel(lang, days)}</span>
               <input type="date" required className="cd-input max-w-full" value={target}
@@ -147,7 +147,7 @@ function AssignedDossier({ lang, received, save, collect = false, group, view }:
   if (collect && !collectionDocuments(shipment.details).length) return <Navigate to={`/agency/dossiers/${shipment.id}`} replace />;
   return <>
     <div>
-      <p className="cd-small cd-mono font-medium text-[#276B6A]">{shipment.id}</p>
+      <p className="cd-small cd-mono font-medium text-[#0f62fe]">{shipment.id}</p>
       {collect && <p className="cd-small mt-1">{tr(lang, 'Collecting on behalf of the importer', 'আমদানিকারকের পক্ষে নথি সংগ্রহ')}</p>}
     </div>
     {collect ? <DocumentCollection key={shipment.id} lang={lang} shipment={shipment} save={save} />
@@ -169,7 +169,7 @@ function ReceivedDocuments({ lang, shipment, save }: { lang: Lang; shipment: Imp
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h1 className="cd-dense-h1">{shipment.details.company}</h1>
-        <p className="mt-1 text-[#4A5958]">{label(lang, shipment.details.port)} · {label(lang, shipment.details.product)} · {label(lang, shipment.details.origin)}</p>
+        <p className="mt-1 text-[#525252]">{label(lang, shipment.details.port)} · {label(lang, shipment.details.product)} · {label(lang, shipment.details.origin)}</p>
       </div>
       <Status lang={lang} shipment={shipment} />
       <div className="flex flex-wrap gap-2">
@@ -180,14 +180,14 @@ function ReceivedDocuments({ lang, shipment, save }: { lang: Lang; shipment: Imp
     {isWalkthroughShipment(shipment.details) && <DossierNav lang={lang} shipment={shipment} active="received" />}
     <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[1fr_1fr]">
       <section className="cd-surface min-w-0 overflow-hidden">
-        <div className="border-b border-[#1F2D2C]/15 p-4">
+        <div className="border-b border-[#161616]/15 p-4">
           <h2 className="flex items-center gap-2 text-xl"><ClipboardList size={21} aria-hidden="true" />{t('Received documents', 'প্রাপ্ত নথি')}</h2>
-          <p className="cd-small mt-1 text-[#4A5958]">{t(`${number.format(progress.count)} of ${number.format(progress.total)} required documents collected`, `প্রয়োজনীয় ${number.format(progress.total)}টি নথির মধ্যে ${number.format(progress.count)}টি সংগ্রহ হয়েছে`)}</p>
+          <p className="cd-small mt-1 text-[#525252]">{t(`${number.format(progress.count)} of ${number.format(progress.total)} required documents collected`, `প্রয়োজনীয় ${number.format(progress.total)}টি নথির মধ্যে ${number.format(progress.count)}টি সংগ্রহ হয়েছে`)}</p>
           {!shipment.agency?.opened && <button type="button" className="cd-btn cd-btn-secondary mt-3" onClick={() => {
             save({ ...shipment, agency: { ...shipment.agency, opened: true } });
           }}>{t('Start review', 'পর্যালোচনা শুরু করুন')}</button>}
         </div>
-        <ul className="divide-y divide-[#1F2D2C]/15">
+        <ul className="divide-y divide-[#161616]/15">
           {documents.map((doc) => {
             const uploaded = isCollected(shipment, doc);
             const request = shipment.agency?.requests?.[doc.id];
@@ -201,7 +201,7 @@ function ReceivedDocuments({ lang, shipment, save }: { lang: Lang; shipment: Imp
                     : doc.stage === 'reference' ? t('Not recorded', 'রেফারেন্স যোগ করা বাকি') : t('Not uploaded', 'নথি জমা বাকি')}
                 </span>
               </div>
-              {request && !uploaded && <p className="cd-small mt-2 break-words text-[#805117]">{t('Request sent', 'অনুরোধ পাঠানো হয়েছে')} · {request}</p>}
+              {request && !uploaded && <p className="cd-small mt-2 break-words text-[#684e00]">{t('Request sent', 'অনুরোধ পাঠানো হয়েছে')} · {request}</p>}
               {uploaded ? <button type="button" className="cd-btn cd-btn-text mt-1" aria-label={`${t('Preview', 'পূর্বরূপ')} · ${name}`} aria-pressed={selected === doc.id}
                 onClick={() => { setSelected(doc.id); document.getElementById('dossier-preview')?.focus(); }}>{t('Preview', 'পূর্বরূপ')}</button>
                 : !request && requesting !== doc.id && <button type="button" className="cd-btn cd-btn-text mt-1"
@@ -228,10 +228,10 @@ function ReceivedDocuments({ lang, shipment, save }: { lang: Lang; shipment: Imp
       </section>
       <div className="min-w-0 space-y-4 lg:sticky lg:top-24">
         <aside id="dossier-preview" tabIndex={-1} className="cd-surface scroll-mt-24 overflow-hidden">
-          <h2 className="border-b border-[#1F2D2C]/15 p-4 text-lg">{preview ? label(lang, preview.name) : t('Document preview', 'নথির পূর্বরূপ')}</h2>
+          <h2 className="border-b border-[#161616]/15 p-4 text-lg">{preview ? label(lang, preview.name) : t('Document preview', 'নথির পূর্বরূপ')}</h2>
           {preview?.stage === 'reference' ? <p className="cd-mono break-all p-4">{shipment.manifestReference}</p>
             : preview ? <DocumentPreview key={preview.id} lang={lang} item={preview} attachment={shipment.attachments[preview.id]} />
-            : <p className="cd-small p-4 text-[#4A5958]">{t('Select an uploaded document to view it here.', 'পূর্বরূপ দেখতে আপলোড করা একটি নথি বেছে নিন।')}</p>}
+            : <p className="cd-small p-4 text-[#525252]">{t('Select an uploaded document to view it here.', 'পূর্বরূপ দেখতে আপলোড করা একটি নথি বেছে নিন।')}</p>}
         </aside>
         {collectionDocuments(shipment.details).some((doc) => doc.stage === 'supporting') && <fieldset className="cd-surface space-y-2 p-4">
           <legend className="px-1 text-lg font-bold">{t('Additional required documents', 'অতিরিক্ত প্রয়োজনীয় নথি')}</legend>

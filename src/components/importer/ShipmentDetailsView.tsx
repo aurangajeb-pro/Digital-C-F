@@ -47,7 +47,7 @@ function CataloguePicker({ lang, title, example, value, options, required, onCha
     <div className="relative min-w-0" ref={root}
       onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
       <span className="mb-1.5 block font-medium" id={`${id}-label`}>
-        {title}{required && <span className="ml-1 text-[#A32C2C]" aria-hidden="true">*</span>}
+        {title}{required && <span className="ml-1 text-[#a2191f]" aria-hidden="true">*</span>}
       </span>
       <button ref={trigger} type="button" className="cd-input flex w-full items-center justify-between gap-3 text-left"
         aria-labelledby={`${id}-label ${id}-value`} aria-expanded={open} aria-haspopup="listbox"
@@ -59,7 +59,7 @@ function CataloguePicker({ lang, title, example, value, options, required, onCha
             openOptions();
           }
         }}>
-        <span id={`${id}-value`} className={selected ? undefined : 'text-[#1F2D2C]/65'}>{selected?.text ?? placeholder}</span>
+        <span id={`${id}-value`} className={selected ? undefined : 'text-[#161616]/65'}>{selected?.text ?? placeholder}</span>
         <ChevronDown size={18} className="shrink-0" aria-hidden="true" />
       </button>
       {open && <div className="cd-surface absolute inset-x-0 top-full z-30 mt-1 p-2 shadow-lg">
@@ -80,11 +80,11 @@ function CataloguePicker({ lang, title, example, value, options, required, onCha
           {options.map((option, index) => (
             <div key={option.value} id={`${id}-option-${index}`} role="option" aria-disabled={option.disabled || undefined}
               aria-selected={selected?.value === option.value}
-              className={`flex items-center justify-between gap-3 rounded-md px-2.5 py-2 ${option.disabled ? 'opacity-45 select-none' : 'cursor-pointer hover:bg-[#DDEEEC]'} ${option === current ? 'bg-[#DDEEEC]' : ''}`}
+              className={`flex items-center justify-between gap-3 rounded-md px-2.5 py-2 ${option.disabled ? 'opacity-45 select-none' : 'cursor-pointer hover:bg-[#edf5ff]'} ${option === current ? 'bg-[#edf5ff]' : ''}`}
               onMouseDown={(event) => event.preventDefault()}
               onClick={option.disabled ? undefined : () => select(option)}>
               <span className={option.disabled ? 'blur-[0.35px]' : ''}>{option.text}</span>
-              {option.demo && <span className="cd-small shrink-0 font-medium text-[#276B6A]">{tr(lang, 'Demo', 'নমুনা')}</span>}
+              {option.demo && <span className="cd-small shrink-0 font-medium text-[#0f62fe]">{tr(lang, 'Demo', 'নমুনা')}</span>}
             </div>
           ))}
         </div>
@@ -142,10 +142,10 @@ export function ShipmentDetailsView({ lang, details, onChange, onContinue }: {
             ]} onChange={() => onChange({ ...details, payment: 'LC' })} />
         </div>
         <label className="mt-5 flex items-center gap-3 opacity-45">
-          <input type="checkbox" className="size-5 accent-[#276B6A]" checked={false} disabled />
+          <input type="checkbox" className="size-5 accent-[#0f62fe]" checked={false} disabled />
           {t('Shipment includes wooden packaging', 'চালানে কাঠের প্যাকেজিং আছে')}
         </label>
-        {attempted && !!errors.length && <ul role="alert" className="mt-5 list-disc space-y-1 pl-5 text-[#A32C2C]">
+        {attempted && !!errors.length && <ul role="alert" className="mt-5 list-disc space-y-1 pl-5 text-[#a2191f]">
           {errors.map((error) => typeof error === 'string' && <li key={error}>{error}</li>)}
         </ul>}
         <div className="mt-7 flex justify-end">

@@ -81,7 +81,7 @@ export function DeclarationWorkspace({ lang, shipment, view }: {
     <article className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="cd-small cd-mono text-[#276B6A]">{shipment.id} · {shipment.details.company}</p>
+          <p className="cd-small cd-mono text-[#0f62fe]">{shipment.id} · {shipment.details.company}</p>
           <h1 className="cd-dense-h1">{view === 'report' ? t('Internal review report', 'অভ্যন্তরীণ পর্যালোচনা প্রতিবেদন') : t('Declaration preview', 'ঘোষণার প্রিভিউ')}</h1>
         </div>
         {view === 'report' ? <button type="button" className="cd-btn cd-btn-secondary cd-no-print" onClick={() => window.print()}>
@@ -106,28 +106,28 @@ export function DeclarationWorkspace({ lang, shipment, view }: {
           <textarea className="cd-input w-full" rows={6} readOnly value={text} onFocus={(event) => event.currentTarget.select()} />
         </label>}
         <dl className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {rows.map((row) => <div key={row.title} className="min-w-0 rounded-md border border-[#276B6A]/25 p-3">
+          {rows.map((row) => <div key={row.title} className="min-w-0 rounded-md border border-[#0f62fe]/25 p-3">
             <dt className="font-bold">{row.title}</dt>
             <dd className="break-words">{row.value ?? (row.conflict ? t('Conflicting values', 'তথ্যে অসামঞ্জস্য আছে') : t('Evidence incomplete', 'প্রমাণ অসম্পূর্ণ'))}</dd>
-            {row.values.map(({ id, filename, value, title }) => <dd key={id} className="break-words cd-small text-[#4A5958]">
+            {row.values.map(({ id, filename, value, title }) => <dd key={id} className="break-words cd-small text-[#525252]">
               {filename ? <a href={new URL(`./documents/${filename}.pdf`, document.baseURI).href} target="_blank" rel="noreferrer">{title}</a> : title}
               {!row.value && value && <> · {value}</>}
             </dd>)}
           </div>)}
-          <div className="rounded-md border border-[#276B6A]/25 p-3"><dt className="font-bold">{manifest}</dt><dd className="break-all">{shipment.manifestReference || t('Evidence incomplete', 'প্রমাণ অসম্পূর্ণ')}</dd><dd className="cd-small">{t('Carrier reference', 'পরিবহনকারীর রেফারেন্স')}</dd></div>
-          <div className="rounded-md border border-[#276B6A]/25 p-3"><dt className="font-bold">{freightMode}</dt><dd>{collectedBL && readiness.supported ? sea : t('Evidence incomplete', 'প্রমাণ অসম্পূর্ণ')}</dd><dd className="cd-small">{t('Bill of lading and shipment route', 'বিল অব লেডিং ও চালানের পথ')}</dd></div>
+          <div className="rounded-md border border-[#0f62fe]/25 p-3"><dt className="font-bold">{manifest}</dt><dd className="break-all">{shipment.manifestReference || t('Evidence incomplete', 'প্রমাণ অসম্পূর্ণ')}</dd><dd className="cd-small">{t('Carrier reference', 'পরিবহনকারীর রেফারেন্স')}</dd></div>
+          <div className="rounded-md border border-[#0f62fe]/25 p-3"><dt className="font-bold">{freightMode}</dt><dd>{collectedBL && readiness.supported ? sea : t('Evidence incomplete', 'প্রমাণ অসম্পূর্ণ')}</dd><dd className="cd-small">{t('Bill of lading and shipment route', 'বিল অব লেডিং ও চালানের পথ')}</dd></div>
         </dl>
       </section>}
       {view === 'report' && <section className="cd-surface p-4 sm:p-5">
         <h2 className="text-xl">{t('Required attachments', 'প্রয়োজনীয় সংযুক্তি')}</h2>
-        <ul className="mt-3 divide-y divide-[#1F2D2C]/15">{docs.filter((doc) => !doc.stage).map((doc) => <li key={doc.id} className="flex flex-wrap justify-between gap-2 py-2 break-inside-avoid">
+        <ul className="mt-3 divide-y divide-[#161616]/15">{docs.filter((doc) => !doc.stage).map((doc) => <li key={doc.id} className="flex flex-wrap justify-between gap-2 py-2 break-inside-avoid">
           <span>{label(lang, doc.name)}</span>
           <strong>{isCollected(shipment, doc) ? t('Collected', 'সংগ্রহ হয়েছে') : t('Missing', 'জমা বাকি')}</strong>
         </li>)}</ul>
       </section>}
       <section className="cd-surface p-4 sm:p-5">
         <h2 className="text-xl">{t('Verification and officer decisions', 'যাচাই ও কর্মকর্তার সিদ্ধান্ত')}</h2>
-        <ul className="mt-3 divide-y divide-[#1F2D2C]/15">
+        <ul className="mt-3 divide-y divide-[#161616]/15">
           {readiness.checks.map(({ check, evaluated, accepted }) => <li key={check.id} className="flex flex-wrap justify-between gap-2 py-2 break-inside-avoid">
             <span>{check.title[index]}</span>
             <strong>{accepted ? t('Accepted', 'গ্রহণ করা হয়েছে') : !evaluated ? t('Awaiting verification', 'যাচাই বাকি')

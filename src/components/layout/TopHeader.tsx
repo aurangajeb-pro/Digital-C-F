@@ -26,20 +26,20 @@ export function TopHeader({
   if (screen === 'language' && !onBack) return null;
 
   return (
-    <header className="cd-no-print sticky top-0 z-20 border-b border-[#1F2D2C]/15 bg-[#FFF8E8]">
+    <header className="cd-no-print sticky top-0 z-20 border-b border-[#161616]/15 bg-[#ffffff]">
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 px-6 py-3">
         <div className="flex items-center gap-2">
         {onBack && (
           <button type="button" onClick={onBack} aria-label={tr(lang, 'Go back', 'পেছনে যান')}
             title={tr(lang, 'Go back', 'পেছনে যান')}
-            className="inline-flex size-11 items-center justify-center rounded-[6px] text-[#276B6A] hover:bg-[#DDEEEC]">
+            className="inline-flex size-11 items-center justify-center rounded-[6px] text-[#0f62fe] hover:bg-[#edf5ff]">
             <ArrowLeft size={22} aria-hidden="true" />
           </button>
         )}
         <button
           type="button"
           onClick={() => onNavigate(role === 'cnf' ? 'cnf' : role === 'importer' ? 'importer' : 'home')}
-          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[6px] px-1 text-left text-[1.25rem] font-bold text-[#1F2D2C] whitespace-nowrap shrink-0"
+          className="inline-flex min-h-[44px] items-center gap-2.5 rounded-[6px] px-1 text-left text-[1.25rem] font-bold text-[#161616] whitespace-nowrap shrink-0"
         >
           <span>Digital-C-F</span>
         </button>
@@ -55,7 +55,7 @@ export function TopHeader({
               type="button"
               onClick={() => onNavigate('cnf')}
               className={`cd-btn cd-btn-text whitespace-nowrap shrink-0 ${
-                screen === 'cnf' || screen === 'review' ? 'font-bold text-[#1D5655]' : ''
+                screen === 'cnf' || screen === 'review' ? 'font-bold text-[#0043ce]' : ''
               }`}
             >
               {tr(lang, 'Agency dashboard', 'এজেন্সি ড্যাশবোর্ড')}
@@ -67,7 +67,7 @@ export function TopHeader({
               onClick={() => onNavigate('importer')}
               className={`cd-btn cd-btn-text whitespace-nowrap shrink-0 ${
                 screen === 'importer' || screen === 'sent' || screen === 'notifications'
-                  ? 'font-bold text-[#1D5655]'
+                  ? 'font-bold text-[#0043ce]'
                   : ''
               }`}
             >
