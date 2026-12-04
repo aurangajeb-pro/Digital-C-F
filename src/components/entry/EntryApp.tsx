@@ -79,6 +79,7 @@ export function EntryApp() {
   const shipmentRoute = path.match(/^(\/importer\/shipments\/[^/]+)\/(details|documents|submitted|requests)$/);
   const agencyRoute = path.match(/^(\/agency\/dossiers\/[^/]+)(\/(?:collect|verification|compliance|declaration|report))?(\/[^/]+)?$/);
   const goBack = path === '/guide' ? () => navigate(location.state?.guideFrom ?? (role ? workspace : '/workspaces'))
+    : role === 'importer' && path === '/importer/notifications' ? () => navigate('/importer')
     : role === 'importer' && shipmentRoute
     ? () => navigate(shipmentRoute[2] === 'documents' ? `${shipmentRoute[1]}/details`
       : shipmentRoute[2] === 'requests' ? `${shipmentRoute[1]}/submitted` : '/importer')
@@ -107,7 +108,7 @@ export function EntryApp() {
         screen={screen}
         entryOnly
         onNavigate={(destination) => {
-          if (destination === 'language') navigate('/', { state: { returnTo: path } });
+          if (destination === 'language') navigate('/', { state: { returnTo: path + location.search } });
           else navigate(role ? workspace : '/workspaces');
         }}
         onLogout={() => endSession('/workspaces')}

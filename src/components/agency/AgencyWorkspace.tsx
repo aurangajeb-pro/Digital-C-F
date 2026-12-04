@@ -7,7 +7,7 @@ import { DocumentPreview } from '../importer/DocumentPreview';
 import { DocumentCollection } from '../importer/ImporterWorkspace';
 import { dossierStatus, dueLabel, outstandingDocuments, statusLabel } from '../importer/dossierTracking';
 import { collectionDocuments, collectionProgress, dossierDocuments, isCollected, isWalkthroughShipment, type ImporterShipment } from '../importer/shipments';
-import type { CheckGroup } from '../../data/reviewChecks';
+import { declarationReadiness, type CheckGroup } from '../../data/reviewChecks';
 import { DossierNav, ReviewWorkspace, RunChecks } from './ReviewWorkspace';
 import { DeclarationWorkspace } from './DeclarationWorkspace';
 
@@ -89,6 +89,7 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
             const { count, total, missing } = collectionProgress(shipment);
             const requested = outstandingDocuments(shipment).filter((entry) => entry.note).length +
               Object.values(shipment.agency?.evidenceRequests ?? {}).filter((request) => !request.resolved).length;
+            const acceptedChecks = declarationReadiness(shipment).checks.filter((entry) => entry.accepted);
             return <li key={shipment.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:p-5">
               <div className="min-w-0 flex-1 basis-48">
                 <p className="cd-mono cd-small text-[#0f62fe]">{shipment.id}</p>
@@ -101,6 +102,10 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
               </div>
               <div className="min-w-32">
                 <Status lang={lang} shipment={shipment} />
+                {acceptedChecks.length > 0 && <details className="cd-small mt-1">
+                  <summary className="cursor-pointer font-medium">{t('Accepted checks', 'গৃহীত যাচাই')} · {number.format(acceptedChecks.length)}</summary>
+                  <ul className="mt-1 space-y-1">{acceptedChecks.map(({ check }) => <li key={check.id}>{check.title[lang === 'bn' ? 1 : 0]}</li>)}</ul>
+                </details>}
                 {requested > 0 && <p className="cd-small mt-1">{t(`${number.format(requested)} open request${requested === 1 ? '' : 's'}`, `${number.format(requested)}টি অনুরোধ বাকি`)}</p>}
               </div>
               <Link className="cd-btn cd-btn-primary cd-btn-plain" to={`dossiers/${shipment.id}`} onClick={() => {

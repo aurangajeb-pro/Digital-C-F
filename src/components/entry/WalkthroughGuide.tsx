@@ -10,8 +10,8 @@ export function WalkthroughGuide({ lang }: { lang: Lang }) {
       'নমুনা ইনভয়েস, প্যাকিং তালিকা ও বিল অব লেডিং দেখে সংযুক্ত করুন। চালান জমা দিয়ে সিএন্ডএফ হিসেবে লগইন করুন।'),
     t('Open the dossier and run verification. Review the highlighted quantity discrepancy and send a replacement request for the packing list.',
       'চালান খুলে তথ্য যাচাই চালান। হাইলাইট করা পরিমাণের অসামঞ্জস্য দেখে প্যাকিং তালিকা বদলানোর অনুরোধ পাঠান।'),
-    t('Return as the importer, open the request and send the quantity-only replacement. As C&F, verify again and accept the passing replacement. Review the remaining weight discrepancy separately.',
-      'আমদানিকারক হিসেবে ফিরে অনুরোধটি খুলুন এবং শুধু পরিমাণ সংশোধন করা বদলি নথি পাঠান। সিএন্ডএফ হিসেবে পুনরায় যাচাই করে বদলি নথি গ্রহণ করুন। ওজনের অসামঞ্জস্য আলাদাভাবে দেখুন।'),
+    t('Open the internal report to see the quantity issue as unresolved. Return as the importer and submit the quantity-only packing list. As C&F, run verification again and accept the replacement. Reopen the report to see the quantity issue marked Resolved.',
+      'অভ্যন্তরীণ প্রতিবেদন খুলে দেখুন যে পরিমাণের সমস্যাটি অমীমাংসিত। আমদানিকারক হিসেবে ফিরে শুধু পরিমাণ সংশোধন করা প্যাকিং তালিকা জমা দিন। সিএন্ডএফ হিসেবে আবার যাচাই চালিয়ে বদলি নথি গ্রহণ করুন। প্রতিবেদন আবার খুললে পরিমাণের সমস্যাটি সমাধান হয়েছে বলে দেখাবে।'),
     t('Open the declaration preview or print the internal report. The report shows missing documents, review decisions and later deadlines.',
       'ঘোষণার প্রিভিউ খুলুন অথবা অভ্যন্তরীণ প্রতিবেদন প্রিন্ট করুন। প্রতিবেদনে বাকি নথি, পর্যালোচনার সিদ্ধান্ত ও পরবর্তী সময়সীমা দেখানো হয়।'),
   ];

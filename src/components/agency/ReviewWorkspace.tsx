@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, ScanText } from 'lucide-react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router';
 import { label, tr } from '../../data/catalog';
-import { checkEvidence, evaluateCheck, replacementIsCurrent, reviewChecks, runDossierChecks, type CheckGroup } from '../../data/reviewChecks';
+import { checkEvidence, evaluateCheck, fixtureEvidence, replacementIsCurrent, reviewChecks, runDossierChecks, type CheckGroup } from '../../data/reviewChecks';
 import type { Lang } from '../../types/cleardesk';
 import { DocumentPreview } from '../importer/DocumentPreview';
 import { dossierDocuments, isWalkthroughShipment, type EvidenceRequest, type ImporterShipment } from '../importer/shipments';
@@ -13,7 +13,7 @@ type Save = (shipment: ImporterShipment) => void;
 function currentReview(shipment: ImporterShipment, check: Check) {
   const result = evaluateCheck(shipment, check);
   const record = shipment.agency?.reviews?.[check.id];
-  return result && record?.signature === result.signature ? { ...result, accepted: Boolean(record.accepted) } : undefined;
+  return result && record?.signature === result.signature ? { ...result, accepted: Boolean(record.accepted), note: record.note } : undefined;
 }
 
 function verdict(lang: Lang, check: Check, passes: boolean) {
@@ -69,7 +69,10 @@ export function ReviewWorkspace({ lang, shipment, group, save }: { lang: Lang; s
     <DossierNav lang={lang} shipment={shipment} active={group} />
     {chosen ? <ReviewDetail key={chosen.id} lang={lang} shipment={shipment} check={chosen} result={result} request={request} save={save} /> :
       <section className="cd-surface overflow-hidden">
-        <h2 className="border-b border-[#161616]/15 p-4 text-xl">{group === 'verification' ? t('Cross-document verification', 'নথির তথ্য তুলনা') : t('Compliance checks', 'মানদণ্ড যাচাই')}</h2>
+        <div className="border-b border-[#161616]/15 p-4">
+          <h2 className="text-xl">{group === 'verification' ? t('Cross-document verification', 'নথির তথ্য তুলনা') : t('Compliance checks', 'মানদণ্ড যাচাই')}</h2>
+          <p className="cd-small mt-1 text-[#525252]">{t('Choose Review on a completed check to see the highlighted evidence and Officer review.', 'সম্পন্ন যাচাইয়ের পাশে পর্যালোচনা বেছে নিলে হাইলাইট করা প্রমাণ ও কর্মকর্তার পর্যালোচনা দেখা যাবে।')}</p>
+        </div>
         <ul className="divide-y divide-[#161616]/15">
           {checks.map((check) => {
             const completed = currentReview(shipment, check);
@@ -106,7 +109,12 @@ export function EvidenceDocuments({ lang, shipment, check, fixtures, issue }: {
   const documents = dossierDocuments(shipment);
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const index = lang === 'bn' ? 1 : 0;
-  return <div className="grid min-w-0 items-start gap-4 lg:grid-cols-2">
+  const peerId = check.id === 'fitness' || check.id === 'radioactivity' ? 'fitness' : undefined;
+  const peerAttachment = peerId && shipment.attachments[peerId];
+  const peerFixture = peerId && (fixtures[peerId] || (peerAttachment && peerAttachment.kind === 'sample' ? peerAttachment.fixture ?? peerId : undefined));
+  const peerDocument = documents.find((doc) => doc.id === peerId);
+  const peerField = peerFixture && fixtureEvidence(peerFixture, 'Product');
+  return <div className="grid min-w-0 items-start gap-4 md:grid-cols-2">
     {checkEvidence(check, fixtures).map((field) => {
       const doc = documents.find((item) => item.id === field.documentId);
       if (!doc) return null;
@@ -120,10 +128,16 @@ export function EvidenceDocuments({ lang, shipment, check, fixtures, issue }: {
           highlight={{ page: field.page, box: field.box, issue }} />
       </section>;
     })}
-    {check.requirement && <section className="cd-surface p-4">
-      <h3 className="text-lg">{t('Review criterion', 'যাচাইয়ের মানদণ্ড')}</h3>
-      <p className="mt-2">{check.requirement[index]}</p>
-      <p className="mt-3 cd-small text-[#525252]">{t('Source: Chocolate shipment walkthrough', 'উৎস: চকলেট চালানের ডেমো নির্দেশিকা')}</p>
+    {check.requirement && <section className="cd-surface min-w-0 overflow-hidden">
+      <div className="border-b border-[#161616]/15 p-4">
+        <h3 className="text-lg">{t('Review criterion', 'যাচাইয়ের মানদণ্ড')}</h3>
+        <p className="mt-2">{check.requirement[index]}</p>
+        <p className="mt-2 cd-small text-[#525252]">{peerField
+          ? t('Reference on paper: product and lot on the food fitness certificate', 'কাগজের তথ্যসূত্র: খাদ্যোপযোগিতা সনদে পণ্য ও লট')
+          : t('Source: Chocolate shipment walkthrough', 'উৎস: চকলেট চালানের ডেমো নির্দেশিকা')}</p>
+      </div>
+      {peerField && peerDocument && peerFixture && <DocumentPreview key={peerFixture} lang={lang} item={peerDocument}
+        attachment={{ kind: 'sample', fixture: peerFixture }} highlight={{ page: peerField.page, box: peerField.box, issue: false }} />}
     </section>}
   </div>;
 }
@@ -131,9 +145,8 @@ export function EvidenceDocuments({ lang, shipment, check, fixtures, issue }: {
 function ReviewDetail({ lang, shipment, check, result, request, save }: {
   lang: Lang; shipment: ImporterShipment; check: Check; result: ReturnType<typeof currentReview>; request?: EvidenceRequest; save: Save;
 }) {
-  const [reviewNeeded, setReviewNeeded] = useState(false);
   const [documentId, setDocumentId] = useState('');
-  const [note, setNote] = useState('');
+  const [note, setNote] = useState(result?.note ?? '');
   const [location, setLocation] = useState('');
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const index = lang === 'bn' ? 1 : 0;
@@ -142,7 +155,7 @@ function ReviewDetail({ lang, shipment, check, result, request, save }: {
   const resubmitted = pending && replacementIsCurrent(shipment, pending);
   const fixtures = pending && !resubmitted ? pending.fixtures : result?.fixtures;
   const issue = pending && !resubmitted ? pending.issue : !result?.passes;
-  const displayRequestForm = result && !pending && (!result.passes || reviewNeeded);
+  const displayRequestForm = result && !pending && !result.accepted;
   const values = fixtures ? checkEvidence(check, fixtures).map((field) => parseFloat(field.value.replaceAll(',', ''))) : [];
   const difference = issue && values.length === 2 && (check.id === 'weight' || check.id === 'quantity') ? Math.abs(values[0] - values[1]) : 0;
   const amount = new Intl.NumberFormat(lang).format(difference);
@@ -150,9 +163,22 @@ function ReviewDetail({ lang, shipment, check, result, request, save }: {
 
   function accept() {
     if (!result || !canAccept) return;
-    const agency = { ...shipment.agency, reviews: { ...shipment.agency?.reviews, [check.id]: { signature: result.signature, accepted: true } } };
+    const agency = { ...shipment.agency, reviews: { ...shipment.agency?.reviews, [check.id]: { signature: result.signature, accepted: true, note: note.trim() } } };
     if (pending) agency.evidenceRequests = { ...agency.evidenceRequests, [check.id]: { ...pending, resolved: true } };
     save({ ...shipment, agency });
+  }
+
+  function requestDocument(recipient: 'importer' | 'exporter') {
+    if (!result || pending || !documentId || !note.trim() || (result.passes && !location.trim())) return;
+    const next = { recipient, documentId, note: note.trim(), location: location.trim(), fixtures: result.fixtures, issue: !result.passes };
+    const history = shipment.agency?.evidenceHistory;
+    save({ ...shipment, agency: { ...shipment.agency, opened: true,
+      reviews: { ...shipment.agency?.reviews, [check.id]: { signature: result.signature, note: note.trim() } },
+      evidenceHistory: request ? { ...history, [check.id]: [...(history?.[check.id] ?? []), request] } : history,
+      evidenceRequests: { ...shipment.agency?.evidenceRequests, [check.id]: next } } });
+    setDocumentId('');
+    setNote('');
+    setLocation('');
   }
   return <>
     <div className="flex flex-wrap items-center gap-3">
@@ -167,44 +193,34 @@ function ReviewDetail({ lang, shipment, check, result, request, save }: {
       {request && !request.issue && <p className="mb-1 font-bold">{t('The officer flagged an issue after the simulated check passed.', 'ডেমো যাচাইয়ে তথ্য সামঞ্জস্যপূর্ণ ছিল। পরে কর্মকর্তা একটি সমস্যা চিহ্নিত করেছেন।')}</p>}
       <p>{check.guidance[index]}</p>
     </section>
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <h3 className="text-xl">{t('Evidence review', 'প্রমাণ পর্যালোচনা')}</h3>
+      <button type="button" className="cd-btn cd-btn-secondary" onClick={() => {
+        const review = document.getElementById('officer-review');
+        review?.focus({ preventScroll: true });
+        review?.scrollIntoView({ block: 'start' });
+      }}>{t('Go to Officer review', 'কর্মকর্তার পর্যালোচনায় যান')}</button>
+    </div>
     {fixtures && <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={fixtures} issue={issue} />}
-    {(resubmitted || request?.resolved) && <details className="cd-surface p-4">
-      <summary className="cursor-pointer font-medium text-[#0f62fe]">{t('Original evidence', 'আগের প্রমাণপত্র')}</summary>
-      {request && <div className="mt-3"><EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} /></div>}
-    </details>}
-    {shipment.agency?.evidenceHistory?.[check.id]?.map((entry, position) => <details key={position} className="cd-surface p-4">
-      <summary className="cursor-pointer font-medium">{t('Earlier replacement request', 'আগের বদলি নথির অনুরোধ')} {position + 1}</summary>
-      <p className="my-3 break-words">{entry.note}</p>
-      <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={entry.fixtures} issue={entry.issue} />
-    </details>)}
-    <section className="cd-surface p-4 sm:p-5">
-      <h3 className="text-lg">{t('Officer decision', 'কর্মকর্তার সিদ্ধান্ত')}</h3>
+    <section id="officer-review" tabIndex={-1} className="cd-surface scroll-mt-40 p-4 sm:p-5">
+      <h3 className="text-xl">{t('Officer review', 'কর্মকর্তার পর্যালোচনা')}</h3>
       {request ? <>
         <p className="mt-2 font-medium">{request.resolved ? t('Replacement accepted', 'বদলি নথি গ্রহণ করা হয়েছে')
           : t('Replacement requested', 'নথি বদলানোর অনুরোধ পাঠানো হয়েছে')} · {label(lang, documents.find((doc) => doc.id === request.documentId)?.name ?? request.documentId)}</p>
+        <p className="mt-1 cd-small">{request.recipient === 'exporter'
+          ? t('Exporter request recorded for the importer to forward.', 'আমদানিকারকের মাধ্যমে রপ্তানিকারকের কাছে পাঠানোর জন্য অনুরোধটি নথিভুক্ত হয়েছে।')
+          : t('Request sent to the importer workspace.', 'আমদানিকারকের কর্মক্ষেত্রে অনুরোধটি পাঠানো হয়েছে।')}</p>
         {request.location && <p className="mt-1 break-words">{request.location}</p>}
         <p className="mt-1 break-words">{request.note}</p>
       </> : null}
       {resubmitted && !result && <p className="mt-2">{t('Run verification to review the replacement.', 'বদলি নথি পর্যালোচনা করতে তথ্য যাচাই চালান।')}</p>}
-      {result?.accepted && !pending && !reviewNeeded && <p className="mt-2">{t('Accepted', 'কর্মকর্তা নিশ্চিত করেছেন')}</p>}
-      {canAccept && !result?.accepted && !reviewNeeded && <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" className="cd-btn cd-btn-primary" onClick={accept}>
-            {pending ? t('Accept replacement', 'বদলি নথি গ্রহণ করুন') : t('Confirm no issue', 'গ্রহণযোগ্য')}</button>
-          {!pending && <button type="button" className="cd-btn cd-btn-secondary" onClick={() => setReviewNeeded(true)}>{t('Review needed', 'আরও পর্যালোচনা দরকার')}</button>}
-        </div>}
-      {displayRequestForm && <form className="mt-3 grid max-w-2xl gap-3" onSubmit={(event) => {
-        event.preventDefault();
-        if (!documentId || !note.trim() || (result.passes && !location.trim())) return;
-        const next = { documentId, note: note.trim(), location: location.trim(), fixtures: result.fixtures, issue: !result.passes };
-        const history = shipment.agency?.evidenceHistory;
-        save({ ...shipment, agency: { ...shipment.agency, opened: true,
-          evidenceHistory: request ? { ...history, [check.id]: [...(history?.[check.id] ?? []), request] } : history,
-          evidenceRequests: { ...shipment.agency?.evidenceRequests, [check.id]: next } } });
-        setReviewNeeded(false);
-        setDocumentId('');
-        setNote('');
-        setLocation('');
-      }}>
+      {result?.accepted && !pending && <p className="mt-2">{t('Accepted', 'কর্মকর্তা নিশ্চিত করেছেন')}{result.note && <> · {result.note}</>}</p>}
+      {result && !result.accepted && (!pending || resubmitted) && <label className="mt-3 grid max-w-2xl gap-1">
+        {t('Officer review note', 'কর্মকর্তার পর্যালোচনা নোট')}
+        <textarea className="cd-input w-full" maxLength={500} rows={3} value={note} onChange={(event) => setNote(event.target.value)} />
+        <span className="cd-small text-[#525252]">{t('The note is saved with your decision. A note is required to request a document.', 'সিদ্ধান্তের সঙ্গে নোট সংরক্ষণ হবে। নথি চাইতে নোট লিখতে হবে।')}</span>
+      </label>}
+      {displayRequestForm && <div className="mt-3 grid max-w-2xl gap-3">
         <label className="grid gap-1">{t('Document to replace', 'যে নথিটি বদলাতে হবে')}
           <select className="cd-input w-full" required value={documentId} onChange={(event) => setDocumentId(event.target.value)}>
             <option value="">{t('Select a document', 'নথি বেছে নিন')}</option>
@@ -214,14 +230,25 @@ function ReviewDetail({ lang, shipment, check, result, request, save }: {
         {result.passes && <label className="grid gap-1">{t('Field or area that needs review', 'যে তথ্য বা অংশ পর্যালোচনা করতে হবে')}
           <input className="cd-input w-full" required maxLength={140} value={location} onChange={(event) => setLocation(event.target.value)} />
         </label>}
-        <label className="grid gap-1">{t('Instructions for the importer', 'আমদানিকারকের জন্য নির্দেশনা')}
-          <textarea className="cd-input w-full" required maxLength={500} rows={3} value={note} onChange={(event) => setNote(event.target.value)} />
-        </label>
         <div className="flex flex-wrap gap-2">
-          <button type="submit" className="cd-btn cd-btn-primary" disabled={!documentId || !note.trim() || (result.passes && !location.trim())}>{t('Request replacement document', 'নথি বদলানোর অনুরোধ পাঠান')}</button>
-          {result.passes && <button type="button" className="cd-btn cd-btn-text" onClick={() => setReviewNeeded(false)}>{t('Cancel', 'বাতিল')}</button>}
+          <button type="button" className="cd-btn cd-btn-secondary" disabled={!documentId || !note.trim() || (result.passes && !location.trim())}
+            onClick={() => requestDocument('importer')}>{t('Request from importer', 'আমদানিকারকের কাছে নথি চান')}</button>
+          <button type="button" className="cd-btn cd-btn-secondary" disabled={!documentId || !note.trim() || (result.passes && !location.trim())}
+            onClick={() => requestDocument('exporter')}>{t('Request from exporter', 'রপ্তানিকারকের কাছে নথি চান')}</button>
+          <button type="button" className="cd-btn cd-btn-primary" disabled={!canAccept} onClick={accept}>{t('Accept', 'গ্রহণযোগ্য')}</button>
         </div>
-      </form>}
+        {!canAccept && <p className="cd-small">{t('Accept becomes available when the check passes.', 'যাচাইয়ে উত্তীর্ণ হলে গ্রহণ করতে পারবেন।')}</p>}
+      </div>}
+      {resubmitted && result && !result.accepted && <button type="button" className="cd-btn cd-btn-primary mt-3" disabled={!canAccept} onClick={accept}>{t('Accept', 'গ্রহণযোগ্য')}</button>}
     </section>
+    {(resubmitted || request?.resolved) && <details className="cd-surface p-4">
+      <summary className="cursor-pointer font-medium text-[#0f62fe]">{t('Original evidence', 'আগের প্রমাণপত্র')}</summary>
+      {request && <div className="mt-3"><EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} /></div>}
+    </details>}
+    {shipment.agency?.evidenceHistory?.[check.id]?.map((entry, position) => <details key={position} className="cd-surface p-4">
+      <summary className="cursor-pointer font-medium">{t('Earlier replacement request', 'আগের বদলি নথির অনুরোধ')} {position + 1}</summary>
+      <p className="my-3 break-words">{entry.note}</p>
+      <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={entry.fixtures} issue={entry.issue} />
+    </details>)}
   </>;
 }

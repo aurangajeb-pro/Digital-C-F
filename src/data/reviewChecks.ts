@@ -114,7 +114,7 @@ export function declarationReadiness(shipment: ImporterShipment) {
     const review = shipment.agency?.reviews?.[check.id];
     const evaluated = result && review?.signature === result.signature ? result : undefined;
     const accepted = Boolean(evaluated?.passes && review?.accepted);
-    return { check, evaluated, accepted };
+    return { check, evaluated, accepted, note: evaluated ? review?.note : undefined };
   });
   const ready = supported && !missing.length && !requests.length && !corrections.length && checks.every((check) => check.accepted);
   return { supported, ready, missing, requests, corrections, checks };

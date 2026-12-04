@@ -81,6 +81,7 @@ export interface ShipmentDetails {
 export type Attachment = { kind: 'sample'; fixture?: string; version?: string } | { kind: 'local'; key: string };
 
 export interface EvidenceRequest {
+  recipient?: 'importer' | 'exporter';
   documentId: string;
   note: string;
   fixtures: Record<string, string>;
@@ -102,7 +103,7 @@ export interface ImporterShipment {
     targets?: Record<string, string>;
     requiredSupporting?: string[];
     requests?: Record<string, string>;
-    reviews?: Record<string, { signature: string; accepted?: boolean }>;
+    reviews?: Record<string, { signature: string; accepted?: boolean; note?: string }>;
     evidenceRequests?: Record<string, EvidenceRequest>;
     evidenceHistory?: Record<string, EvidenceRequest[]>;
   };

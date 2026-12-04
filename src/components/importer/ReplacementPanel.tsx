@@ -5,13 +5,14 @@ import type { Lang } from '../../types/cleardesk';
 import { DocumentPreview } from './DocumentPreview';
 import type { CollectionDocument, EvidenceRequest, ImporterShipment } from './shipments';
 
-export function ReplacementPanel({ lang, shipment, check, request, document, save }: {
+export function ReplacementPanel({ lang, shipment, check, request, document, save, startOpen }: {
   lang: Lang;
   shipment: ImporterShipment;
   check: typeof reviewChecks[number];
   request: EvidenceRequest;
   document: CollectionDocument;
   save: (shipment: ImporterShipment) => void;
+  startOpen?: boolean;
 }) {
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const index = lang === 'bn' ? 1 : 0;
@@ -22,7 +23,7 @@ export function ReplacementPanel({ lang, shipment, check, request, document, sav
     return evaluateCheck(candidate, check)?.passes;
   });
   const [fixture, setFixture] = useState(preferred ?? candidates[0] ?? '');
-  const [showPreview, setShowPreview] = useState(false);
+  const [showPreview, setShowPreview] = useState(Boolean(startOpen));
   const resubmitted = replacementIsCurrent(shipment, request);
   const caseFields = reviewChecks.filter((item) => item.sources.some(([id]) => id === document.id));
 

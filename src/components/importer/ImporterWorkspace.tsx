@@ -1,9 +1,9 @@
-import { useRef, useState } from 'react';
-import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
-import { ArrowRight, CheckCircle2, FileText, Plus, Upload } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, Route, Routes, useNavigate, useParams, useSearchParams } from 'react-router';
+import { ArrowRight, Bell, CheckCircle2, FileText, Plus, Upload } from 'lucide-react';
 import { label, tr } from '../../data/catalog';
 import type { Lang } from '../../types/cleardesk';
-import { reviewChecks } from '../../data/reviewChecks';
+import { replacementIsCurrent, reviewChecks } from '../../data/reviewChecks';
 import { EvidenceDocuments } from '../agency/ReviewWorkspace';
 import { ReplacementPanel } from './ReplacementPanel';
 import { DocumentPreview, UploadPreview } from './DocumentPreview';
@@ -16,10 +16,51 @@ import {
 
 const base = '/importer/shipments';
 
+function importerNotifications(shipments: ImporterShipment[]) {
+  return shipments.filter((shipment) => shipment.status === 'submitted').flatMap((shipment) => [
+    ...Object.entries(shipment.agency?.evidenceRequests ?? {}).flatMap(([checkId, request]) => {
+      const doc = dossierDocuments(shipment).find((entry) => entry.id === request.documentId);
+      if (!doc || request.resolved || replacementIsCurrent(shipment, request)) return [];
+      return [{
+        id: `${shipment.id}-correction-${checkId}`, shipmentId: shipment.id, name: doc.name, note: request.note,
+        category: 'replacement' as const, days: undefined, to: `${base}/${shipment.id}/submitted?replacement=${encodeURIComponent(checkId)}`,
+      }];
+    }),
+    ...outstandingDocuments(shipment).filter(({ days, note }) => days <= 3 || note).map(({ doc, note, days }) => ({
+      id: `${shipment.id}-document-${doc.id}`, shipmentId: shipment.id, name: doc.name, note, days,
+      category: note ? 'request' as const : 'deadline' as const,
+      to: `${base}/${shipment.id}/requests?document=${encodeURIComponent(doc.id)}`,
+    })),
+  ]).sort((a, b) => Number(a.category === 'deadline') - Number(b.category === 'deadline') || (a.days ?? 0) - (b.days ?? 0));
+}
+
+function ImporterNotifications({ lang, items }: { lang: Lang; items: ReturnType<typeof importerNotifications> }) {
+  const t = (en: string, bn: string) => tr(lang, en, bn);
+  return <>
+    <h1>{t('Importer notifications', 'আমদানিকারকের বিজ্ঞপ্তি')}</h1>
+    {items.length ? <ul className="mt-5 grid gap-3">
+      {items.map((item) => <li key={item.id}>
+        <Link to={item.to} className="cd-surface cd-btn-plain flex items-center justify-between gap-3 p-4 text-[#161616] hover:border-[#0f62fe]">
+          <div className="min-w-0">
+            <p className="cd-small cd-mono text-[#0f62fe]">{item.shipmentId}</p>
+            <p className="font-bold">{label(lang, item.name)}</p>
+            <p className="cd-small mt-1">{item.category === 'replacement' ? t('Replacement requested', 'বদলি নথির অনুরোধ')
+              : item.category === 'request' ? t('Document requested', 'নথির অনুরোধ') : t('Deadline warning', 'সময়সীমার সতর্কতা')}
+              {item.days !== undefined && item.days <= 3 && <> · {dueLabel(lang, item.days)}</>}</p>
+            {item.note && <p className="cd-small mt-1 break-words text-[#525252]">{item.note}</p>}
+          </div>
+          <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
+        </Link>
+      </li>)}
+    </ul> : <p className="cd-surface mt-5 p-5">{t('No document requests or upcoming deadlines.', 'নথির অনুরোধ বা আসন্ন সময়সীমা নেই।')}</p>}
+  </>;
+}
+
 export function ImporterWorkspace({ lang, shipments, save }: {
   lang: Lang; shipments: ImporterShipment[]; save: (shipment: ImporterShipment) => void;
 }) {
   const navigate = useNavigate();
+  const notifications = importerNotifications(shipments);
 
   function startShipment() {
     const shipment = newShipment(shipments);
@@ -29,8 +70,15 @@ export function ImporterWorkspace({ lang, shipments, save }: {
 
   return (
     <section className="mx-auto max-w-[1080px] px-5 py-9 sm:px-8 md:py-12">
+      <div className="mb-3 flex justify-end">
+        <Link className="cd-btn cd-btn-secondary cd-btn-plain" to="/importer/notifications">
+          <Bell size={17} aria-hidden="true" />{tr(lang, 'Notifications', 'বিজ্ঞপ্তি')}
+          <span className="cd-tag cd-tag-info">{new Intl.NumberFormat(lang).format(notifications.length)}</span>
+        </Link>
+      </div>
       <Routes>
         <Route index element={<ShipmentDashboard lang={lang} shipments={shipments} onNew={startShipment} />} />
+        <Route path="notifications" element={<ImporterNotifications lang={lang} items={notifications} />} />
         <Route path="shipments/:id/details" element={<ShipmentView lang={lang} shipments={shipments} save={save} view="details" />} />
         <Route path="shipments/:id/documents" element={<ShipmentView lang={lang} shipments={shipments} save={save} view="documents" />} />
         <Route path="shipments/:id/submitted" element={<ShipmentView lang={lang} shipments={shipments} save={save} view="submitted" />} />
@@ -96,6 +144,9 @@ function ShipmentView({ lang, shipments, save, view }: {
 }) {
   const { id } = useParams();
   const navigate = useNavigate();
+  const [search] = useSearchParams();
+  const targetDocument = search.get('document');
+  const targetReplacement = search.get('replacement');
   const shipment = shipments.find((item) => item.id === id);
   if (!shipment) return <Navigate to="/importer" replace />;
   const url = `${base}/${shipment.id}`;
@@ -105,7 +156,8 @@ function ShipmentView({ lang, shipments, save, view }: {
   const postSubmission = view === 'submitted' || view === 'requests';
   if (postSubmission && shipment.status !== 'submitted') return <Navigate to={`${url}/details`} replace />;
   if (!postSubmission && shipment.status === 'submitted') return <Navigate to={`${url}/submitted`} replace />;
-  const requests = view === 'requests' ? outstandingDocuments(shipment).filter((entry) => entry.note) : [];
+  const requests = view === 'requests' ? outstandingDocuments(shipment).filter((entry) =>
+    targetDocument ? entry.doc.id === targetDocument && (entry.note || entry.days <= 3) : entry.note) : [];
   if (view === 'requests' && !requests.length) return <Navigate to={`${url}/submitted`} replace />;
   if (view === 'documents' && !valid) return <Navigate to={`${url}/details`} replace />;
 
@@ -131,20 +183,21 @@ function ShipmentView({ lang, shipments, save, view }: {
           save({ ...shipment, status: 'submitted', submittedAt: new Date().toISOString() });
           navigate(`${url}/submitted`, { replace: true });
         }} />}
-      {view === 'submitted' && <Submission lang={lang} shipment={shipment} save={save} />}
-      {view === 'requests' && <DocumentCollection key={shipment.id} lang={lang} shipment={shipment} save={save}
-        requestedIds={requests.map(({ doc }) => doc.id)} />}
+      {view === 'submitted' && <Submission key={targetReplacement ?? ''} lang={lang} shipment={shipment} save={save}
+        targetReplacement={targetReplacement} />}
+      {view === 'requests' && <DocumentCollection key={`${shipment.id}-${targetDocument ?? ''}`} lang={lang} shipment={shipment} save={save}
+        requestedIds={requests.map(({ doc }) => doc.id)} openDocumentId={targetDocument} />}
     </>
   );
 }
 
-export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, requestedIds }: {
+export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, requestedIds, openDocumentId }: {
   lang: Lang; shipment: ImporterShipment; save: (shipment: ImporterShipment) => void;
-  onEdit?: () => void; onSubmit?: () => void; requestedIds?: string[];
+  onEdit?: () => void; onSubmit?: () => void; requestedIds?: string[]; openDocumentId?: string | null;
 }) {
   const documents = dossierDocuments(shipment).filter((doc) => !requestedIds || requestedIds.includes(doc.id));
   const [previewId, setPreviewId] = useState('');
-  const [upload, setUpload] = useState<CollectionDocument>();
+  const [upload, setUpload] = useState(() => documents.find((doc) => doc.id === openDocumentId));
   const [error, setError] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const previewPanel = useRef<HTMLElement>(null);
@@ -217,11 +270,26 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1>{requestedIds ? t('Requested documents', 'অনুরোধ করা নথি') : t('Collect documents', 'নথি সংগ্রহ করুন')}</h1>
+          <h1>{openDocumentId ? t('Document upload', 'নথি আপলোড')
+            : requestedIds ? t('Requested documents', 'অনুরোধ করা নথি') : t('Collect documents', 'নথি সংগ্রহ করুন')}</h1>
           <p className="mt-2 text-[#525252]">{shipment.details.company} · {label(lang, shipment.details.product)} · {label(lang, shipment.details.port)}</p>
         </div>
         {onEdit && <button type="button" className="cd-btn cd-btn-secondary" onClick={onEdit}>{t('Edit shipment details', 'চালানের বিবরণ সম্পাদনা করুন')}</button>}
       </div>
+      {onSubmit && <section className="cd-band mt-4 p-4">
+        <h2 className="text-lg">{t('Documents for the two demo findings', 'ডেমোর দুটি সমস্যা দেখতে যে নথিগুলো লাগবে')}</h2>
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+          <li>
+            <strong>{t('Verification · Quantity mismatch', 'তথ্য যাচাই · পরিমাণে অসামঞ্জস্য')}</strong>
+            <p className="cd-small mt-1">{t('Upload the Commercial Invoice and Packing List. Their sample quantities differ.', 'বাণিজ্যিক চালান ও প্যাকিং তালিকা আপলোড করুন। নমুনা দুটির পরিমাণ আলাদা।')}</p>
+          </li>
+          <li>
+            <strong>{t('Compliance · Missing batch attestation', 'মানদণ্ড যাচাই · লটের প্রত্যয়ন অনুপস্থিত')}</strong>
+            <p className="cd-small mt-1">{t('Upload the Fitness for Human Consumption Certificate. The sample omits the batch attestation.', 'মানবভোগের উপযোগিতা সনদ আপলোড করুন। নমুনাটিতে লটের প্রত্যয়ন উল্লেখ নেই।')}</p>
+          </li>
+        </ul>
+        <p className="cd-small mt-3">{t('Submit the dossier, sign in as C&F, and choose Run verification. Review the findings under Verification and Compliance.', 'চালান জমা দিয়ে সিএন্ডএফ হিসেবে লগইন করুন এবং তথ্য যাচাই চালান। এরপর তথ্য যাচাই ও মানদণ্ড যাচাই বিভাগে সমস্যাগুলো পর্যালোচনা করুন।')}</p>
+      </section>}
       <div className="cd-surface my-6 p-4">
         <label className="block font-medium" htmlFor="collection-progress">
           {t(`${number(count)} of ${number(total)} required documents collected`, `প্রয়োজনীয় ${number(total)}টি নথির মধ্যে ${number(count)}টি সংগ্রহ হয়েছে`)}
@@ -293,7 +361,9 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
   );
 }
 
-function Submission({ lang, shipment, save }: { lang: Lang; shipment: ImporterShipment; save: (shipment: ImporterShipment) => void }) {
+function Submission({ lang, shipment, save, targetReplacement }: {
+  lang: Lang; shipment: ImporterShipment; save: (shipment: ImporterShipment) => void; targetReplacement: string | null;
+}) {
   const navigate = useNavigate();
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const { count, total, missing } = collectionProgress(shipment);
@@ -304,6 +374,12 @@ function Submission({ lang, shipment, save }: { lang: Lang; shipment: ImporterSh
   const status = dossierStatus(shipment);
   const corrections = shipment.agency?.evidenceRequests;
   const showCorrections = reviewChecks.some((check) => corrections?.[check.id]);
+  const replacementTarget = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (!targetReplacement) return;
+    const frame = requestAnimationFrame(() => replacementTarget.current?.scrollIntoView({ block: 'start' }));
+    return () => cancelAnimationFrame(frame);
+  }, [targetReplacement]);
   return (
     <div className={`cd-surface mt-4 p-6 sm:p-9 ${showCorrections ? '' : 'max-w-[660px]'}`}>
       <CheckCircle2 size={32} className="mb-3 text-[#0f62fe]" aria-hidden="true" />
@@ -324,11 +400,13 @@ function Submission({ lang, shipment, save }: { lang: Lang; shipment: ImporterSh
           const request = corrections?.[check.id];
           if (!request) return null;
           const doc = dossierDocuments(shipment).find((item) => item.id === request.documentId);
-          return <details key={check.id} className="mt-3">
+          const targeted = targetReplacement === check.id;
+          return <details key={check.id} open={targeted || undefined} ref={targeted ? replacementTarget : undefined} className="mt-3 scroll-mt-40">
             <summary className="cursor-pointer break-words font-medium text-[#0f62fe]">{label(lang, doc?.name ?? request.documentId)} · {check.title[lang === 'bn' ? 1 : 0]}</summary>
+            {request.recipient === 'exporter' && <p className="my-2 font-medium">{t('Forward this request to the exporter.', 'অনুরোধটি রপ্তানিকারকের কাছে পাঠান।')}</p>}
             {request.location && <p className="my-2 break-words">{request.location}</p>}
             <p className="my-2 break-words">{request.note}</p>
-            {doc && <ReplacementPanel lang={lang} shipment={shipment} check={check} request={request} document={doc} save={save} />}
+            {doc && <ReplacementPanel lang={lang} shipment={shipment} check={check} request={request} document={doc} save={save} startOpen={targeted} />}
             <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} />
           </details>;
         })}

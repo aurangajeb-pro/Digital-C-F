@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Copy, Printer } from 'lucide-react';
 import { label, tr } from '../../data/catalog';
-import { declarationReadiness, fixtureEvidence } from '../../data/reviewChecks';
+import { checkEvidence, declarationReadiness, fixtureEvidence, replacementIsCurrent } from '../../data/reviewChecks';
 import type { Lang } from '../../types/cleardesk';
 import { dueLabel, outstandingDocuments } from '../importer/dossierTracking';
 import { collectionProgress, dossierDocuments, isCollected, type ImporterShipment } from '../importer/shipments';
@@ -128,18 +128,37 @@ export function DeclarationWorkspace({ lang, shipment, view }: {
       <section className="cd-surface p-4 sm:p-5">
         <h2 className="text-xl">{t('Verification and officer decisions', 'যাচাই ও কর্মকর্তার সিদ্ধান্ত')}</h2>
         <ul className="mt-3 divide-y divide-[#161616]/15">
-          {readiness.checks.map(({ check, evaluated, accepted }) => <li key={check.id} className="flex flex-wrap justify-between gap-2 py-2 break-inside-avoid">
-            <span>{check.title[index]}</span>
-            <strong>{accepted ? t('Accepted', 'গ্রহণ করা হয়েছে') : !evaluated ? t('Awaiting verification', 'যাচাই বাকি')
-              : evaluated.passes ? t('Officer confirmation pending', 'কর্মকর্তার সিদ্ধান্ত বাকি') : t('Issue unresolved', 'সমস্যার সমাধান বাকি')}</strong>
-          </li>)}
+          {readiness.checks.map(({ check, evaluated, accepted, note }) => {
+            const request = shipment.agency?.evidenceRequests?.[check.id];
+            const resolved = Boolean(request?.resolved && accepted);
+            const pending = request && !request.resolved;
+            const resent = pending && replacementIsCurrent(shipment, request);
+            const unresolved = (pending && !resent) || Boolean(evaluated && !evaluated.passes);
+            const state = resolved ? t('Resolved', 'সমাধান হয়েছে')
+              : accepted ? t('Accepted', 'গ্রহণ করা হয়েছে')
+              : unresolved ? t('Issue unresolved', 'সমস্যার সমাধান বাকি')
+              : resent ? t('Resubmitted · C&F review pending', 'পুনরায় জমা হয়েছে · সিএন্ডএফ পর্যালোচনা বাকি')
+              : evaluated ? t('Officer confirmation pending', 'কর্মকর্তার সিদ্ধান্ত বাকি')
+              : t('Awaiting verification', 'যাচাই বাকি');
+            return <li key={check.id} className="flex flex-wrap items-start justify-between gap-2 py-3 break-inside-avoid">
+              <div className="min-w-0">
+                <p className="font-medium">{check.title[index]}</p>
+                {resolved && request && evaluated && <p className="cd-small mt-1">
+                  {t('Original evidence', 'আগের প্রমাণ')} · {checkEvidence(check, request.fixtures).map(({ value }) => value).join(' / ')}
+                  {' → '}{t('Accepted replacement', 'গৃহীত বদলি নথি')} · {evaluated.fields.map(({ value }) => value).join(' / ')}
+                </p>}
+                {note && <p className="cd-small mt-1 break-words">{t('Officer note', 'কর্মকর্তার নোট')} · {note}</p>}
+              </div>
+              <strong className={`cd-tag ${accepted ? 'cd-tag-success' : unresolved ? 'cd-tag-error' : resent ? 'cd-tag-info' : 'cd-tag-neutral'}`}>{state}</strong>
+            </li>;
+          })}
         </ul>
       </section>
       <section className="cd-surface p-4 sm:p-5">
         <h2 className="text-xl">{t('Pending actions and later deadlines', 'বাকি কাজ ও পরবর্তী সময়সীমা')}</h2>
         <ul className="mt-3 space-y-2">
           {readiness.requests.map((doc) => <li key={doc.id}>{label(lang, doc.name)} · {t('Requested document', 'অনুরোধ করা নথি')}</li>)}
-          {readiness.corrections.map((request, position) => <li key={position} className="break-words">{label(lang, docs.find((doc) => doc.id === request.documentId)?.name ?? request.documentId)} · {request.note}</li>)}
+          {readiness.corrections.map((request, position) => <li key={position} className="break-words">{label(lang, docs.find((doc) => doc.id === request.documentId)?.name ?? request.documentId)} · {request.recipient === 'exporter' ? t('Exporter follow-up', 'রপ্তানিকারকের সঙ্গে যোগাযোগ') : t('Importer request', 'আমদানিকারকের কাছে অনুরোধ')} · {request.note}</li>)}
           {later.map(({ doc, target, days }) => <li key={doc.id}>{label(lang, doc.name)} · <time dateTime={target}>{new Intl.DateTimeFormat(lang, { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(target))}</time> · {dueLabel(lang, days)}</li>)}
           {!readiness.requests.length && !readiness.corrections.length && !later.length && <li>{t('No pending actions or later deadlines.', 'কোনো কাজ বা পরবর্তী সময়সীমা বাকি নেই।')}</li>}
         </ul>
