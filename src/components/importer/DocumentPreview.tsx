@@ -81,8 +81,16 @@ export function DocumentPreview({ lang, item, attachment, showSample = false, hi
   );
 }
 
-export function UploadPreview({ lang, item, isReplace, onClose, onChooseSample, onSaveReference, reference }: {
-  lang: Lang; item: CollectionDocument; isReplace: boolean; onClose: () => void; onChooseSample: () => void;
+export function AgentNote({ lang, note }: { lang: Lang; note?: string }) {
+  if (!note) return null;
+  return <span className="cd-band cd-small mt-2 block break-words p-3 text-[#161616]">
+    <strong className="block">{tr(lang, 'C&F agent’s note', 'সিএন্ডএফ এজেন্টের নোট')}</strong>
+    <span className="block whitespace-pre-wrap">{note}</span>
+  </span>;
+}
+
+export function UploadPreview({ lang, item, isReplace, onClose, onChooseSample, onSaveReference, reference, note }: {
+  lang: Lang; item: CollectionDocument; isReplace: boolean; note?: string; onClose: () => void; onChooseSample: () => void;
   onSaveReference: (value: string) => void; reference: string;
 }) {
   const t = (en: string, bn: string) => tr(lang, en, bn);
@@ -110,6 +118,7 @@ export function UploadPreview({ lang, item, isReplace, onClose, onChooseSample, 
           aria-label={t('Close preview', 'পূর্বরূপ বন্ধ করুন')}><X size={23} /></button>
       </div>
       <div className="p-4 sm:p-6">
+        {note && <div className="mb-4"><AgentNote lang={lang} note={note} /></div>}
         <div className="overflow-hidden rounded-lg border border-[#0f62fe]/25">
           <DocumentPreview key={item.id} lang={lang} item={item} showSample />
         </div>

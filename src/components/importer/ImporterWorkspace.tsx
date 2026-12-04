@@ -6,7 +6,7 @@ import type { Lang } from '../../types/cleardesk';
 import { replacementIsCurrent, reviewChecks } from '../../data/reviewChecks';
 import { EvidenceDocuments } from '../agency/ReviewWorkspace';
 import { ReplacementPanel } from './ReplacementPanel';
-import { DocumentPreview, UploadPreview } from './DocumentPreview';
+import { AgentNote, DocumentPreview, UploadPreview } from './DocumentPreview';
 import { ShipmentDetailsView } from './ShipmentDetailsView';
 import { dossierStatus, dueLabel, outstandingDocuments, statusLabel } from './dossierTracking';
 import {
@@ -47,7 +47,7 @@ function ImporterNotifications({ lang, items }: { lang: Lang; items: ReturnType<
             <p className="cd-small mt-1">{item.category === 'replacement' ? t('Replacement requested', 'বদলি নথির অনুরোধ')
               : item.category === 'request' ? t('Document requested', 'নথির অনুরোধ') : t('Deadline warning', 'সময়সীমার সতর্কতা')}
               {item.days !== undefined && item.days <= 3 && <> · {dueLabel(lang, item.days)}</>}</p>
-            {item.note && <p className="cd-small mt-1 break-words text-[#525252]">{item.note}</p>}
+            <AgentNote lang={lang} note={item.note} />
           </div>
           <ArrowRight size={18} className="shrink-0" aria-hidden="true" />
         </Link>
@@ -240,7 +240,7 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
           </span>
         </div>
         <p className="cd-small mt-1 text-[#525252]">{label(lang, item.issuer)} · {item.purpose[lang === 'bn' ? 1 : 0]}</p>
-        {requestedIds && <p className="cd-small mt-2 break-words font-medium">{shipment.agency?.requests?.[item.id]}</p>}
+        {requestedIds && <AgentNote lang={lang} note={shipment.agency?.requests?.[item.id]} />}
         {reference && attached && <p className="cd-small cd-mono mt-1 break-all">{shipment.manifestReference}</p>}
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className="cd-btn cd-btn-secondary" aria-label={reference
@@ -276,20 +276,6 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
         </div>
         {onEdit && <button type="button" className="cd-btn cd-btn-secondary" onClick={onEdit}>{t('Edit shipment details', 'চালানের বিবরণ সম্পাদনা করুন')}</button>}
       </div>
-      {onSubmit && <section className="cd-band mt-4 p-4">
-        <h2 className="text-lg">{t('Documents for the two demo findings', 'ডেমোর দুটি সমস্যা দেখতে যে নথিগুলো লাগবে')}</h2>
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-          <li>
-            <strong>{t('Verification · Quantity mismatch', 'তথ্য যাচাই · পরিমাণে অসামঞ্জস্য')}</strong>
-            <p className="cd-small mt-1">{t('Upload the Commercial Invoice and Packing List. Their sample quantities differ.', 'বাণিজ্যিক চালান ও প্যাকিং তালিকা আপলোড করুন। নমুনা দুটির পরিমাণ আলাদা।')}</p>
-          </li>
-          <li>
-            <strong>{t('Compliance · Missing batch attestation', 'মানদণ্ড যাচাই · লটের প্রত্যয়ন অনুপস্থিত')}</strong>
-            <p className="cd-small mt-1">{t('Upload the Fitness for Human Consumption Certificate. The sample omits the batch attestation.', 'মানবভোগের উপযোগিতা সনদ আপলোড করুন। নমুনাটিতে লটের প্রত্যয়ন উল্লেখ নেই।')}</p>
-          </li>
-        </ul>
-        <p className="cd-small mt-3">{t('Submit the dossier, sign in as C&F, and choose Run verification. Review the findings under Verification and Compliance.', 'চালান জমা দিয়ে সিএন্ডএফ হিসেবে লগইন করুন এবং তথ্য যাচাই চালান। এরপর তথ্য যাচাই ও মানদণ্ড যাচাই বিভাগে সমস্যাগুলো পর্যালোচনা করুন।')}</p>
-      </section>}
       <div className="cd-surface my-6 p-4">
         <label className="block font-medium" htmlFor="collection-progress">
           {t(`${number(count)} of ${number(total)} required documents collected`, `প্রয়োজনীয় ${number(total)}টি নথির মধ্যে ${number(count)}টি সংগ্রহ হয়েছে`)}
@@ -349,7 +335,7 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
           </div>
         )}
       </div>}
-      {upload && <UploadPreview key={upload.id} lang={lang} item={upload}
+      {upload && <UploadPreview key={upload.id} lang={lang} item={upload} note={requestedIds ? shipment.agency?.requests?.[upload.id] : undefined}
         isReplace={!!shipment.attachments[upload.id]} reference={shipment.manifestReference}
         onClose={() => setUpload(undefined)}
         onChooseSample={() => attachSample(upload)}
@@ -390,7 +376,7 @@ function Submission({ lang, shipment, save, targetReplacement }: {
       {!!requests.length && <section className="mt-4 rounded-md bg-[#edf5ff] p-4">
         <h2 className="text-lg">{t('Requests from your C&F agency', 'সিএন্ডএফ এজেন্সির অনুরোধ')}</h2>
         <ul className="mt-2 space-y-2">{requests.map(({ doc, note }) => <li key={doc.id}>
-          <p className="font-medium">{label(lang, doc.name)}</p><p className="cd-small break-words">{note}</p>
+          <p className="font-medium">{label(lang, doc.name)}</p><AgentNote lang={lang} note={note} />
         </li>)}</ul>
         <button type="button" className="cd-btn cd-btn-secondary mt-3" onClick={() => navigate(`${base}/${shipment.id}/requests`)}>{t('Open requested documents', 'অনুরোধ করা নথি খুলুন')}</button>
       </section>}
@@ -405,7 +391,7 @@ function Submission({ lang, shipment, save, targetReplacement }: {
             <summary className="cursor-pointer break-words font-medium text-[#0f62fe]">{label(lang, doc?.name ?? request.documentId)} · {check.title[lang === 'bn' ? 1 : 0]}</summary>
             {request.recipient === 'exporter' && <p className="my-2 font-medium">{t('Forward this request to the exporter.', 'অনুরোধটি রপ্তানিকারকের কাছে পাঠান।')}</p>}
             {request.location && <p className="my-2 break-words">{request.location}</p>}
-            <p className="my-2 break-words">{request.note}</p>
+            <AgentNote lang={lang} note={request.note} />
             {doc && <ReplacementPanel lang={lang} shipment={shipment} check={check} request={request} document={doc} save={save} startOpen={targeted} />}
             <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} />
           </details>;
