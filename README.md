@@ -28,10 +28,14 @@ The prototype opens on language selection. After choosing Bangla or English, sel
 4. Attach at least one document and select **Submit dossier**. Review any missing items before confirming. The submitted dossier is available in the shipment history.
 5. Log out, sign in to **C&F Agency**, and select **Review** on the received dossier. Preview an attachment or open the dossier’s importer workspace to collect on behalf of the importer.
 6. To ask the importer for a missing document, select **Request document**, enter instructions, and send the request. Sign back in as the importer and open the submitted dossier to see the request and attach the document.
+7. In C&F, select **Run verification**. Attach the invoice and packing list for the quantity comparison, the bill of lading for gross weight, and the BIN certificate for importer identity. The food fitness and radioactivity certificates have separate demo compliance checks.
+8. Open **Review** on a completed check to see the original document pages and highlighted fields. An officer can confirm a passing check or request a replacement with written instructions. Importers can see the request and its original evidence in the submitted dossier.
 
 The dropdowns show the catalogue, with only the choices for the prepared shipment enabled. **Choose my own file** and **I do not have it** are visible and disabled in the document previews.
 
-The agency dashboard displays editable internal target dates. The walkthrough uses two days from submission for outstanding documents and three for BSTI. Importers see reminders within three days of the target and after it passes. The demo agency is assigned dossiers submitted from the importer workspace in the same browser. Its officers can make either prepared supporting document required for a specific dossier. A missing-document request is fulfilled when that document is collected. Evidence verification and correction of previously uploaded documents are separate stages.
+The agency dashboard displays editable internal target dates. The walkthrough uses two days from submission for outstanding documents and three for BSTI. Importers see reminders within three days of the target and after it passes. The demo agency is assigned dossiers submitted from the importer workspace in the same browser. Its officers can make either prepared supporting document required for a specific dossier. A missing-document request is fulfilled when that document is collected.
+
+Verification reads predefined fields from the bundled document fixtures. Compliance applies the criteria of the chocolate walkthrough. Confirmation is tied to the compared document versions. Replacement requests preserve the original evidence. The replacement upload and resubmission lifecycle follows in the next batch.
 
 Language preference and shipments are stored in the browser. The demo login lasts for the current tab session. The back arrow on the C&F dashboard returns to C&F sign-in. Use **Log out** to return to workspace selection and change roles.
 

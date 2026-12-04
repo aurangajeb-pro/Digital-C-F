@@ -6,7 +6,9 @@ import type { Lang } from '../../types/cleardesk';
 import { DocumentPreview } from '../importer/DocumentPreview';
 import { DocumentCollection } from '../importer/ImporterWorkspace';
 import { dossierStatus, dueLabel, outstandingDocuments, statusLabel } from '../importer/dossierTracking';
-import { collectionDocuments, collectionProgress, dossierDocuments, isCollected, type ImporterShipment } from '../importer/shipments';
+import { collectionDocuments, collectionProgress, dossierDocuments, isCollected, isWalkthroughShipment, type ImporterShipment } from '../importer/shipments';
+import type { CheckGroup } from '../../data/reviewChecks';
+import { DossierNav, ReviewWorkspace, RunChecks } from './ReviewWorkspace';
 
 type Save = (shipment: ImporterShipment) => void;
 
@@ -18,6 +20,8 @@ export function AgencyWorkspace({ lang, shipments, save }: { lang: Lang; shipmen
         <Route index element={<Dashboard lang={lang} received={received} save={save} />} />
         <Route path="dossiers/:id" element={<AssignedDossier lang={lang} received={received} save={save} />} />
         <Route path="dossiers/:id/collect" element={<AssignedDossier lang={lang} received={received} save={save} collect />} />
+        {(['verification', 'compliance'] as const).map((group) => <Route key={group} path={`dossiers/:id/${group}/:checkId?`}
+          element={<AssignedDossier lang={lang} received={received} save={save} group={group} />} />)}
         <Route path="*" element={<Navigate to="/agency" replace />} />
       </Routes>
     </section>
@@ -44,7 +48,7 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
     .sort((a, b) => a.days - b.days);
   const metrics = [
     [t('Received dossiers', 'প্রাপ্ত চালান'), received.length],
-    [t('Action required', 'চাওয়া নথির অপেক্ষায় থাকা চালান'), received.filter((shipment) => dossierStatus(shipment) === 'action').length],
+    [t('Action required', 'নথি জমা বাকি'), received.filter((shipment) => dossierStatus(shipment) === 'action').length],
     [t('Documents due within 3 days', '৩ দিনের মধ্যে জমা দেওয়ার নথি'), deadlines.filter(({ days }) => days >= 0 && days <= 3).length],
     [t('Overdue documents', 'জমার সময়সীমা পেরোনো নথি'), deadlines.filter(({ days }) => days < 0).length],
   ] as const;
@@ -80,7 +84,7 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
         <ul className="divide-y divide-[#1F2D2C]/15">
           {visible.map((shipment) => {
             const { count, total, missing } = collectionProgress(shipment);
-            const requested = outstandingDocuments(shipment).filter((entry) => entry.note).length;
+            const requested = outstandingDocuments(shipment).filter((entry) => entry.note).length + Object.keys(shipment.agency?.evidenceRequests ?? {}).length;
             return <li key={shipment.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 p-4 sm:p-5">
               <div className="min-w-0 flex-1 basis-48">
                 <p className="cd-mono cd-small text-[#276B6A]">{shipment.id}</p>
@@ -105,8 +109,7 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
     </section>
     <section className="cd-surface p-4 sm:p-5">
       <h2 className="flex items-center gap-2 text-xl"><CalendarClock size={21} aria-hidden="true" />{t('Document deadline tracker', 'নথি জমার সময়সীমা')}</h2>
-      <p className="cd-small mt-1 text-[#4A5958]">{t('Internal target dates', 'অভ্যন্তরীণ লক্ষ্য তারিখ')}</p>
-      {!deadlines.length ? <p className="mt-4 text-[#4A5958]">{t('No outstanding document deadlines.', 'নথি জমার কোনো সময়সীমা বাকি নেই।')}</p> :
+      {!deadlines.length ? <p className="mt-4 text-[#4A5958]">{t('No outstanding document deadlines.', 'নথি জমার কোনো সময়সীমা নেই')}</p> :
         <ul className="mt-3 divide-y divide-[#1F2D2C]/15">
           {deadlines.map(({ shipment, doc, target, days }) => (
             <li key={`${shipment.id}-${doc.id}`} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-2 py-3">
@@ -129,10 +132,13 @@ function Dashboard({ lang, received, save }: { lang: Lang; received: ImporterShi
   </>;
 }
 
-function AssignedDossier({ lang, received, save, collect = false }: { lang: Lang; received: ImporterShipment[]; save: Save; collect?: boolean }) {
+function AssignedDossier({ lang, received, save, collect = false, group }: {
+  lang: Lang; received: ImporterShipment[]; save: Save; collect?: boolean; group?: CheckGroup;
+}) {
   const { id } = useParams();
   const shipment = received.find((entry) => entry.id === id);
   if (!shipment) return <Navigate to="/agency" replace />;
+  if (group) return <ReviewWorkspace lang={lang} shipment={shipment} save={save} group={group} />;
   if (collect && !collectionDocuments(shipment.details).length) return <Navigate to={`/agency/dossiers/${shipment.id}`} replace />;
   return <>
     <div>
@@ -161,8 +167,12 @@ function ReceivedDocuments({ lang, shipment, save }: { lang: Lang; shipment: Imp
         <p className="mt-1 text-[#4A5958]">{label(lang, shipment.details.port)} · {label(lang, shipment.details.product)} · {label(lang, shipment.details.origin)}</p>
       </div>
       <Status lang={lang} shipment={shipment} />
-      {documents.length > 0 && <Link className="cd-btn cd-btn-secondary" to="collect">{t('Open importer workspace', 'আমদানিকারকের কর্মক্ষেত্র খুলুন')}<ArrowRight size={17} aria-hidden="true" /></Link>}
+      <div className="flex flex-wrap gap-2">
+        {documents.length > 0 && <Link className="cd-btn cd-btn-secondary cd-btn-plain" to="collect">{t('Open importer workspace', 'আমদানিকারকের কর্মক্ষেত্র খুলুন')}<ArrowRight size={17} aria-hidden="true" /></Link>}
+        {isWalkthroughShipment(shipment.details) && <RunChecks lang={lang} shipment={shipment} save={save} />}
+      </div>
     </div>
+    {isWalkthroughShipment(shipment.details) && <DossierNav lang={lang} shipment={shipment} active="received" />}
     <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[1fr_1fr]">
       <section className="cd-surface min-w-0 overflow-hidden">
         <div className="border-b border-[#1F2D2C]/15 p-4">

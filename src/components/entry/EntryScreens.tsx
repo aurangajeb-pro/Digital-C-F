@@ -104,7 +104,7 @@ export function HomeWorkspaceScreen({
               {tr(
                 lang,
                 'Prepare and submit import shipment documents.',
-                'আমদানি চালানের নথি প্রস্তুত ও জমা দিন।',
+                'আমদানি পণ্যের চালানের প্রয়োজনীয় কাগজপত্র প্রস্তুত ও জমা দেওয়া।',
               )}
             </p>
           </div>
@@ -134,7 +134,7 @@ export function HomeWorkspaceScreen({
               {tr(
                 lang,
                 'Review incoming dossiers, check evidence side by side, and prepare internal declaration data.',
-                'জমা হওয়া নথি যাচাই করুন, পাশাপাশি প্রমাণ মিলিয়ে দেখুন এবং ঘোষণার তথ্য প্রস্তুত করুন।',
+                'জমা দেওয়া নথি পর্যালোচনা করুন, প্রমাণপত্রগুলো মিলিয়ে যাচাই করুন এবং অভ্যন্তরীণ ব্যবহারের জন্য প্রয়োজনীয় তথ্য প্রস্তুত করুন।',
               )}
             </p>
           </div>
@@ -174,14 +174,14 @@ export function LoginScreen({
       return tr(
         lang,
         'Enter your workspace email address.',
-        'আপনার কর্মক্ষেত্রের ইমেইল ঠিকানা লিখুন।',
+        'আপনার কর্মক্ষেত্রের ইমেইল লিখুন।',
       );
     }
     if (!trimmed.includes('@')) {
       return tr(
         lang,
         'Enter a valid email address including "@".',
-        '"@" সহ একটি বৈধ ইমেইল ঠিকানা লিখুন।',
+        '"@" সহ একটি বৈধ ইমেইল লিখুন।',
       );
     }
     return '';
@@ -297,7 +297,7 @@ export function LoginScreen({
         <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
           <div className="flex flex-col gap-1.5">
             <label htmlFor="login-email" className="cd-small font-medium text-[#1F2D2C]">
-              {tr(lang, 'Email address', 'ইমেইল ঠিকানা')}{' '}
+              {tr(lang, 'Email address', 'ইমেইল')}{' '}
               <span className="text-[#4A5958]">{tr(lang, '(required)', '(আবশ্যক)')}</span>
             </label>
             <input

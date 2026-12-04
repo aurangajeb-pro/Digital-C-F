@@ -11,6 +11,7 @@ function dayNumber(date: string) {
 
 export function dossierStatus(shipment: ImporterShipment) {
   if (shipment.status === 'draft') return 'draft';
+  if (Object.keys(shipment.agency?.evidenceRequests ?? {}).length) return 'action';
   if (dossierDocuments(shipment).some((doc) => shipment.agency?.requests?.[doc.id] && !isCollected(shipment, doc))) return 'action';
   return shipment.agency?.opened ? 'review' : 'submitted';
 }
@@ -20,7 +21,7 @@ export function statusLabel(lang: Lang, status: ReturnType<typeof dossierStatus>
     draft: ['Draft', 'চালান প্রস্তুত হচ্ছে'],
     submitted: ['Submitted', 'চালানের নথি জমা হয়েছে'],
     review: ['Under review', 'চালান পর্যালোচনায় আছে'],
-    action: ['Action required', 'চাওয়া নথি জমা বাকি'],
+    action: ['Action required', 'নথি জমা বাকি'],
   } as const;
   const [en, bn] = labels[status];
   return tr(lang, en, bn);

@@ -78,7 +78,15 @@ export interface ShipmentDetails {
   woodenPackaging: boolean;
 }
 
-export type Attachment = { kind: 'sample' } | { kind: 'local'; key: string };
+export type Attachment = { kind: 'sample'; fixture?: string; version?: string } | { kind: 'local'; key: string };
+
+export interface EvidenceRequest {
+  documentId: string;
+  note: string;
+  fixtures: Record<string, string>;
+  issue: boolean;
+  location?: string;
+}
 
 export interface ImporterShipment {
   id: string;
@@ -92,6 +100,8 @@ export interface ImporterShipment {
     targets?: Record<string, string>;
     requiredSupporting?: string[];
     requests?: Record<string, string>;
+    reviews?: Record<string, { signature: string; accepted?: boolean }>;
+    evidenceRequests?: Record<string, EvidenceRequest>;
   };
 }
 

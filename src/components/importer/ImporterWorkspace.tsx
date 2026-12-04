@@ -3,6 +3,8 @@ import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router';
 import { ArrowRight, CheckCircle2, FileText, Plus, Upload } from 'lucide-react';
 import { label, tr } from '../../data/catalog';
 import type { Lang } from '../../types/cleardesk';
+import { reviewChecks } from '../../data/reviewChecks';
+import { EvidenceDocuments } from '../agency/ReviewWorkspace';
 import { DocumentPreview, UploadPreview } from './DocumentPreview';
 import { ShipmentDetailsView } from './ShipmentDetailsView';
 import { dossierStatus, dueLabel, outstandingDocuments, statusLabel } from './dossierTracking';
@@ -151,7 +153,7 @@ export function DocumentCollection({ lang, shipment, save, onEdit, onSubmit, req
   const selected = documents.find((item) => item.id === previewId) ?? documents[0];
 
   function attachSample(item: CollectionDocument) {
-    save({ ...shipment, attachments: { ...shipment.attachments, [item.id]: { kind: 'sample' } } });
+    save({ ...shipment, attachments: { ...shipment.attachments, [item.id]: { kind: 'sample', version: crypto.randomUUID() } } });
     setPreviewId(item.id);
     setUpload(undefined);
     setError(false);
@@ -299,8 +301,10 @@ function Submission({ lang, shipment }: { lang: Lang; shipment: ImporterShipment
   const requests = outstanding.filter((entry) => entry.note);
   const reminders = outstanding.filter((entry) => entry.days <= 3);
   const status = dossierStatus(shipment);
+  const corrections = shipment.agency?.evidenceRequests;
+  const showCorrections = reviewChecks.some((check) => corrections?.[check.id]);
   return (
-    <div className="cd-surface mt-4 max-w-[660px] p-6 sm:p-9">
+    <div className={`cd-surface mt-4 p-6 sm:p-9 ${showCorrections ? '' : 'max-w-[660px]'}`}>
       <CheckCircle2 size={32} className="mb-3 text-[#276B6A]" aria-hidden="true" />
       <h1>{t('Dossier submitted', 'চালানের নথি জমা হয়েছে')}</h1>
       <p className="mt-2">{shipment.details.company} · {label(lang, shipment.details.product)}</p>
@@ -313,6 +317,20 @@ function Submission({ lang, shipment }: { lang: Lang; shipment: ImporterShipment
         </li>)}</ul>
         <button type="button" className="cd-btn cd-btn-secondary mt-3" onClick={() => navigate(`${base}/${shipment.id}/requests`)}>{t('Open requested documents', 'অনুরোধ করা নথি খুলুন')}</button>
       </section>}
+      {showCorrections && <section className="mt-4 rounded-md bg-[#DDEEEC] p-4">
+        <h2 className="text-lg">{t('Replacement requests', 'নথি বদলানোর অনুরোধ')}</h2>
+        {reviewChecks.map((check) => {
+          const request = corrections?.[check.id];
+          if (!request) return null;
+          const doc = dossierDocuments(shipment).find((item) => item.id === request.documentId);
+          return <details key={check.id} className="mt-3">
+            <summary className="cursor-pointer break-words font-medium text-[#276B6A]">{label(lang, doc?.name ?? request.documentId)} · {check.title[lang === 'bn' ? 1 : 0]}</summary>
+            {request.location && <p className="my-2 break-words">{request.location}</p>}
+            <p className="my-2 break-words">{request.note}</p>
+            <EvidenceDocuments lang={lang} shipment={shipment} check={check} fixtures={request.fixtures} issue={request.issue} />
+          </details>;
+        })}
+      </section>}
       {!!reminders.length && <details className="mt-4">
         <summary className="cursor-pointer font-medium text-[#276B6A]">{t('Document deadline reminders', 'নথি জমার সময়সীমার অনুস্মারক')} ({number(reminders.length)})</summary>
         <ul className="cd-small mt-2 list-disc space-y-1 pl-5">{reminders.map(({ doc, days }) => <li key={doc.id}>{label(lang, doc.name)} · {dueLabel(lang, days)}</li>)}</ul>
@@ -321,7 +339,7 @@ function Submission({ lang, shipment }: { lang: Lang; shipment: ImporterShipment
         <summary className="cursor-pointer font-medium text-[#276B6A]">{t('Missing documents', 'যুক্ত না হওয়া নথি')}</summary>
         <ul className="cd-small mt-2 list-disc pl-5">{missing.map((item) => <li key={item.id}>{label(lang, item.name)}</li>)}</ul>
       </details>}
-      <button type="button" className="cd-btn cd-btn-primary mt-6" onClick={() => navigate('/importer')}>{t('Back to shipments', 'চালানের তালিকায় ফিরুন')}</button>
+      <button type="button" className="cd-btn cd-btn-primary mt-6" onClick={() => navigate('/importer')}>{t('Back to shipments', 'চালানের তালিকায় ফিরে যান')}</button>
     </div>
   );
 }

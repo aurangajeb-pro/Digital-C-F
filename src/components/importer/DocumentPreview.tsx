@@ -8,18 +8,33 @@ function asset(id: string, extension: 'png' | 'pdf') {
   return new URL(`./documents/${id}.${extension}`, document.baseURI).href;
 }
 
-export function DocumentPreview({ lang, item, attachment, showSample = false }: {
+export function DocumentPreview({ lang, item, attachment, showSample = false, highlight }: {
   lang: Lang; item: CollectionDocument; attachment?: Attachment; showSample?: boolean;
+  highlight?: { page: number; box: number[]; issue: boolean };
 }) {
   const [zoom, setZoom] = useState(100);
-  const [page, setPage] = useState(1);
+  const [page, setPage] = useState(highlight?.page ?? 1);
+  const viewport = useRef<HTMLDivElement>(null);
+  const marker = useRef<HTMLSpanElement>(null);
   const t = (en: string, bn: string) => tr(lang, en, bn);
   const sample = showSample || attachment?.kind === 'sample';
+
+  function centerHighlight() {
+    if (!marker.current || !viewport.current) return;
+    const panel = viewport.current;
+    const area = marker.current.getBoundingClientRect();
+    const frame = panel.getBoundingClientRect();
+    panel.scrollTop += area.top - frame.top + area.height / 2 - panel.clientHeight / 2;
+    panel.scrollLeft += area.left - frame.left + area.width / 2 - panel.clientWidth / 2;
+  }
+
+  useEffect(centerHighlight, [highlight, page, zoom]);
 
   if (!sample) return <p className="p-4 text-[#4A5958]">{attachment
     ? t('Choose the sample to replace this attachment.', 'এই সংযুক্তি বদলাতে নমুনা নথিটি বেছে নিন।')
     : t('Open the upload preview to choose a document.', 'নথি বেছে নিতে আপলোডের পূর্বরূপ খুলুন।')}</p>;
-  const pdf = asset(item.id, 'pdf');
+  const filename = attachment?.kind === 'sample' ? attachment.fixture ?? item.id : item.id;
+  const pdf = asset(filename, 'pdf');
   const pageCount = item.pageCount ?? 1;
 
   return (
@@ -46,9 +61,15 @@ export function DocumentPreview({ lang, item, attachment, showSample = false }: 
           </a>
         </div>
       </div>
-      <div className="max-h-[56vh] overflow-auto bg-[#F3E5CA] p-3">
-        <img src={asset(page === 1 ? item.id : `${item.id}-page-${page}`, 'png')} alt={label(lang, item.name)}
-          className="mx-auto block max-w-none border border-black/10 bg-white" style={{ width: `${zoom}%` }} />
+      <div ref={viewport} className="max-h-[56vh] overflow-auto bg-[#F3E5CA] p-3">
+        <div className="relative mx-auto bg-white ring-1 ring-black/10" style={{ width: `${zoom}%` }}>
+          <img onLoad={centerHighlight} src={asset(page === 1 ? filename : `${filename}-page-${page}`, 'png')} alt={label(lang, item.name)}
+            className="block w-full" />
+          {highlight && page === highlight.page && <span ref={marker} aria-hidden="true" data-evidence-highlight=""
+            className={`pointer-events-none absolute border-2 ${highlight.issue ? 'border-[#A32C2C] bg-red-400/20' : 'border-[#1F6B3A] bg-green-400/20'}`}
+            style={{ left: `${highlight.box[0] * 100}%`, top: `${highlight.box[1] * 100}%`,
+              width: `${highlight.box[2] * 100}%`, height: `${highlight.box[3] * 100}%` }} />}
+        </div>
       </div>
       <div className="cd-small border-t border-[#276B6A]/20 px-3 py-2.5 text-[#4A5958]">
         {item.fromAgentPacket ? t('Agent document · fictional details', 'এজেন্টের নথি · কাল্পনিক তথ্য') : t('Fictional sample', 'কাল্পনিক নমুনা')}
