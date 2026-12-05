@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="380" viewBox="0 0 850 380" role="img" aria-labelledby="title desc">
+<title id="title">Bangladesh goods imports and exports</title><desc id="desc">Imports rose from 64.36 to 71.14 billion US dollars. Exports fell from 43.96 to 43.85 billion US dollars.</desc>
+<rect width="850" height="380" fill="#f4f4f4"/><g font-family="Arial,sans-serif" fill="#161616">
+<text x="32" y="45" font-size="27">Bangladesh goods imports and exports</text><text x="32" y="76" font-size="16" fill="#525252">Balance of payments basis · US$ billions</text>
+<rect x="170" y="100" width="15" height="15" fill="#a6c8ff"/><text x="194" y="113" font-size="15">FY2024–25</text><rect x="317" y="100" width="15" height="15" fill="#0f62fe"/><text x="341" y="113" font-size="15">FY2025–26</text>
+<text x="32" y="171" font-size="18">Imports</text><text x="32" y="253" font-size="18">Exports</text>
+<rect x="170" y="140" width="482.7" height="25" fill="#a6c8ff"/><text x="662" y="158" font-size="16">64.36</text>
+<rect x="170" y="169" width="533.55" height="25" fill="#0f62fe"/><text x="713" y="187" font-size="16">71.14</text>
+<rect x="170" y="222" width="329.7" height="25" fill="#a6c8ff"/><text x="510" y="240" font-size="16">43.96</text>
+<rect x="170" y="251" width="328.875" height="25" fill="#0f62fe"/><text x="509" y="269" font-size="16">43.85</text>
+<line x1="170" x2="770" y1="302" y2="302" stroke="#8d8d8d"/><g font-size="13" fill="#525252"><text x="167" y="324">0</text><text x="312" y="324">20</text><text x="462" y="324">40</text><text x="612" y="324">60</text><text x="762" y="324">80</text><text x="32" y="355">Source: Bangladesh Bank balance of payments data, as reported by bdnews24.</text></g></g></svg>
