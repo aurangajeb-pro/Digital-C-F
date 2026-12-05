@@ -4,7 +4,7 @@
 
 Built by **Team Astralis** for **Aethermind 2026, Round 1** (category: Industry and Enterprise Automation).
 
-[**▶ Live demo**](https://digital-c-f.vercel.app/)
+[**Live demo**](https://digital-c-f.vercel.app/) · [**Round 1 pitch deck**](https://drive.google.com/file/d/1JI47pfQiHMJH6kXSw5SShA7UtZ40DvAz/view)
 
 Digital C&F is a bilingual (বাংলা / English) workspace for import document preparation and C&F pre-clearance review. The importer submits a shipment dossier. The C&F agency runs verification, sees conflicting fields side by side, requests fixes, and tracks every decision until the issue is resolved. Official filing stays in ASYCUDA, and human review remains mandatory.
 
@@ -24,7 +24,7 @@ flowchart LR
 
 C&F (clearing and forwarding) agencies prepare import paperwork on behalf of importers. When documents conflict, for example a quantity that differs between the invoice and the packing list, the agency repeats checks before the Bill of Entry can be filed in ASYCUDA. Delays can add storage costs and put perishable goods at risk, and repeated errors can cost agencies their clients' trust.
 
-- **Reported clearance time:** a Business Standard report in October 2026 put average Chattogram cargo clearance at [11 days 6 hours](https://www.tbsnews.net/bangladesh/pay-48-more-container-cargo-clearance-time-drags-11-days-1569816). The study's clock starts at manifest submission, a basis the Chattogram Port Authority [disputes](https://www.tbsnews.net/nbr/cpa-disputes-nbr-study-11-day-cargo-clearance-time-1578866). The report attributes about 75% of that time to importers and customs brokers, a share that covers all of their activity, not only paperwork. We use the figure as context only.
+- **Chattogram clearance:** The pitch deck cites an average of **13.2 days** for containerized imports, including **7.4 days (about 56%)** from manifest to Bill of Entry. That interval covers more than document preparation. Source: NBR Time Release Study 2026, as cited on slide 1.
 - **Real-world interviews with C&F agencies:** interviewees reported at least 2–3 days for manual document preparation and cited delays of 30–45 days in serious cases. These figures describe reported experiences.
 - **Staffing:** the agencies reported 2–3 employees involved per shipment.
 
@@ -32,15 +32,21 @@ C&F (clearing and forwarding) agencies prepare import paperwork on behalf of imp
 
 ![Bangladesh merchandise trade, FY2024-25 vs FY2025-26](docs/trade-overview.svg)
 
-Goods imports were US$71.14 billion in FY2025-26, up from US$64.36 billion the year before, while exports fell 0.2% to US$43.85 billion. This is trade context, not our market size. Figures are from Bangladesh Bank balance of payments data, as [reported by bdnews24](https://bdnews24.com/business/f5b5cfc5dc2e). The Export Promotion Bureau reports FY2025-26 merchandise exports of $48.00 billion on a different basis, per [The Financial Express](https://thefinancialexpress.com.bd/economy/june-exports-surge-by-2591pc-fy26-earnings-hold-steady-at-48b-epb).
+The pitch deck reports approximately **US$115 billion** in FY2025–26 merchandise trade on a balance of payments basis, including **US$71.14 billion in imports** and **US$43.86 billion in exports**. Source: Bangladesh Bank, October 2026, p. 29, as cited on slide 1.
 
-## Our research
+## Our research and business model
 
-Our real-world interviews with C&F agencies in December 2026 provided early qualitative evidence about document preparation, severe delays and staffing.
+Real-world interviews with C&F agencies informed the workflow and indicated willingness to pay. The team starts with Chattogram sea imports. Interviewees estimated roughly **11,000 C&F agencies** nationwide. The pitch deck separately cites about **10,000 registered agents in 2023**. Those figures use different units and should be read separately.
 
-- Agencies estimated about **11,000 C&F agencies** nationwide. We have not confirmed an active-firm count.
-- For comparison, a [2022 press report](https://www.tbsnews.net/bangladesh/cf-agents-postpone-their-2-day-strike-448286) cited about 10,000 agents nationally and about 3,000 at Chattogram Custom House. These are older registration counts, not a 2026 census.
-- Our starting segment is Chattogram C&F agencies, with expansion to other customs stations proposed.
+**Proposed subscription:** BDT 10,000 per agency per year, including 50 shipments per month, plus BDT 25 per additional shipment.
+
+| Market estimate | Assumption | Annual value |
+| --- | --- | --- |
+| Nationwide opportunity | 11,000 × BDT 10,000 | BDT 11 crore |
+| Initial target segment | 900 × BDT 10,000 | BDT 90 lakh |
+| 24-month target | 40 subscribers × BDT 10,000 | BDT 4 lakh ARR |
+
+These are planning estimates. The proposed rollout starts with trials through existing agency contacts, then referrals and Chattogram association demos before expanding to other customs stations.
 
 ## Our approach and pilot targets
 
@@ -53,10 +59,11 @@ We have no measured savings yet. A Chattogram pilot would test these proposed ta
 | Metric | Proposed pilot target (not yet achieved) |
 | --- | --- |
 | Manual verification time | 50% less |
+| Correction cycles | 40% fewer |
 | Documentation errors reaching filing | 50% fewer |
 | Shipments per employee | 30% more |
 
-Dossiers would be matched by commodity and complexity. The pilot would compare review minutes per dossier, errors per 100 filings, and shipments per employee per month.
+Dossiers would be matched by commodity and complexity. The pilot would compare review minutes and correction cycles per dossier, errors per 100 filings, and shipments per employee per month.
 
 ## UN Sustainable Development Goal
 
@@ -118,7 +125,7 @@ Set `CLEARDESK_URL` to test an existing build or local HTML preview. Set `CLEARD
 
 **Current prototype:** React, React Router, TypeScript, Vite, Tailwind CSS, Motion, Lucide, IBM Plex and Noto Sans Bengali. The interface follows the [IBM Carbon Design System](https://carbondesignsystem.com/). Deployed on Vercel.
 
-**Proposed for the 11–20 December build phase (not implemented):** Bangla and English OCR, an open-weight LLM, deterministic Python rules, and hybrid retrieval over versioned Bangladesh rules, with FastAPI and Supabase Postgres with pgvector. Human review stays mandatory, and notifications stay in the app.
+**Planned build:** FastAPI and Python for the workflow API, Supabase Auth, PostgreSQL and Supabase Storage, PaddleOCR-VL 1.5 for Bangla and English OCR, and Qwen3-VL with Pydantic for structured extraction. Deterministic Python checks compare fields, while hybrid retrieval with pgvector supports compliance review. The planned first scope is Chattogram sea imports of chocolate and centrifugal pumps. The current demo simulates the chocolate workflow.
 
 ## AI, API and library disclosure
 
