@@ -71,7 +71,7 @@ Dossiers would be matched by commodity and complexity. The pilot would compare r
 
 ## Try it
 
-Open the [live demo](https://digital-c-f.vercel.app/), choose a language, and sign in. Use the same browser and tab when switching roles so the agency can see the importer’s dossier.
+Open the [live demo](https://digital-c-f.vercel.app/). On your first visit, read the guide in Bangla or English and select **Continue to app**, then choose the app language and sign in. Use the same browser and tab when switching roles so the agency can see the importer’s dossier.
 
 | Workspace | Email | Password |
 | --- | --- | --- |
@@ -133,7 +133,8 @@ Set `CLEARDESK_URL` to test an existing build or local HTML preview. Set `CLEARD
 | --- | --- |
 | **Google Stitch** | UI design and prototyping |
 | **Claude** (Anthropic) | Documentation, README and project writing |
-| **Codex** (OpenAI) | Implementation and verification |
+| **OpenAI Codex** | Implementation and verification, video animation code, thumbnail work, prototype capture scripts, cursor alignment, and video QA |
+| **OpenAI Whisper** | Transcribed human-recorded narration and identified timing cues locally through `whisper.cpp` |
 
 - **Runtime APIs:** verification uses bundled fixture data. The prototype calls no external AI or third-party API.
 - **Libraries:** the open-source libraries listed in the tech stack above.

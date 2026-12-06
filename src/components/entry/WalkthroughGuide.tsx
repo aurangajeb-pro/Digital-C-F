@@ -1,5 +1,30 @@
+import { useEffect, useRef, useState } from 'react';
 import { tr } from '../../data/catalog';
 import type { Lang } from '../../types/cleardesk';
+
+export function FirstVisitGuide({ initialLang, onContinue }: { initialLang: Lang; onContinue: () => void }) {
+  const [lang, setLang] = useState(initialLang);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const element = dialog.current;
+    element?.showModal();
+    return () => element?.close();
+  }, []);
+
+  return <dialog ref={dialog} lang={lang} aria-label={tr(lang, 'Walkthrough guide', 'ব্যবহার নির্দেশিকা')}
+    onCancel={(event) => { event.preventDefault(); onContinue(); }}
+    className="cd-surface fixed inset-0 m-auto max-h-[90dvh] w-[min(46rem,calc(100%-2rem))] max-w-none overflow-y-auto p-0 backdrop:bg-black/55">
+    <div className="flex justify-end gap-2 px-4 pt-4 sm:px-6">
+      <button type="button" className="cd-btn cd-btn-secondary" lang="bn" aria-pressed={lang === 'bn'} onClick={() => setLang('bn')}>বাংলা</button>
+      <button type="button" className="cd-btn cd-btn-secondary" lang="en" aria-pressed={lang === 'en'} onClick={() => setLang('en')}>English</button>
+    </div>
+    <WalkthroughGuide lang={lang} />
+    <div className="sticky bottom-0 flex justify-end border-t border-[#e0e0e0] bg-white p-4 sm:px-6">
+      <button type="button" className="cd-btn cd-btn-primary" onClick={onContinue}>{tr(lang, 'Continue to app', 'অ্যাপে যান')}</button>
+    </div>
+  </dialog>;
+}
 
 export function WalkthroughGuide({ lang }: { lang: Lang }) {
   const t = (en: string, bn: string) => tr(lang, en, bn);

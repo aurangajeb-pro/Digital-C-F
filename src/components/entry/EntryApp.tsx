@@ -8,10 +8,11 @@ import { ImporterWorkspace } from '../importer/ImporterWorkspace';
 import { ShipmentProgress } from '../importer/ShipmentProgress';
 import { readShipments, shipmentStorageKey, type ImporterShipment } from '../importer/shipments';
 import { HomeWorkspaceScreen, LanguageScreen, LoginScreen } from './EntryScreens';
-import { WalkthroughGuide } from './WalkthroughGuide';
+import { FirstVisitGuide, WalkthroughGuide } from './WalkthroughGuide';
 
 const preferenceKey = 'cleardesk.entry.language';
 const sessionKey = 'cleardesk.entry.role';
+const guideSeenKey = 'cleardesk.entry.guide-seen';
 
 function readLanguage(): Lang | '' {
   const value = localStorage.getItem(preferenceKey);
@@ -27,6 +28,7 @@ export function EntryApp() {
   const [lang, setLang] = useState(readLanguage);
   const [role, setRole] = useState(readRole);
   const [shipments, setShipments] = useState(readShipments);
+  const [showFirstVisitGuide, setShowFirstVisitGuide] = useState(() => localStorage.getItem(guideSeenKey) !== '1');
   const navigate = useNavigate();
   const location = useLocation();
   const path = location.pathname;
@@ -136,6 +138,10 @@ export function EntryApp() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      {showFirstVisitGuide && <FirstVisitGuide initialLang={lang || 'bn'} onContinue={() => {
+        localStorage.setItem(guideSeenKey, '1');
+        setShowFirstVisitGuide(false);
+      }} />}
       </LazyMotion>
     </MotionConfig>
   );

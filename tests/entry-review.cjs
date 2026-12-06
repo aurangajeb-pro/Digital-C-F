@@ -26,6 +26,8 @@ async function banglaReview(browser) {
   }
   try {
     await page.goto(url);
+    await page.getByRole('dialog').getByRole('heading', { name: 'ব্যবহার নির্দেশিকা' }).waitFor();
+    await page.getByRole('dialog').getByRole('button', { name: 'অ্যাপে যান' }).click();
     await button(/বাংলা/).click();
     await page.getByText('আমদানি পণ্যের চালানের প্রয়োজনীয় কাগজপত্র প্রস্তুত ও জমা দেওয়া।').waitFor();
     await login(/আমদানি ও রপ্তানি/);
@@ -112,6 +114,12 @@ async function review() {
     };
 
     await page.goto(url);
+    const firstVisitGuide = page.getByRole('dialog');
+    await firstVisitGuide.getByRole('button', { name: 'English', exact: true }).click();
+    await firstVisitGuide.getByRole('heading', { name: 'Walkthrough guide' }).waitFor();
+    await firstVisitGuide.getByRole('button', { name: 'Continue to app' }).click();
+    await page.reload();
+    assert.equal(await firstVisitGuide.count(), 0);
     await heading('স্বাগতম').waitFor();
     assert.equal(await page.getByRole('button', { name: /Go back|পেছনে যান/ }).count(), 0);
     assert.equal(await page.locator('html').getAttribute('lang'), 'bn');
